@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học Viện Nhí – Ôn tập lớp 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a bright school backpack of games, calm enough for revision before end-of-term tests
+   IDEA: a school timetable — four subject "classrooms", each with lesson cards that earn stars
+   PICTURE: the four big subject doors on the home screen, then the play board itself
+   COLOUR and TYPE: warm paper white; ESL blue, Maths orange, Science green, Tiếng Việt red; Baloo 2 + Nunito
+   LAYOUT: one column up to 800px, big touch targets, stacks naturally on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#FFFBF3,#16181D);--card:light-dark(#FFFFFF,#22252C);--ink:light-dark(#1E2430,#EEF0F4);--soft:light-dark(#5E6675,#A7AEBB);--line:light-dark(#EADFC8,#343842);--chip:light-dark(#F4EEE2,#2C3038);--ok:light-dark(#11805B,#47D19C);--okBg:light-dark(#DDF4E9,#173F33);--bad:light-dark(#C93A3A,#FF8A8A);--badBg:light-dark(#FCE3E3,#4A2626);--gold:#F5B800;--acc:#2F6BD8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:800px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#F5B800" stroke="#8A6200" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#8A6200" stroke-width="1.6"/><path d="M12 8.5v7" stroke="#8A6200" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  <symbol id="spk" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="octopus" viewBox="0 0 64 64"><circle cx="32" cy="24" r="16" fill="#E46FC8"/><g fill="none" stroke="#E46FC8" stroke-width="5" stroke-linecap="round"><path d="M18 34q-8 10-2 20"/><path d="M24 38q-4 10 0 18"/><path d="M30 39q0 10 -2 18"/><path d="M36 39q2 10 4 18"/><path d="M42 37q6 9 2 18"/><path d="M46 33q10 8 6 18"/></g><circle cx="26" cy="22" r="2.4" fill="#3A1030"/><circle cx="38" cy="22" r="2.4" fill="#3A1030"/></symbol>
+  <symbol id="seahorse" viewBox="0 0 64 64"><path d="M30 8q12 0 12 10q0 6-6 9q8 4 8 14q0 12-10 14q-6 1-6 6q-6-4 0-10q8-2 8-10q0-6-8-8q-6-2-6-10q-6 0-10-3q4-4 10-4q2-8 8-8z" fill="#F08A4B"/><circle cx="34" cy="14" r="2" fill="#3A1A08"/></symbol>
+  <symbol id="fish" viewBox="0 0 64 64"><path d="M8 32q14-18 34-6l12-8v28l-12-8q-20 12-34-6z" fill="#F5C400"/><path d="M22 20v24M30 18v28" stroke="#F07A20" stroke-width="4"/><circle cx="15" cy="30" r="2.4" fill="#222"/></symbol>
+  <symbol id="eel" viewBox="0 0 64 64"><path d="M4 34q8-12 16 0t16 0t16 0q4-6 10-6" fill="none" stroke="#7FC4B0" stroke-width="7" stroke-linecap="round"/><circle cx="8" cy="31" r="1.8" fill="#222"/></symbol>
+  <symbol id="starfish" viewBox="0 0 64 64"><path d="M32 4l7 18 19 2-14 13 4 19-16-10-16 10 4-19L6 24l19-2z" fill="#F4C27A" stroke="#C98A3A" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="28" r="2" fill="#5A3A10"/><circle cx="36" cy="28" r="2" fill="#5A3A10"/></symbol>
+  <symbol id="crab" viewBox="0 0 64 64"><g stroke="#E0552B" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M16 40l-10 6M16 44l-8 10M48 40l10 6M48 44l8 10M18 34l-8-14M46 34l8-14"/></g><circle cx="10" cy="16" r="6" fill="#E0552B"/><circle cx="54" cy="16" r="6" fill="#E0552B"/><ellipse cx="32" cy="40" rx="18" ry="13" fill="#F0673A"/><circle cx="26" cy="36" r="2.2" fill="#3A1408"/><circle cx="38" cy="36" r="2.2" fill="#3A1408"/></symbol>
+</svg>
+
+<style>
+.top{background:#1E2430;color:#fff;padding:14px 0 18px}
+.top .wrap{display:flex;align-items:center;gap:12px}
+.top h1{font-size:clamp(26px,6vw,40px)}
+.top p{margin:0;font-weight:800;font-size:15px;color:#C9D2E3}
+.logo{width:54px;height:54px;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.logo i{border-radius:7px}
+.coins{margin-left:auto;background:#343B4A;color:#FFE38A;border-radius:999px;min-height:46px;padding:6px 16px 6px 8px;display:flex;align-items:center;gap:6px;font-weight:900;font-size:20px;flex:none}
+.coins svg{width:28px;height:28px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="logo" aria-hidden="true"><i style="background:#2F6BD8"></i><i style="background:#E8711A"></i><i style="background:#1E9E6A"></i><i style="background:#D63A4A"></i></div>
+    <div><h1>Học Viện Nhí</h1><p>Ôn tập cuối kỳ 1 · Lớp 2 Cambridge</p></div>
+    <button class="coins" id="hdrC" aria-label="Thử thách và đổi quà"><svg aria-hidden="true"><use href="#coin"/></svg><span id="hdrN">0</span></button>
+  </div>
+</header>
+
+<style>
+.sec{padding:20px 0 44px}
+.lbl{font-weight:900;font-size:15px;color:var(--soft);margin:0 0 10px}
+.banner{width:100%;background:#1E2430;color:#FFF3CF;border-radius:24px;padding:14px 18px;display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:22px;box-shadow:0 5px 0 #0C0F15;min-height:84px}
+.banner b{font-family:'Baloo 2',sans-serif;font-size:24px;display:block;line-height:1.1}
+.banner small{font-size:15px;font-weight:700}.banner strong{color:var(--gold);font-size:19px}
+.badge{font-style:normal;font-size:14px;font-weight:900;background:#D63A4A;color:#fff;border-radius:999px;padding:2px 10px;margin-left:auto;white-space:nowrap}
+.badge:empty{display:none}
+.testban{width:100%;background:#4B3FB8;color:#fff;border-radius:24px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:22px;box-shadow:0 5px 0 #2E2577;min-height:96px}
+.testban b{font-family:'Baloo 2',sans-serif;font-size:24px;display:block;line-height:1.1}.testban small{font-size:15px;font-weight:700;opacity:.92}
+.tb-l{flex:1}.tb-r{background:#fff;color:#4B3FB8;border-radius:18px;padding:8px 12px;text-align:center;font-weight:900;font-size:14px;line-height:1.2;flex:none}.tb-r strong{display:block;font-family:'Baloo 2',sans-serif;font-size:30px;line-height:1}
+.subjs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.subj{border-radius:24px;padding:18px 16px;color:#fff;text-align:left;min-height:150px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.subj:active{transform:translateY(3px)}
+.subj h2{font-size:clamp(26px,6vw,34px)}
+.subj .en{font-weight:800;opacity:.9;font-size:15px}
+.subj .pr{margin-top:auto;font-weight:900;font-size:15px;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px;align-self:flex-start}
+.subj .big{position:absolute;right:-8px;bottom:-24px;font-family:'Baloo 2',sans-serif;font-size:110px;font-weight:800;opacity:.16;line-height:1}
+@media(max-width:420px){.subjs{grid-template-columns:minmax(0,1fr)}.subj{min-height:118px}}
+.sync{margin:14px 0 0;font-size:13px;font-weight:700;color:var(--soft)}.sync[data-s=ok]::before{content:'✓ ';color:var(--ok)}
+.note{background:var(--chip);border-radius:16px;padding:12px 14px;font-size:15px;font-weight:700;margin-top:16px}
+</style>
+<main class="wrap">
+<section id="home" class="sec">
+  <button class="banner" id="shopBan">
+    <svg width="52" height="52" aria-hidden="true"><use href="#coin"/></svg>
+    <span><b>Thử thách và đổi quà</b><small>Con đang có <strong id="banN">0</strong> xu</small></span>
+    <em class="badge" id="claimN"></em>
+  </button>
+  <button class="testban" id="testBan"><span class="tb-l"><b>Kiểm tra Unit Test tuần sau</b><small>Maths Unit 2 &amp; 10 · Thứ Hai 14/12<br>ESL Unit 5 Inventions · Thứ Ba 15/12</small></span><span class="tb-r" id="testDays"></span></button>
+  <p class="lbl">Chọn môn để ôn tập</p>
+  <div class="subjs" id="subjs"></div>
+  <p class="note">Câu hỏi lấy từ tài liệu ôn tập của lớp: Unit 1–4 ESL, bài ngữ pháp, bài đọc Global English, Maths Unit 1–7 và bài kiểm tra thử, Science Term 1. Tiếng Việt: 5 đề ôn tập cuối kì 1 và 11 đề Viết sáng tạo của lớp. Science có thêm đề Mock Test.</p>
+  <p class="sync" id="sync"></p>
+</section>
+
+<style>
+.shead{border-radius:24px;padding:18px;color:#fff;margin-bottom:14px}
+.shead h2{font-size:clamp(30px,7vw,40px)}
+.shead p{margin:4px 0 0;font-weight:800;opacity:.92}
+.unit{margin:18px 0 8px;font-weight:900;color:var(--soft);font-size:15px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.set{background:var(--card);border-radius:18px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 3px 0 var(--line);min-height:92px;border-left:0}
+.set:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.set h3{font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;line-height:1.3}
+.set span{font-size:13px;font-weight:800;color:var(--soft)}
+.st{display:flex;gap:2px;margin-top:auto}.st svg{width:20px;height:20px;fill:var(--chip);stroke:var(--line);stroke-width:1}
+.st svg.on{fill:var(--gold);stroke:#8A6200}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{background:var(--card);border-radius:14px;min-width:44px;min-height:44px;display:grid;place-items:center;flex:none}
+.back svg{width:22px;height:22px}
+</style>
+<section id="subject" class="sec" hidden>
+  <div class="bar"><button class="back" data-home aria-label="Về trang chính"><svg><use href="#back"/></svg></button><span class="lbl" style="margin:0">Các môn học</span></div>
+  <div class="shead" id="shead"></div>
+  <div id="setList"></div>
+</section>
+
+<style>
+.track{flex:1;height:14px;background:var(--chip);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+.count{font-weight:900;white-space:nowrap}
+.board{background:var(--card);border-radius:26px;padding:20px 16px;text-align:center;box-shadow:0 5px 0 var(--line)}
+.task{font-weight:900;color:var(--acc);font-size:15px;margin:0}
+.tip{margin:6px 0 0;font-weight:700;color:var(--soft);font-size:15px}
+.qq{font-family:'Baloo 2',sans-serif;font-size:clamp(24px,6vw,33px);font-weight:700;line-height:1.3;margin:12px 0 4px;white-space:pre-line}
+.blank{display:inline-block;min-width:2.6em;border-bottom:4px dashed var(--acc);color:var(--acc)}
+.blank.ok{border-bottom-style:solid;color:var(--ok);border-color:var(--ok)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.opt{background:var(--chip);border-radius:16px;min-height:58px;padding:8px 12px;font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:700;line-height:1.2;box-shadow:0 4px 0 var(--line)}
+.opt.ok{background:var(--okBg);color:var(--ok);box-shadow:0 0 0 3px var(--ok)}
+.opt.bad{background:var(--badBg);color:var(--bad);text-decoration:line-through;box-shadow:none}
+.opt[disabled]{cursor:default}
+.numbox{font-family:'Baloo 2',sans-serif;font-size:44px;font-weight:800;min-height:72px;border:3px dashed var(--line);border-radius:18px;margin:14px auto 0;max-width:280px;display:grid;place-items:center}
+.numbox.ok{border-style:solid;border-color:var(--ok);color:var(--ok)}.numbox.bad{border-style:solid;border-color:var(--bad);color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:320px;margin:14px auto 0}
+.pad button{background:var(--chip);border-radius:14px;min-height:56px;font-family:'Baloo 2',sans-serif;font-size:28px;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.go{display:block;width:100%;margin-top:16px;background:var(--acc);color:#fff;border-radius:18px;min-height:58px;font-family:'Baloo 2',sans-serif;font-size:23px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.go[disabled]{opacity:.4;cursor:default}
+.ghost{display:block;width:100%;margin-top:16px;background:var(--chip);border-radius:18px;min-height:58px;font-family:'Baloo 2',sans-serif;font-size:21px;font-weight:800}
+.fb{border-radius:22px;padding:16px;margin-top:14px;text-align:center}
+.fb.ok{background:var(--okBg)}.fb.bad{background:var(--badBg)}
+.fb h3{font-size:28px}.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb p{margin:6px 0 0;font-weight:800}.fb .why{font-weight:700;color:var(--soft)}
+.spk{background:var(--acc);color:#fff;border-radius:12px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.spk svg{width:24px;height:24px}
+.fig{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:10px;margin-top:12px;overflow-x:auto;text-align:center}
+.fig .cap{font-weight:900;font-size:15px;margin:0 0 6px}
+.fig svg.ch{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+.ft{border-collapse:collapse;margin:0 auto;font-weight:800;font-size:16px}.ft th,.ft td{border:2px solid var(--line);padding:6px 12px;text-align:left}.ft th{background:var(--chip)}
+.ft td.n{text-align:right}
+.listen{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;text-align:left}
+.spk.big{min-width:72px;min-height:72px;border-radius:50%}.spk.big svg{width:36px;height:36px}
+details.pass{background:var(--chip);border-radius:18px;padding:12px 16px;text-align:left;margin-top:12px}
+details.pass summary{font-weight:900;cursor:pointer;min-height:32px}
+details.pass p{margin:8px 0 0;line-height:1.65;white-space:pre-line}
+/* sorting board */
+.grid{display:grid;gap:8px;margin-top:14px}
+.hd{font-weight:900;font-size:14px;display:grid;place-items:center;text-align:center;padding:4px;color:var(--soft)}
+.cell{min-height:104px;border:3px dashed var(--line);border-radius:16px;padding:6px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:6px;background:var(--bg)}
+.cell.target{border-color:var(--acc);border-style:solid;cursor:pointer}
+.it{background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:48px;padding:4px 10px;font-weight:900;font-size:16px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 0 var(--line)}
+.it svg{width:42px;height:42px}
+.it.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.it.ok{border-color:var(--ok);background:var(--okBg)}.it.bad{border-color:var(--bad);background:var(--badBg)}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;min-height:56px;padding:10px;border-radius:16px;background:var(--chip)}
+</style>
+<section id="play" class="sec" hidden>
+  <div class="bar">
+    <button class="back" id="quit" aria-label="Thoát bài"><svg><use href="#back"/></svg></button>
+    <div class="track"><i id="trk" style="width:0"></i></div>
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="board" id="pb"></div>
+  <div id="fb" hidden></div>
+</section>
+
+<style>
+.res{background:var(--card);border-radius:26px;padding:26px 18px;text-align:center}
+.res h2{font-size:clamp(34px,8vw,48px)}
+.bigst{display:flex;justify-content:center;gap:8px;margin:14px 0}
+.bigst svg{width:56px;height:56px;fill:var(--chip);stroke:var(--line)}
+.bigst svg.on{fill:var(--gold);stroke:#8A6200}
+.res .sc{font-size:20px;font-weight:900;margin:0}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+</style>
+<section id="result" class="sec" hidden>
+  <div class="res">
+    <h2 id="rT"></h2>
+    <div class="bigst" id="rS"></div>
+    <p class="sc" id="rC"></p>
+    <p class="tip" id="rM"></p>
+    <div class="row2"><button class="go" id="again">Làm lại bài này</button><button class="ghost" id="toSubj">Về danh sách bài</button></div>
+  </div>
+</section>
+
+<style>
+.jar{background:var(--gold);color:#3A2A00;border-radius:26px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.jar svg{width:64px;height:64px}
+.jar .n{font-family:'Baloo 2',sans-serif;font-size:clamp(44px,12vw,60px);font-weight:800;line-height:1}
+.jar p{margin:0;font-weight:800}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--chip);border-radius:18px;padding:5px;margin-bottom:16px}
+.seg button{border-radius:14px;min-height:48px;font-weight:900;background:none}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 2px 0 var(--line)}
+.ch{background:var(--card);border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-bottom:10px}
+.ch h3{font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;line-height:1.3}
+.ch .meta{font-size:14px;font-weight:800;color:var(--soft)}
+.ch .pb{grid-column:1/-1;height:10px;background:var(--chip);border-radius:9px;overflow:hidden}
+.ch .pb i{display:block;height:100%;background:#2F6BD8}
+.ch.done{opacity:.6}
+.claim{background:var(--ok);color:#fff;border-radius:14px;min-height:44px;padding:0 14px;font-weight:900;white-space:nowrap}
+.rew{white-space:nowrap;font-weight:900;color:#2F6BD8}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gift{background:var(--card);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;text-align:center;align-items:center}
+.gift h3{font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;line-height:1.3;flex:1}
+.gift .cost{font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:800;color:#B07A00}
+.gift button{width:100%;border-radius:14px;min-height:44px;font-weight:900;background:var(--gold);color:#3A2A00}
+.gift button[disabled]{background:var(--chip);color:var(--soft);cursor:default}
+.sub3{font-size:20px;margin:22px 0 10px}
+.wait{background:var(--card);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:800}
+.wait span{flex:1}.wait small{color:var(--soft);font-weight:700}
+.wait button{background:var(--okBg);color:var(--ok);border-radius:12px;min-height:44px;padding:0 12px;font-weight:900}
+.wait .x{background:var(--badBg);color:var(--bad);min-width:44px}
+.parent{margin-top:24px;background:none;border:2px dashed var(--line);border-radius:16px;min-height:52px;width:100%;font-weight:900;color:var(--soft)}
+.pform{display:grid;grid-template-columns:minmax(0,1fr) 6.5em auto;gap:8px;margin-top:10px}
+.pform input,.mdl input{font:inherit;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.pform button{background:#1E2430;color:#fff;border-radius:12px;min-height:48px;padding:0 14px;font-weight:900}
+@media(max-width:480px){.pform{grid-template-columns:minmax(0,1fr) 6em}.pform button{grid-column:1/-1}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:800}
+.mdl{position:fixed;inset:0;background:rgba(15,18,25,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.mdl>div{background:var(--card);border-radius:26px;padding:22px;max-width:400px;width:100%;text-align:center}
+.mdl h3{font-size:28px;margin-bottom:6px}
+.mdl .row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#1E2430;color:#FFE38A;border-radius:999px;padding:10px 20px;font-weight:900;font-size:18px;transition:.3s;pointer-events:none;z-index:30;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<section id="shop" class="sec" hidden>
+  <div class="bar"><button class="back" data-home aria-label="Về trang chính"><svg><use href="#back"/></svg></button><h2 style="font-size:26px">Thử thách và đổi quà</h2></div>
+  <div class="jar"><svg aria-hidden="true"><use href="#coin"/></svg><div><div class="n" id="jarN">0</div><p>xu của con</p></div></div>
+  <div class="seg"><button id="tabC" aria-pressed="true">Thử thách</button><button id="tabG" aria-pressed="false">Đổi quà</button></div>
+  <div id="paneC">
+    <p class="lbl">Hôm nay · làm mới mỗi ngày</p><div id="chD"></div>
+    <p class="lbl" style="margin-top:18px">Thử thách lớn</p><div id="chM"></div>
+    <p class="tip">Mỗi câu đúng +2 xu, mỗi câu đọc hiểu đúng +3, mỗi thẻ phân loại đúng ngay lần đầu +1.</p>
+  </div>
+  <div id="paneG" hidden>
+    <div class="gifts" id="gifts"></div>
+    <div id="waitBox"></div>
+    <button class="parent" id="parentBtn">Góc ba mẹ: sửa quà, trao quà, thưởng thêm</button>
+    <div id="parentBox" hidden>
+      <h2 class="sub3">Góc ba mẹ</h2>
+      <p class="lbl">Thêm quà mới</p>
+      <form class="pform" id="addF"><input id="aName" placeholder="Tên quà, ví dụ: Đi ăn kem" maxlength="40" aria-label="Tên quà"><input id="aCost" type="number" inputmode="numeric" min="1" max="9999" placeholder="Số xu" aria-label="Số xu"><button>Thêm</button></form>
+      <p class="lbl" style="margin-top:16px">Quà hiện có (chạm × để xóa)</p><div id="editList"></div>
+      <p class="lbl" style="margin-top:16px">Thưởng thêm cho con</p>
+      <div class="chips"><button class="chip" data-bonus="5">+5 xu</button><button class="chip" data-bonus="10">+10 xu</button><button class="chip" data-bonus="20">+20 xu</button></div>
+      <div id="histBox"></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="mdl" id="mdl" hidden><div id="mdlBox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ================= CONTENT =================
+   q-set item: "question (___ = blank) | answer | wrong1;wrong2 | why"   answer "=N" → type a number
+   sort-set: cols (and rows for a Carroll diagram), items [label, col(,row), icon]            */
+const SUBJ=[
+ {id:'esl',vi:'Tiếng Anh',en:'ESL · English',c:'#2F6BD8',big:'Aa',lang:'en'},
+ {id:'math',vi:'Toán',en:'Maths',c:'#E8711A',big:'12',lang:'en'},
+ {id:'sci',vi:'Khoa học',en:'Science',c:'#1E9E6A',big:'Sc',lang:'en'},
+ {id:'tv',vi:'Tiếng Việt',en:'Đề ôn tập cuối kì 1',c:'#D63A4A',big:'Vv',lang:'vi'},
+ {id:'test',vi:'Unit Test tuần sau',en:'Maths Unit 2 & 10 · ESL Unit 5',c:'#4B3FB8',big:'✓',lang:'en',hidden:true}];
+const SETS=[
+/* ---------------- ESL ---------------- */
+{id:'u1',s:'esl',u:'Unit 1 · Working together',t:'Unit 1: Working together',tip:'Question words, how words (-ly), -ing, must / mustn\'t',q:[
+"A: ___ do owls live?\nB: They live in trees.|Where|What;Who|Hỏi nơi chốn dùng Where.",
+"A: ___ does the turtle walk?\nB: It walks slowly.|How|Who;Where|Hỏi cách thức dùng How.",
+"A: ___ are you doing?\nB: I am reading a book.|What|Who;Where|Hỏi đang làm gì dùng What.",
+"Which word is different?\nswing · rope · hen · rings|hen|swing;rope;rings|hen là con vật, các từ khác là đồ chơi thể dục.",
+"Which word is different?\nrun · slowly · climb · dance|slowly|run;climb;dance|slowly là từ chỉ cách thức, còn lại là hành động.",
+"Which word is different?\nwinner · parrot · score · match|parrot|winner;score;match|parrot là con vật.",
+"Which word is different?\nquickly · loudly · carefully · kangaroo|kangaroo|quickly;loudly;carefully|kangaroo là con vật.",
+"47 in words is ___.|forty-seven|fourty-seven;seventy-four|forty không có chữ u.",
+"sixty-three = ___|=63|sixty = 60, three = 3.",
+"90 in words is ___.|ninety|nineteen;nine|90 = ninety, 19 = nineteen.",
+"All the children ___ in teams.|are|is;am|children là số nhiều nên dùng are.",
+"First, we listen to the ___. Mr Tan says, 'You must take turns.'|rules|winner;ladder|Thầy đang nói luật chơi: rules.",
+"Lin runs very ___. She is the fastest girl in the class!|quickly|slowly;quietly|Nhanh nhất lớp nên chạy quickly.",
+"Max falls down, but his team says, '___ give up, Max!'|Don't|Let's;Must|Đừng bỏ cuộc: Don't give up.",
+"Both teams score two goals. The match is a ___.|draw|score;loser|Hai đội bằng điểm: a draw.",
+"When is the festival?|Tomorrow.|In the street.;With my family.|When hỏi thời gian.",
+"What is he doing?|He is climbing.|He climbing.;He is climb.|is + động từ -ing.",
+"Oh no! Our team lost the match.|Let's try again!|Goal!;Stand up.|Câu động viên khi thua.",
+"Who plays the drum?|My dad plays the drum.|It plays loudly.;In the music room.|Who hỏi về người.",
+"Today is Tuesday.\nI have English ___.|today|yesterday;tomorrow|Thứ Ba là hôm nay.",
+"Today is Tuesday. I will visit Grandma on Wednesday.\nI will visit Grandma ___.|tomorrow|yesterday;today|Thứ Tư là ngày mai.",
+"Today is Tuesday.\n___ was Monday.|Yesterday|Tomorrow;Today|Thứ Hai là hôm qua.",
+"dance → ___|dancing|danceing;dancin|Bỏ e rồi thêm -ing.",
+"swim → ___|swimming|swiming;swimeing|Gấp đôi m rồi thêm -ing.",
+"carry → ___|carrying|carriing;carring|Giữ nguyên y, thêm -ing.",
+"hop → ___|hopping|hoping;hopeing|Gấp đôi p rồi thêm -ing.",
+"What are they doing?\nThey ___ the rope. (pull)|are pulling|is pulling;pulling|They are + pulling.",
+"Look! The baby ___. (giggle)|is giggling|are giggling;is giggleing|giggle bỏ e, thêm -ing.",
+"The rabbit runs ___. (quick)|quickly|quick;quickily|Thêm -ly.",
+"We read ___ in the library. (quiet)|quietly|quiet;quitely|Thêm -ly.",
+"Carry the eggs ___. (careful)|carefully|carefuly;careful|careful + ly = carefully (2 chữ l).",
+"You ___ run on the stairs.|mustn't|must|Không được chạy trên cầu thang.",
+"I went to the park ___.|yesterday|tomorrow|went là quá khứ nên dùng yesterday.",
+"You ___ shout at the winner.|mustn't|must|Không được la mắng người thắng.",
+"Mia likes ___.|dancing|dance|like + động từ -ing.",
+"Mia: climbing ✗\nMia ___ climbing.|doesn't like|don't like;not likes|She dùng doesn't like.",
+"Make a Dragon Line!\n___, stand in a line with your team.|First|Finally;Then|Bước đầu tiên: First.",
+"Make a Dragon Line!\n___, shout 'We've done it!'|Finally|First;Next|Bước cuối cùng: Finally."]},
+{id:'u2',s:'esl',u:'Unit 2 · Families',t:'Unit 2: Families',tip:'Past tense, ordinal numbers, before / after, to + verb',q:[
+"A: Did you eat cake at the party?\nB: Yes, I ___.|did|do|Hỏi Did → trả lời Yes, I did.",
+"A: What did Grandpa give you?\nB: He ___ me a teddy bear.|gave|gived;give|give → gave.",
+"A: Who did you see at the wedding?\nB: I ___ my grandfather.|saw|see;seed|see → saw.",
+"Which word is different?\ncold · warm · bride · hot|bride|cold;warm;hot|bride (cô dâu) không chỉ thời tiết.",
+"Which word is different?\nhappy · proud · excited · kimono|kimono|happy;proud;excited|kimono là trang phục.",
+"Which word is different?\nJanuary · May · Tuesday · October|Tuesday|January;May;October|Tuesday là thứ, còn lại là tháng.",
+"Which word is different?\ngrandmother · petals · uncle · cousin|petals|grandmother;uncle;cousin|petals là cánh hoa.",
+"3rd in words is ___.|third|threeth;thirth|3rd = third.",
+"fifth = ___|5th|5nd;5rd|fifth = 5th.",
+"22nd in words is ___.|twenty-second|twenty-two;twenty-twoth|22nd = twenty-second.",
+"The bride ___ a long white dress.|wore|wear;wearing|Chuyện đã qua: wear → wore.",
+"The photographer came ___ photos of the family.|to take|took;take|Nói mục đích: to + động từ.",
+"The bridesmaids threw ___ on the bride and groom.|petals|string;henna|Tung cánh hoa: petals.",
+"I was happy ___ excited.|and|because;by|Nối hai tính từ: and.",
+"___, everyone ate at the banquet.|Finally|First;Before|Việc cuối cùng: Finally.",
+"What's your surname?|My surname is Tran.|I am from Thailand.;It's on the 3rd of June.|surname là họ.",
+"Did you go to the party?|Yes, I did.|Yes, I go.;Yes, I went to.|Did...? → Yes, I did.",
+"When is your birthday?|It's on the 5th of May.|In the park.;With my mum.|When hỏi ngày.",
+"Why do you need a camera?|To take photos.|Because it is red.;Yes, I could.|Why → To + động từ.",
+"1. wash my hands → 2. eat lunch → 3. play\nI play ___ lunch.|after|before|Chơi sau bữa trưa.",
+"I brush my teeth ___ bed.|before|after|Đánh răng trước khi đi ngủ.",
+"dance → past|danced|danceed;dancd|Từ tận cùng e chỉ thêm -d.",
+"carry → past|carried|carryed;carred|Phụ âm + y → -ied.",
+"go → past|went|goed;gone|go → went.",
+"eat → past|ate|eated;eaten|eat → ate.",
+"My grandmother ___ short grey hair.|has|is;is wearing|Tóc: has.",
+"The bride ___ happy and excited.|is|has;is wearing|Cảm xúc: is.",
+"My aunt ___ a beautiful necklace.|is wearing|is;are wearing|Đang đeo: is wearing.",
+"I use scissors ___ paper.|to cut|to buy;to say|Kéo dùng để cắt.",
+"We use string ___ a necklace.|to make|to cut;to take|Dây dùng để làm vòng cổ.",
+"Did you ___ to the wedding?|go|went|Sau Did dùng động từ nguyên mẫu.",
+"I drink tea ___ sugar. It is not sweet.|without|with|Không ngọt: without sugar.",
+"This card was made ___ my sister.|by|from|made by + người làm.",
+"Aiko is ___ Japan.|from|with|Đến từ: from.",
+"A married woman: ___ Smith|Mrs|Miss;Mr|Phụ nữ đã kết hôn: Mrs.",
+"A girl who is not married: ___ Brown|Miss|Mrs;Mr|Chưa kết hôn: Miss.",
+"Any woman (married or not): ___ Park|Ms|Mr;Mrs|Ms dùng cho mọi phụ nữ.",
+"When Tom was three, he ___ ride a bike. (✗)|couldn't|could|✗ → couldn't."]},
+{id:'u3',s:'esl',u:'Unit 3 · The desert',t:'Unit 3: The desert',tip:'Past tense, -er / -est, opposites, he / him / she / her / they',q:[
+"A: What did he write in the sand?\nB: He ___ sad words.|wrote|writed;write|write → wrote.",
+"A: How did he feel?\nB: He ___ hurt.|felt|feeled;feel|feel → felt.",
+"A: ___ did Coyote help?\nB: He helped Mouse.|Who|Where;What|Hỏi người: Who.",
+"Which word is different?\nAfrica · Asia · oasis · Europe|oasis|Africa;Asia;Europe|oasis không phải châu lục.",
+"Which word is different?\nscurry · trot · slither · sandy|sandy|scurry;trot;slither|sandy là tính từ, còn lại là cách di chuyển.",
+"Which word is different?\ndry · sandy · hump · flat|hump|dry;sandy;flat|hump (cái bướu) là danh từ.",
+"Which word is different?\ncactus · spine · thorn · coyote|coyote|cactus;spine;thorn|coyote là con vật.",
+"10°C is ___.|ten degrees Celsius|ten Celsius degrees;tenth degrees|10°C đọc là ten degrees Celsius.",
+"zero degrees Celsius = ___|0°C|10°C;100°C|zero = 0.",
+"-5°C is ___.|minus five degrees Celsius|five degrees Celsius;minus fifty degrees Celsius|Dấu trừ đọc là minus.",
+"The camel ___ fat in its hump.|stores|store;storing|It + động từ thêm s.",
+"It has long ___ to keep sand out of its eyes.|eyelashes|spines;thorns|Lông mi: eyelashes.",
+"A camel is ___ than a lizard.|bigger|big;biggest|So sánh hơn + than.",
+"The desert is hot during the day, ___ it is cold at night.|but|and;because|Hai ý trái ngược: but.",
+"Camels walk ___ on the sand.|slowly|slow;slower|Cách đi: slowly.",
+"Why did the friends argue?|Because they were hot and tired.|At the oasis.;He felt hurt.|Why → Because.",
+"Where does a camel live?|It lives in the desert.|It live in the desert.;In the sea.|It lives (thêm s).",
+"What is the temperature today?|It is 45 degrees Celsius.|It is Africa.;It is sandy.|Hỏi nhiệt độ.",
+"Which is faster, a hawk or a mouse?|A hawk is faster.|A hawk is fast than.;A mouse is the fastest.|faster + than.",
+"Opposite of dry|wet|thin;narrow|dry ↔ wet.",
+"Opposite of thick|thin|wet;sad|thick ↔ thin.",
+"Opposite of wide|narrow|thin;cold|wide ↔ narrow.",
+"Opposite of glad|sad|cold;wet|glad ↔ sad.",
+"big → -er word|bigger|biger;more big|Gấp đôi g.",
+"wide → -er word|wider|wideer;more wide|Tận cùng e chỉ thêm -r.",
+"dry → -er word|drier|dryier;more dry|y → ier.",
+"good → -er word|better|gooder;best|good → better.",
+"The mouse is ___ animal. (small)|the smallest|the smaller;smallest|the + -est.",
+"Antarctica is ___ place in the world. (cold)|the coldest|the colder;coldest|the + -est.",
+"swim → past|swam|swimmed;swum|swim → swam.",
+"find → past|found|finded;fond|find → found.",
+"yell → past|yelled|yeled;yellt|yell + ed.",
+"It ___ long eyelashes.|has|have|It has.",
+"A hawk ___ high in the sky.|flies|fly;flys|y → ies.",
+"Lizards ___ in the sun.|lie|lies|Số nhiều không thêm s.",
+"A camel ___ need water every day.|doesn't|don't|It → doesn't.",
+"Mouse thanks Coyote. She thanks ___.|him|he;her|Coyote là con đực, làm tân ngữ: him.",
+"The friends were angry. ___ argued.|They|Them;He|Chủ ngữ số nhiều: They.",
+"Rattlesnake was trapped. Mouse helped ___.|him|he;they|Tân ngữ: him.",
+"The mouse ___ quickly.|scurries|slithers;dives|Chuột chạy lon ton: scurries.",
+"The snake ___ quietly.|slithers|trots;scurries|Rắn trườn: slithers.",
+"The hawk ___ down to catch a mouse.|dives|trots;slithers|Chim lao xuống: dives.",
+"The desert is hot during the day, ___ it is cold at night.|but|because|Ý trái ngược: but."]},
+{id:'u4',s:'esl',u:'Unit 4 · Look again!',t:'Unit 4: Look again!',tip:'him / her / it / them, un- / im-, how often, place words',q:[
+"A: Where is Mia?\nB: I can see ___.|her|she|Tân ngữ: her.",
+"A: Can you see the two faces?\nB: Yes, I can see ___.|them|they|Tân ngữ số nhiều: them.",
+"A: Can you see the rabbit?\nB: Yes, I can see ___.|it|them|Một con vật: it.",
+"Which word is different?\nmoustache · beard · glasses · cube|cube|moustache;beard;glasses|cube là hình khối.",
+"Which word is different?\nstripes · spots · blotches · polite|polite|stripes;spots;blotches|polite là tính cách.",
+"Which word is different?\nalways · never · often · under|under|always;never;often|under là từ chỉ vị trí.",
+"Which word is different?\nunkind · untidy · unhappy · happy|happy|unkind;untidy;unhappy|happy không có un-.",
+"A triangle has ___ corners.|=3|Tam giác có 3 góc.",
+"A circle has ___ sides.|=0|Hình tròn không có cạnh thẳng.",
+"4 sides (2 long, 2 short) and 4 corners: it is a ___.|rectangle|square;triangle|Hình chữ nhật.",
+"Look ___! Now I can see two faces.|again|under;never|Nhìn lại lần nữa: again.",
+"The two faces are ___.|back-to-back|untidy;polite|Hai khuôn mặt quay lưng vào nhau.",
+"Optical illusions trick my ___.|brain|finger;beard|Ảo ảnh đánh lừa não.",
+"I ___ look at pictures carefully.|always|under;impolite|always = luôn luôn.",
+"Wow! That's ___!|impossible|untidy;unkind|impossible = không thể tin được.",
+"Where is the cat?|It is under the table.|I can see her.;It has a beard.|Where → nơi chốn.",
+"Why is the moth brown?|To blend in with the bark.|Yes, it is.;On Monday.|Why → To + động từ.",
+"Is it a duck or a rabbit?|It's a duck!|It's a square.;I am right-handed.|Chọn một trong hai.",
+"What does your teacher look like?|She wears glasses.|She is opposite.;She sometimes.|look like hỏi ngoại hình.",
+"The sun is high in the sky, ___ the trees.|above|under|Mặt trời ở trên cao: above.",
+"My shoes are on the floor, ___ my bed.|under|above|Dưới gầm giường: under.",
+"The letter B is ___ A and C.|between|opposite|Ở giữa: between.",
+"Stand ___ the mirror to see your face.|in front of|inside|Đứng trước gương.",
+"Opposite of happy|unhappy|imhappy;nothappy|un + happy.",
+"Opposite of possible|impossible|unpossible;dispossible|im + possible.",
+"Opposite of tidy|untidy|imtidy;notidy|un + tidy.",
+"Opposite of polite|impolite|unpolite;dispolite|im + polite.",
+"My teacher ___ glasses.|wears|wear;have|She wears.",
+"The man ___ a long beard.|has|have;wear|He has.",
+"I ___ ten fingers.|have|has;wears|I have.",
+"(0%) I ___ eat sweets for breakfast.|never|always;often|0% = never.",
+"(40%) We ___ play games after school.|sometimes|usually;never|40% = sometimes.",
+"(80%) I ___ walk to school.|usually|sometimes;never|80% = usually.",
+"(60%) She ___ reads books.|often|always;never|60% = often.",
+"The moth hides ___ on the bark.|quietly|quiet|Cách làm: quietly.",
+"The lizard blends in ___ with the rocks.|easily|easy|easy → easily.",
+"The frog waits ___ for its meal.|patiently|patient|Cách làm: patiently.",
+"The frog is green ___ in the leaves.|to hide|to catch;to look|Màu xanh để ẩn mình.",
+"The tiger creeps slowly ___ its meal.|to catch|to hide;to see|Bò chậm để bắt mồi.",
+"color (American English) → British English|colour|coloor;culor|Anh-Anh viết colour."]},
+{id:'ps',s:'esl',u:'Ngữ pháp',t:'Present Simple: walks or walk?',tip:'He / she / it / một người → thêm s. I / we / they / nhiều người → không thêm s.',q:[
+"She ___ to the store.|walks|walk|She → thêm s.",
+"My friends ___ at the park.|play|plays|My friends là số nhiều.",
+"The baby ___ across the floor.|crawls|crawl|The baby (một em bé) → thêm s.",
+"The police cars ___ down the road.|speed|speeds|Nhiều xe → không thêm s.",
+"I ___ lots of books over the summer.|read|reads|I → không thêm s.",
+"The family ___ on the airplane.|flies|fly|The family (một gia đình) → flies.",
+"He ___ the ball across the field.|kicks|kick|He → thêm s.",
+"The dogs ___ each other.|chase|chases|The dogs số nhiều.",
+"A camel ___ in the desert.|lives|live|A camel → thêm s.",
+"Birds ___ in the sky.|fly|flies|Birds số nhiều.",
+"My mum ___ dinner every day.|cooks|cook|My mum → thêm s.",
+"Tom ___ his teeth at night.|brushes|brush;brushs|sh → thêm es.",
+"We ___ to school by bus.|go|goes|We → không thêm s.",
+"It ___ a lot in winter.|rains|rain|It → thêm s."]},
+{id:'prep',s:'esl',u:'Ngữ pháp',t:'Prepositions: in, on, under…',tip:'in · on · under · next to · beside · behind · in front of · between · inside · outside',q:[
+"The birds are ___ the cage.|in|on;under|Chim ở trong lồng.",
+"The cat is ___ the chair.|on|in;under|Mèo ngồi trên ghế.",
+"The eggs are ___ the basket.|in|on;under|Trứng ở trong giỏ.",
+"They are talking ___ the tree.|under|in;on|Nói chuyện dưới gốc cây.",
+"The boy is sitting ___ the books.|on|in;under|Cậu bé ngồi trên chồng sách.",
+"The food is ___ the fridge.|in|on;under|Thức ăn ở trong tủ lạnh.",
+"The toy train is ___ the bed.|under|in;on|Tàu đồ chơi dưới gầm giường.",
+"They are sitting ___ the floor.|on|in;under|Ngồi trên sàn.",
+"Restaurant: There are customers standing ___ the front desk.|next to|under;inside|Khách đứng cạnh quầy.",
+"Restaurant: A waiter is standing ___ a table.|beside|on;between|beside = bên cạnh.",
+"Restaurant: A handbag is ___ the table where the man and woman are sitting.|under|on;behind|Túi xách dưới gầm bàn.",
+"Restaurant: A chef is in the kitchen, ___ the oven.|in front of|inside;under|Đầu bếp đứng trước lò nướng.",
+"Restaurant: There are flowers ___ a vase.|in|under;between|Hoa cắm trong bình.",
+"Restaurant: There is a waiter standing ___ the kitchen.|outside|inside;under|Đứng bên ngoài nhà bếp.",
+"Restaurant: There is a clock on the wall ___ two pictures.|between|under;inside|Đồng hồ ở giữa hai bức tranh.",
+"Restaurant: Fish are ___ the fish tank.|inside|on;behind|Cá ở bên trong bể.",
+"Restaurant: A worker is ___ the front desk welcoming customers.|behind|on;under|Nhân viên đứng sau quầy.",
+"Restaurant: There is a menu ___ a table.|on|under;inside|Thực đơn đặt trên bàn."]},
+{id:'pron',s:'esl',u:'Ngữ pháp',t:'Personal pronouns',tip:'Chủ ngữ: I you he she we they it · Tân ngữ: me you him her us them it',q:[
+"___ are not coming to our party anymore.|You|Them;Me|Chủ ngữ: You.",
+"Would ___ like some cheesecake for dessert?|you|them;him|Would you like…?",
+"I love my sister. ___'s really kind to me.|She|Her;He|Chị gái là con gái, làm chủ ngữ: She.",
+"I love my sister. She's really kind to ___.|me|I;my|Tân ngữ của I là me.",
+"Jack saw ___ in the park. They were on the swings.|them|they;we|Tân ngữ số nhiều: them.",
+"It's broken. Can you take a look at ___?|it|he;they|Đồ vật: it.",
+"___ were happy that our train had finally arrived.|We|Us;Our|our train → chủ ngữ We.",
+"I showed ___ a photograph. He was suspicious.|him|he;his|Tân ngữ: him.",
+"He is a brilliant dancer. We're proud of ___.|him|he;his|Tân ngữ: him.",
+"I went to see my Aunt in hospital. ___'s recovering well.|She|Her;He|Aunt là nữ: She.",
+"I'm going shopping, do you want to come with ___?|me|I;my|Tân ngữ: me.",
+"Are ___ going to finish that painting?|you|them;him|Are you…?"]},
+{id:'adj',s:'esl',u:'Ngữ pháp',t:'Comparative and superlative',tip:'big → bigger → biggest · happy → happier → happiest · good → better → best',q:[]},
+{id:'past',s:'esl',u:'Ngữ pháp',t:'Past tense verbs',tip:'Có quy tắc: thêm -ed (played). Bất quy tắc: go → went, eat → ate, see → saw, write → wrote, swim → swam, say → said',q:[
+"play → past|played|plaied;plaid|Thêm -ed.",
+"eat → past|ate|eated;eat|Bất quy tắc.",
+"walk → past|walked|walkd;walket|Thêm -ed.",
+"see → past|saw|seed;seen|Bất quy tắc.",
+"stop → past|stopped|stoped;stopt|Gấp đôi p rồi thêm -ed.",
+"write → past|wrote|writed;writ|Bất quy tắc.",
+"help → past|helped|helpt;helpped|Thêm -ed.",
+"swim → past|swam|swimmed;swum|Bất quy tắc.",
+"Yesterday, I ___ football. (play)|played|play;plays|Yesterday → quá khứ.",
+"Last night, we ___ noodles. (eat)|ate|eated;eat|eat → ate.",
+"She ___ her room on Saturday. (clean)|cleaned|clean;cleant|Thêm -ed.",
+"He ___ a bird in the garden. (see)|saw|seed;sees|see → saw.",
+"They ___ in the pool. (swim)|swam|swimmed;swims|swim → swam.",
+"Fix the mistake: Yesterday I play football.|Yesterday I played football.|Yesterday I plaied football.;Yesterday I plays football.|Quá khứ: played.",
+"Fix the mistake: She eated ice cream.|She ate ice cream.|She eat ice cream.;She eaten ice cream.|eat → ate.",
+"Fix the mistake: We swimmed in the sea.|We swam in the sea.|We swim in the sea.;We swimed in the sea.|swim → swam.",
+"Fix the mistake: He taked a photo.|He took a photo.|He take a photo.;He tooked a photo.|take → took."]},
+{id:'pastsort',s:'esl',u:'Ngữ pháp',t:'Regular or irregular?',tip:'Có quy tắc thì có đuôi -ed. Bất quy tắc thì đổi hẳn dạng từ.',sort:{cols:['Regular (-ed)','Irregular'],items:[['played',0],['wrote',1],['jumped',0],['swam',1],['helped',0],['said',1],['cleaned',0],['went',1]]}},
+{id:'freq',s:'esl',u:'Ngữ pháp',t:'Adverbs of frequency',tip:'never 0% · hardly ever · sometimes · often · always 100%',q:[
+"Which word means 100%?|always|never;sometimes|always = luôn luôn.",
+"Which word means 0%?|never|always;often|never = không bao giờ.",
+"Which is the correct sentence?|I always play tennis.|I play always tennis.;Always I tennis play.|Chủ ngữ + trạng từ + động từ.",
+"Which is the correct sentence?|She often reads books.|She reads often books.;Often she books reads.|Chủ ngữ + trạng từ + động từ.",
+"How often do you eat vegetables? (100%)|I always eat vegetables.|I never eat vegetables.;I eat vegetables always.|100% = always.",
+"How often do you go camping? (0%)|I never go camping.|I always go camping.;I go never camping.|0% = never.",
+"Which word means 'almost never'?|hardly ever|often;always|hardly ever = hầu như không.",
+"Put in order: never · sometimes · always (from 0% to 100%)|never → sometimes → always|always → sometimes → never;sometimes → never → always|Từ ít đến nhiều."]},
+{id:'read',s:'esl',u:'Đọc hiểu · Global English Stage 3',t:'Reading',read:true},
+/* ---------------- MATHS ---------------- */
+{id:'m1',s:'math',u:'Unit 1 · Numbers to 1000',t:'Place value, compare and round',tip:'H = trăm, T = chục, O = đơn vị. Làm tròn đến 10 xem hàng đơn vị, đến 100 xem hàng chục.',q:[
+"Write the number: 5 hundreds, 2 tens and 8 ones.|=528|500 + 20 + 8 = 528.",
+"704 = ___ hundreds + 0 tens + 4 ones|=7|704 có 7 trăm.",
+"463 = 3 hundreds + ___ tens + 3 ones|=16|Đổi 1 trăm = 10 chục: 6 + 10 = 16 chục.",
+"Mia says 352 = 2 hundreds + 15 tens + 2 ones. Is she right?|Yes|No|200 + 150 + 2 = 352.",
+"476 ___ 467|>|<;=|Hàng trăm bằng nhau, hàng chục 7 > 6.",
+"803 ___ 830|<|>;=|Hàng chục 0 < 3.",
+"Two hundred and six ___ 260|<|>;=|206 < 260.",
+"419 ___ 491|<|>;=|Hàng chục 1 < 9.",
+"350 ___ three hundred and fifty|=|<;>|Hai số bằng nhau.",
+"619 in words|six hundred and nineteen|six hundred and ninety;sixty-nineteen|619 = six hundred and nineteen.",
+"Round 347 to the nearest 10.|=350|Hàng đơn vị 7 ≥ 5 → làm tròn lên.",
+"Round 347 to the nearest 100.|=300|Hàng chục 4 < 5 → làm tròn xuống.",
+"Round 467 to the nearest 100.|=500|Hàng chục 6 ≥ 5 → làm tròn lên.",
+"Round 283 to the nearest 10.|=280|Hàng đơn vị 3 < 5 → làm tròn xuống.",
+"10 more than 582|=592|Thêm 1 chục.",
+"10 less than 582|=572|Bớt 1 chục.",
+"100 more than 582|=682|Thêm 1 trăm.",
+"100 less than 582|=482|Bớt 1 trăm.",
+"10 less than 57|=47|57 − 10.",
+"10 more than 230|=240|230 + 10.",
+"215, 225, 235, ___|=245|Quy luật +10.",
+"692, 592, 492, ___|=392|Quy luật −100.",
+"87, 77, 67, ___, 47|=57|Quy luật −10.",
+"3, 9, 15, 21, ___|=27|Quy luật +6.",
+"Tom says 549 rounds to 600 to the nearest 100. Is he right?|No|Yes|Hàng chục là 4 nên làm tròn xuống 500.",
+"Which number has a 4 in the tens place?|146|461;214|146: 1 trăm, 4 chục, 6 đơn vị.",
+"Which is the smallest?\n709 · 790 · 697 · 769|697|709;769|697 có ít trăm nhất.",
+"Write a number larger than 625 but smaller than 630.|627|624;631|626, 627, 628, 629 đều đúng.",
+"9 − ___ = 3 + 2|=4|3 + 2 = 5, 9 − 4 = 5.",
+"___ + 5 = 15 − 3|=7|15 − 3 = 12, 7 + 5 = 12.",
+"Which number is even?|14|11;7|Số chẵn tận cùng 0, 2, 4, 6, 8.",
+"Which number is odd?|15|20;8|Số lẻ tận cùng 1, 3, 5, 7, 9."]},
+{id:'m3',s:'math',u:'Unit 3 · Addition and Subtraction',t:'3-digit add and subtract',tip:'Đặt thẳng hàng trăm, chục, đơn vị. Nhớ 10 đơn vị thành 1 chục.',q:[
+"243 + 125 =|=368|Cộng từng hàng.",
+"406 + 271 =|=677|Cộng từng hàng.",
+"368 + 257 =|=625|Nhớ khi cộng hàng đơn vị và hàng chục.",
+"485 + 176 =|=661|Nhớ 2 lần.",
+"584 − 231 =|=353|Trừ từng hàng.",
+"What is 35 less than 476?|=441|476 − 35.",
+"602 − 178 =|=424|Mượn 1 trăm đổi thành 10 chục.",
+"731 − 486 =|=245|Mượn 2 lần.",
+"A pupil says 278 + 145 = 313. What is the right answer?|=423|Bạn ấy quên nhớ 1 trăm.",
+"Ben says 500 − 175 = 435. What is the right answer?|=325|500 − 175 = 325.",
+"There are 235 red and 146 blue counters. How many altogether?|=381|235 + 146.",
+"A library has 700 books. 238 are borrowed. Then 105 return. How many books are in the library now?|=567|700 − 238 + 105.",
+"Sara says 400 − 99 = 399. What is the right answer?|=301|400 − 100 + 1 = 301.",
+"Best estimate for 298 + 135|430|330;530|300 + 130 ≈ 430.",
+"298 + 135 =|=433|Cộng có nhớ.",
+"Best estimate for 482 − 219|260|160;360|480 − 220 ≈ 260.",
+"482 − 219 =|=263|Trừ có mượn.",
+"4 oranges, 6 lemons and 3 pears. How many pieces of fruit?|=13|4 + 6 + 3."]},
+{id:'m4',s:'math',u:'Unit 4 · 3D and 2D shapes',t:'Faces, edges and vertices',tip:'Vertex = đỉnh (góc). Hình lập phương: 6 mặt vuông, 12 cạnh, 8 đỉnh.',q:[
+"How many faces does a cube have?|=6|6 mặt vuông.",
+"How many edges does a cube have?|=12|12 cạnh.",
+"How many vertices does a cube have?|=8|8 đỉnh.",
+"How many faces does a cuboid have?|=6|Hình hộp chữ nhật cũng có 6 mặt.",
+"How many vertices does a cuboid have?|=8|8 đỉnh.",
+"A ball is a ___.|sphere|cylinder;cone|Quả bóng: hình cầu.",
+"A tin can is a ___.|cylinder|cone;cube|Lon: hình trụ.",
+"A party hat is a ___.|cone|cylinder;pyramid|Mũ sinh nhật: hình nón.",
+"A dice is a ___.|cube|cuboid;sphere|Xúc xắc: hình lập phương.",
+"A box is usually a ___.|cuboid|sphere;cone|Hộp: hình hộp chữ nhật.",
+"Which solid can roll?|sphere|cube;cuboid|Có mặt cong nên lăn được.",
+"How many sides does a pentagon have?|=5|Ngũ giác: 5 cạnh.",
+"How many sides does a hexagon have?|=6|Lục giác: 6 cạnh.",
+"How many sides does an octagon have?|=8|Bát giác: 8 cạnh.",
+"A regular polygon has ___.|equal sides and equal angles|4 sides;curved sides|Đa giác đều: cạnh và góc bằng nhau.",
+"A cube and a square both have squares. Are they the same shape?|No — a cube is 3D, a square is 2D|Yes, they are the same;No — a square is bigger|Hình vuông phẳng (2D), hình lập phương là khối (3D).",
+"How many curved surfaces does a sphere have?|=1|Hình cầu có 1 mặt cong."]},
+{id:'m5',s:'math',u:'Unit 5 · Multiplication and Division',t:'×2, ×5, ×10 and sharing',tip:'Bội của 2 là số chẵn. Bội của 5 tận cùng 0 hoặc 5. Bội của 10 tận cùng 0.',q:[
+"Which is a multiple of 2?|18|13;25|Số chẵn.",
+"Which is a multiple of 2?|32|47;25|Số chẵn.",
+"Which is a multiple of 5?|55|22;64|Tận cùng 5.",
+"Which is a multiple of 5?|30|41;22|Tận cùng 0.",
+"5, 10, 15, ___|=20|Quy luật +5.",
+"Is 70 a multiple of 2, 5 and 10?|Yes|No|70 chẵn và tận cùng 0.",
+"4 × 6 = 24, so 24 ÷ 6 = ___|=4|Nhân và chia ngược nhau.",
+"If 5 × 8 = 40, then 40 ÷ 8 = ___|=5|Nhân và chia ngược nhau.",
+"7 × 10 =|=70|Nhân 10 thêm số 0.",
+"9 × 5 =|=45|Đếm 5: 5, 10, … 45.",
+"24 ÷ 2 =|=12|Một nửa của 24.",
+"There are 6 bags with 5 apples each. How many apples?|=30|6 × 5.",
+"30 apples are shared equally into 5 bags. How many in each bag?|=6|30 ÷ 5.",
+"Amy says 8 × 5 = 45. What is the right answer?|=40|8 × 5 = 40.",
+"One pack has 8 crayons. How many crayons in 10 packs?|=80|8 × 10.",
+"20 apples, 5 apples in each bag. How many bags?|=4|20 ÷ 5.",
+"2 × 6 =|=12|",
+"5 × 4 =|=20|",
+"10 × 3 =|=30|",
+"3 × 5 =|=15|",
+"10 × 9 =|=90|",
+"20 ÷ 2 =|=10|",
+"30 ÷ 5 =|=6|",
+"Lan made one mistake. Which one?|10 × 6 = 16|2 × 7 = 14;5 × 3 = 15|10 × 6 = 60.",
+"5 × 2 = 10 × 1|True|False|Cả hai đều bằng 10.",
+"4 × 3 = 2 × 5|False|True|12 khác 10."]},
+{id:'venn',s:'math',u:'Unit 5 · Multiplication and Division',t:'Sort: multiples of 2 and 5',tip:'Số vừa là bội của 2 vừa là bội của 5 thì tận cùng là 0.',sort:{cols:['Only multiples of 2','Multiples of 2 and 5','Only multiples of 5'],items:[['14',0],['25',2],['20',1],['35',2],['18',0],['40',1],['15',2],['8',0]]}},
+{id:'m6',s:'math',u:'Unit 6 · Measurement, Area and Perimeter',t:'cm, m, km, area and perimeter',tip:'100 cm = 1 m · 1000 m = 1 km · Chu vi = tổng các cạnh · Diện tích = số ô vuông bên trong',q:[
+"Best unit for a pencil|cm|m;km|Vật nhỏ: cm.",
+"Best unit for a bus|m|cm;km|Xe buýt dài vài mét.",
+"Best unit for the distance between cities|km|m;cm|Quãng đường xa: km.",
+"Best estimate for a door|2 m|2 cm;2 km|Cửa cao khoảng 2 m.",
+"Best unit for the length of an ant|cm|m;km|Vật rất nhỏ.",
+"Best unit from Hanoi to Da Nang|km|m;cm|Quãng đường rất xa.",
+"Best unit for a football field|m|cm;km|Sân bóng dài khoảng 100 m.",
+"3 m = ___ cm|=300|1 m = 100 cm.",
+"2 km = ___ m|=2000|1 km = 1000 m.",
+"½ metre = ___ cm|=50|Nửa của 100.",
+"¼ metre = ___ cm|=25|Một phần tư của 100.",
+"6 metres = ___ cm|=600|6 × 100.",
+"½ kilometre = ___ m|=500|Nửa của 1000.",
+"¼ kilometre = ___ m|=250|Một phần tư của 1000.",
+"5 kilometres = ___ m|=5000|5 × 1000.",
+"A child says a classroom is 8 cm long. What is more sensible?|8 m|8 km;8 cm|Phòng học dài khoảng vài mét.",
+"A rectangle is 9 cm long and 2 cm wide. Perimeter = ___ cm|=22|9 + 2 + 9 + 2.",
+"Jane says the perimeter of a 9 cm by 2 cm rectangle is 9 + 2 = 11 cm. Correct?|No, it is 22 cm|Yes;No, it is 18 cm|Phải cộng cả 4 cạnh.",
+"A line is 6.7 cm long. Round to the nearest cm.|=7|0.7 ≥ 0.5 → làm tròn lên.",
+"A square has sides of 5 cm. Perimeter = ___ cm|=20|4 × 5.",
+"A square has sides of 5 cm. Area = ___ square cm|=25|5 × 5.",
+"A rectangle 4 squares across and 3 squares down. Area = ___ square units|=12|4 × 3.",
+"A rectangle 4 squares across and 3 squares down. Perimeter = ___ units|=14|4 + 3 + 4 + 3.",
+"A rectangle 4 cm by 2 cm. Area = ___ square cm|=8|4 × 2.",
+"A square 3 cm by 3 cm. Area = ___ square cm|=9|3 × 3.",
+"A regular pentagon: all 5 sides are 4 cm. Perimeter = ___ cm|=20|5 × 4."]},
+{id:'m7',s:'math',u:'Unit 7 · Fractions',t:'Fractions of shapes',tip:'Mẫu số = số phần bằng nhau. Tử số = số phần được chọn. Các phần phải bằng nhau.',q:[
+"A pizza is cut into 6 equal slices. 2 are eaten. What fraction is eaten?|2/6|2/4;6/2|Ăn 2 trong 6 phần.",
+"A pizza is cut into 6 equal slices. 2 are eaten. What fraction is left?|4/6|2/6;6/4|Còn 4 trong 6 phần.",
+"1/2 = ___/4|=2|1/2 = 2/4.",
+"1/2 = ___/8|=4|1/2 = 4/8.",
+"1/3 = ___/6|=2|1/3 = 2/6.",
+"Is 2/4 equal to 4/8?|Yes|No|Cả hai đều bằng 1/2.",
+"Which is an equivalent pair?|1/2 and 2/4|1/2 and 1/4;1/3 and 3/1|1/2 = 2/4.",
+"Tom says 2/6 is the same as 1/3. Is he correct?|Yes|No|2/6 = 1/3.",
+"The denominator tells us ___.|the number of equal parts|the shaded parts;the size of the shape|Mẫu số là số phần bằng nhau.",
+"Shade 2/5 of a strip with 5 equal parts. How many parts do you shade?|=2|Tô 2 phần.",
+"A shape is cut into 4 parts that are NOT equal. Is one part 1/4?|No — the parts must be equal|Yes;Only if it is shaded|Các phần phải bằng nhau."]},
+{id:'dbl',s:'math',u:'Bài về nhà · Doubles and bonds',t:'Doubles to 20 and bonds to 10',tip:'Gấp đôi = cộng số đó với chính nó. Cặp số cộng lại bằng 10.',q:[
+"1 + 1 =|=2|","2 + 2 =|=4|","3 + 3 =|=6|","4 + 4 =|=8|","5 + 5 =|=10|","6 + 6 =|=12|","7 + 7 =|=14|","8 + 8 =|=16|","9 + 9 =|=18|","10 + 10 =|=20|",
+"7 + ___ = 10|=3|","5 + ___ = 10|=5|","___ + 8 = 10|=2|","___ + 4 = 10|=6|","9 + ___ = 10|=1|"]},
+{id:'carroll',s:'math',u:'Sorting · Carroll diagram',t:'Sea creature Carroll diagram',tip:'Xếp mỗi con vào đúng ô: theo hàng (bơi được hay không) và theo cột (có chân/tay hay không).',sort:{cols:['Has legs/arms','No legs/arms'],rows:['Can swim','Cannot swim'],items:[['octopus',0,0,'octopus'],['seahorse',1,0,'seahorse'],['fish',1,0,'fish'],['eel',1,0,'eel'],['starfish',0,1,'starfish'],['crab',0,1,'crab']]}},
+/* ---------------- SCIENCE ---------------- */
+{id:'alive',s:'sci',u:'Living things',t:'Alive, once alive or never alive?',tip:'Alive: đang sống. Once alive: từng sống (lá khô, khúc gỗ). Never alive: chưa bao giờ sống.',sort:{cols:['Alive','Once alive','Never alive'],items:[['worm',0],['coconut tree',0],['sunflower',0],['cat',0],['ladybird',0],['cactus',0],['dead leaf',1],['wooden log',1],['metal spoon',2],['sun',2],['television',2],['stone',2]]}},
+{id:'plants',s:'sci',u:'Plants and science skills',t:'Plants, needs and enquiry',tip:'Rễ hút nước, thân nâng cây và dẫn nước, lá làm thức ăn nhờ ánh sáng, hoa tạo hạt.',q:[
+"What do roots do?|Take in water and hold the plant in the soil.|Make food using light.;Help the plant make seeds.|Rễ hút nước và giữ cây.",
+"What does the stem do?|Carries water and holds the plant up.|Make food using light.;Take in water from the soil.|Thân dẫn nước, nâng cây.",
+"What do leaves do?|Make food using light.|Help the plant make seeds.;Hold the plant in the soil.|Lá làm thức ăn.",
+"What do flowers do?|Help the plant make seeds.|Make food using light.;Carry water.|Hoa giúp tạo hạt.",
+"A ladybird and a cactus are living things. Do they both need water and air?|Yes, both need water and air|Only the ladybird;Only the cactus|Mọi sinh vật cần nước và không khí.",
+"A seedling becomes a larger plant. Which life process?|growth|reproduction;nutrition|Lớn lên: growth.",
+"A flowering plant makes seeds that grow into new plants. Which life process?|reproduction|growth;nutrition|Sinh sản: reproduction.",
+"Which could make a plant wilt?|No water for several days.|Enough water and a suitable place.;Enough air, light, water and warmth.|Thiếu nước làm cây héo.",
+"Which could also make a plant wilt?|Too much heat.|Enough water and a suitable place.;Enough air, light and warmth.|Quá nóng làm cây héo.",
+"Which tool measures a plant's height?|ruler|thumb;scale|Thước đo chiều cao.",
+"Why is a ruler better than a thumb?|Everyone uses a unit of the same size.|Thumbs are prettier.;Rulers make plants grow.|Đơn vị đo phải giống nhau.",
+"A plant was 6 cm in week 1 and 14 cm in week 3. How much did it grow?|=8|14 − 6 = 8 cm.",
+"Seedlings A (suitable light), B (very little light), C (no light). Which is healthiest?|A|B;C|Cây A có đủ ánh sáng.",
+"In this test, what do we change?|amount of light|amount of water;kind of plant|Chỉ thay đổi ánh sáng.",
+"Which conclusion do the results support?|Suitable light helps plants stay healthy.|Plants stay healthiest with no light.;Plants do not need water.|Cây A khỏe nhất.",
+"Bar chart: the seedling is 6 cm on Day 5. How tall on Day 5?|=6|Đọc cột Day 5.",
+"Draw the same seedling each day. Enquiry type?|observing over time|research;fair testing|Quan sát theo thời gian.",
+"Use a book to find out about roots. Enquiry type?|research|pattern seeking;fair testing|Tìm hiểu trong sách: research.",
+"Sort leaves by their edges. Enquiry type?|identifying and classifying|observing over time;research|Phân loại: identifying and classifying.",
+"Measure many leaves and look for a link between length and width. Enquiry type?|pattern seeking|fair testing;research|Tìm quy luật: pattern seeking."]},
+{id:'slg',s:'sci',u:'Unit 2.1 · Solids, liquids and gases',t:'Sort: solid, liquid or gas',tip:'Chất rắn giữ hình dạng. Chất lỏng chảy và theo hình vật chứa. Chất khí lan ra đầy không gian.',sort:{cols:['Solid','Liquid','Gas'],items:[['rock',0],['pencil',0],['book',0],['chair',0],['metal spoon',0],['bread',0],['milk',1],['juice',1],['water',1],['honey',1],['cooking oil',1],['air',2],['water vapour',2],['oxygen',2],['helium in a balloon',2],['carbon dioxide',2]]}},
+{id:'slgq',s:'sci',u:'Unit 2.1 · Solids, liquids and gases',t:'States of matter quiz',tip:'shape · container · space',q:[
+"A solid keeps its own ___.|shape|container;space|Chất rắn giữ hình dạng.",
+"A liquid takes the shape of its ___.|container|shape;space|Chất lỏng theo hình vật chứa.",
+"A gas spreads out to fill the ___.|space|shape;container|Chất khí lan khắp không gian.",
+"Which one flows and takes the shape of the bottom of its container?|liquid|solid;gas|Chất lỏng chảy được.",
+"Which one keeps its own shape?|solid|liquid;gas|Chất rắn.",
+"Which one spreads out to fill the whole container?|gas|solid;liquid|Chất khí.",
+"What state is an ice cube?|solid|liquid;gas|Đá là chất rắn.",
+"What does ice become when it melts?|water|steam;air|Đá tan thành nước.",
+"What state is water vapour?|gas|liquid;solid|Hơi nước là chất khí.",
+"Why does water take the shape of the cup?|Because a liquid takes the shape of its container.|Because water is cold.;Because the cup is a gas.|Tính chất của chất lỏng.",
+"Which sentence is correct?|A liquid takes the shape of its container.|A liquid keeps its own shape.;A liquid is always colourless.|",
+"Honey is a ___.|liquid|solid;gas|Mật ong chảy được.",
+"Air in a balloon is a ___.|gas|liquid;solid|Không khí là chất khí."]},
+{id:'diss',s:'sci',u:'Unit 2.3 · Dissolving',t:'Dissolving and fair testing',tip:'soluble = tan được · insoluble = không tan · transparent = trong suốt',q:[
+"dissolving means ___.|A solid mixes into a liquid to form a solution.|Cannot dissolve in water.;Lets light through.|Hòa tan.",
+"soluble means ___.|Can dissolve in water.|Cannot dissolve in water.;Lets light through.|Tan được.",
+"insoluble means ___.|Cannot dissolve in water.|Can dissolve in water.;Lets light through.|Không tan.",
+"transparent means ___.|Lets light through so we can see clearly.|Can dissolve in water.;Cannot dissolve in water.|Trong suốt.",
+"Sugar is still there after it dissolves in water.|True|False|Đường vẫn còn, chỉ là không nhìn thấy.",
+"Dissolved sugar passes through filter paper with water.|True|False|Đường đã tan đi qua giấy lọc.",
+"Sugar is gone forever when it dissolves.|False|True|Đường vẫn ở trong nước.",
+"Sand does not dissolve in water.|True|False|Cát không tan.",
+"Salt can dissolve in water.|True|False|Muối tan trong nước.",
+"Is dissolved salt still in the water?|Yes|No|Muối vẫn ở trong nước.",
+"Dan tests which sweet dissolves fastest in cold, warm and hot water. What should he change?|the temperature of the water|the size of the sweet;the amount of water|Chỉ thay đổi một yếu tố.",
+"What should Dan keep the same?|the size of the sweet and the amount of water|the temperature of the water;nothing|Giữ các yếu tố khác như nhau.",
+"What will Dan measure?|the time it takes to dissolve|the colour of the cup;how tall Dan is|Đo thời gian.",
+"Salt in warm water or cool water: which dissolves faster?|warm water|cool water;the same|Nước ấm làm tan nhanh hơn.",
+"Which question can we test?|Does sugar dissolve in water?|Is sugar the nicest material?;Is my cup beautiful?|Câu hỏi kiểm tra được bằng thí nghiệm."]},
+{id:'disssort',s:'sci',u:'Unit 2.3 · Dissolving',t:'Sort: soluble or insoluble?',tip:'Vật nào tan trong nước?',sort:{cols:['Soluble in water','Insoluble in water'],items:[['sugar',0],['salt',0],['baking soda',0],['sand',1],['rice',1],['stones',1]]}},
+{id:'filter',s:'sci',u:'Unit 2.4 · Filtering and separating',t:'Filtering and separating mixtures',tip:'mixture = hỗn hợp · filter / funnel / filter paper / beaker · magnet hút sắt · sieve rây',q:[
+"Two or more materials mixed together make a ___.|mixture|solid;liquid|Hỗn hợp.",
+"We use a ___ to separate sand from water.|filter|magnet;sieve|Lọc bằng giấy lọc.",
+"Sand is a ___.|solid|liquid;gas|Cát là chất rắn.",
+"Water is a ___.|liquid|solid;gas|Nước là chất lỏng.",
+"Filtering helps us ___ a mixture.|separate|dissolve;mix|Lọc để tách hỗn hợp.",
+"Filtering separates sand from water.|True|False|",
+"Sand stays in the filter paper.|True|False|",
+"Water passes through the filter paper.|True|False|",
+"Sand dissolves in water.|False|True|Cát không tan.",
+"Where does the sand stay?|In the filter paper.|In the beaker.;In the water.|Cát nằm lại trên giấy lọc.",
+"Where does the water collect?|In the beaker.|In the filter paper.;In the funnel.|Nước chảy xuống cốc.",
+"Separate sand from sugar water. Which method?|filtering|dissolving;sorting|Lọc giữ lại cát.",
+"Which tool can pick out steel paper clips from plastic buttons?|magnet|filter funnel;sieve|Nam châm hút thép.",
+"Which tool can separate sand from rocks?|sieve|magnet;filter paper|Rây giữ lại đá to.",
+"Iron paper clips and dry rice: which equipment?|magnet|sieve;hands|Nam châm hút kẹp sắt.",
+"Large pebbles and fine sand: which equipment?|sieve|magnet;hands|Rây.",
+"Red buttons and blue buttons: which equipment?|hands|magnet;sieve|Nhặt bằng tay theo màu.",
+"Will water pass through plastic wrap with no holes?|No — there are no holes|Yes;Only hot water|Màng nhựa không có lỗ.",
+"Safe or unsafe: Pour the mixture slowly.|Safe|Unsafe|An toàn.",
+"Safe or unsafe: Taste the water after filtering.|Unsafe|Safe|Không được nếm.",
+"Safe or unsafe: Keep the equipment steady.|Safe|Unsafe|An toàn.",
+"Safe or unsafe: Wipe up spills.|Safe|Unsafe|An toàn.",
+"iron ore → ___ → iron|smelting|filtering;sieving|Nung chảy quặng sắt.",
+"Which is a fuel?|petrol|iron;aluminium|Xăng là nhiên liệu.",
+"Which is also a fuel?|diesel|iron;aluminium|Dầu diesel là nhiên liệu.",
+"Oil and natural gas are found underground in some ___.|rocks|leaves;clouds|Dầu khí nằm trong đá.",
+"Where does aluminium come from? Best enquiry type to find out?|research|fair testing;observing over time|Tìm hiểu tài liệu.",
+"Prediction: sand will pass through the filter paper. Result: sand stays in the filter paper. Do the results support the prediction?|No|Yes|Kết quả khác dự đoán."]},
+{id:'hard',s:'sci',u:'Materials',t:'Sort: hard or soft materials',tip:'Vật liệu cứng hay mềm?',sort:{cols:['Hard','Soft'],items:[['wood',0],['stone',0],['metal',0],['brick',0],['plastic',0],['diamond',0],['glass',0],['ceramic',0],['ice',0],['wool',1],['cotton',1],['leather',1],['fabric',1]]}},
+{id:'mock',s:'sci',u:'End of Semester 1 Mock Test',t:'Science Mock Test (Units 1 & 2)',tip:'Câu hỏi và đáp án theo đề Mock Test của lớp.',q:[
+"Which is alive?|butterfly|cotton T-shirt;metal key|Bướm là sinh vật sống.",
+"Which is alive?|seedling|stone;fallen leaf|Cây con đang sống.",
+"Which is once alive?|cotton T-shirt|stone;metal key|Vải cotton làm từ cây bông.",
+"Which is once alive?|fallen leaf|butterfly;metal key|Lá rụng từng là một phần của cây sống.",
+"Which is never alive?|metal key|seedling;fallen leaf|Kim loại chưa bao giờ sống.",
+"A wooden door is made of ___.|wood|metal;plastic|Cửa gỗ làm bằng gỗ.",
+"Why is a wooden door 'once alive'?|Wood came from a tree that was alive in the past.|Doors can open and close.;Doors are very big.|Gỗ lấy từ cây.",
+"Why is a toy robot NOT a living thing?|It does not grow, reproduce or need food, water and air.|It can walk across the floor.;It makes sounds.|Đồ chơi không có các quá trình sống.",
+"A sunflower turns its head to face the Sun. Life process?|sensitivity|reproduction;nutrition|Cảm ứng (cũng chấp nhận movement).",
+"A mother hen lays eggs that hatch into chicks. Life process?|reproduction|growth;sensitivity|Sinh sản.",
+"Green leaves use sunlight to make food. Life process?|nutrition|reproduction;movement|Dinh dưỡng.",
+"If a plant loses all of its roots, it cannot take in ___ from the soil.|water|seeds;food|Rễ hút nước (và chất dinh dưỡng).",
+"The stem holds the plant upright and ___ water to the leaves and flower.|carries|makes;eats|Thân dẫn nước.",
+"Without flowers, a flowering plant would not be able to make ___.|seeds|water;soil|Hoa tạo hạt.",
+"Coffee is a ___.|liquid|solid;gas|Cà phê là chất lỏng.",
+"Coffee is poured into a slimmer, taller cup. What happens to the amount of coffee?|It stays the same — only the shape changes.|It gets bigger.;It gets smaller.|Chất lỏng đổi hình dạng, lượng giữ nguyên.",
+"3 sugars are stirred into hot coffee. Can you still see the sugar grains?|No — the sugar dissolves|Yes — they float on top;Yes — they turn into gas|Đường hòa tan.",
+"Which is TRUE about gases?|A gas spreads out to fill the whole space inside a container.|A gas keeps its own fixed shape.;You can always see every type of gas.|",
+"Steam coming out of a kettle is water in the ___ state.|gas|solid;liquid|Hơi nước là chất khí.",
+"Iron nails, pebbles and dry sand are mixed. How do you take out the iron nails?|use a magnet|use a sieve;add water|Nam châm hút sắt.",
+"Then how do you separate the pebbles from the sand?|use a sieve|use a magnet;use filter paper|Cát lọt qua lỗ rây, sỏi ở lại.",
+"Cooked pasta and hot water are poured into a colander. What is this method called?|sieving|dissolving;handpicking|Rây (sieving).",
+"Could you use handpicking to separate pasta from hot water?|No — the water is hot and you cannot pick up a liquid|Yes, easily;Yes, with a magnet|",
+"Rubber in water: soluble or insoluble?|insoluble|soluble|Cao su không tan.",
+"Pebbles in water: soluble or insoluble?|insoluble|soluble|Sỏi không tan.",
+"Iron ore is…|a rock heated in smelting to get metal|burned for heating and cooking;used to make fuel for cars and planes|",
+"Oil is…|found underground and used to make fuel for cars and planes|a rock heated in smelting to get metal;picked from trees|",
+"Natural gas is…|found underground and burned for heating and cooking|a rock heated to get metal;used to make paper|",
+"Sam takes a sip from his beaker because he thinks it is plain water. Is this safe?|No — never eat or drink in a science room|Yes, if it looks clear;Yes, if it is cold|Dung dịch có thể có hại.",
+"Pot 1: warm room, 20 ml water. Pot 2: cold fridge, 5 ml water. Why is this NOT a fair test?|She changed two things: temperature and water.|She used soil in both pots.;She used bean seeds.|Chỉ được thay đổi một yếu tố.",
+"What is the only thing Amira should change?|the temperature (where the pots are)|the amount of water;the kind of seed|",
+"Measuring the plants every day for two weeks is ___.|observing over time|research;identifying and classifying|",
+"'I think the plant in the warm room will grow taller.' This is a ___.|prediction|result;conclusion|Dự đoán."]},
+/* ---------------- TIẾNG VIỆT (đề ôn tập của trường) ---------------- */
+{id:'tvd1',s:'tv',u:'Đề ôn tập cuối kì 1',t:'Đề 1: Quả bầu tiên',tip:'Đọc kỹ bài rồi trả lời. Câu tự luận được đổi thành câu chọn đáp án gợi ý.',passage:"Ở vùng nọ có chú bé nghèo, tốt bụng hay giúp đỡ mọi người, mọi vật quanh mình. Một buổi sáng mùa xuân, có một con chim én nhỏ bị thương, rơi xuống bãi đất trước cửa nhà chú bé. Chú bé hết lòng chăm sóc chim én và làm cho chim én một chiếc tổ. Khi vết thương của chim én đã lành thì mùa thu cũng đến. Chú bé bảo chim én hãy bay về phương Nam tránh rét kẻo mùa đông ở đây lạnh lắm, sang xuân ấm áp thì trở lại. Thế rồi, chú bé tung chim én lên trời. Én dang cánh bay lên. Nó nhập vào một đàn én lớn đang trên đường đến xứ sở ấm áp. Chim én rất vui khi sống cùng với bạn bè, nhưng không quên chú bé tốt bụng. Mùa xuân tới, chim én tìm về ngôi nhà của chú bé. Én sà xuống và thả trước mặt chú bé một hạt bầu. Chú bé vùi hạt bầu dưới đất. Chẳng bao lâu hạt bầu đã nảy mầm thành cây. Cây bầu lớn nhanh như thổi, ra hoa, kết quả. Nhưng lạ chưa, quả bầu to khổng lồ! Khi bổ ra, trong quả bầu đầy vàng bạc, châu báu và cả thức ăn ngon nữa.\n(Theo truyện Mẹ kể con nghe)",q:["Chú bé trong câu chuyện là người thế nào?|tốt bụng|chăm chỉ;ham chơi;học giỏi|Bài đọc: chú bé nghèo, tốt bụng, hay giúp đỡ mọi người.", "Khi thấy chim én bị thương, chú bé đã làm gì để giúp chim én?|chăm sóc và làm tổ cho chim én|băng bó vết thương cho chim én;đi tìm thức ăn cho chim én;đưa chim én về phương Nam|Chú bé hết lòng chăm sóc và làm cho én một chiếc tổ.", "Chim én bị thương vào mùa nào?|mùa xuân|mùa hè;mùa thu;mùa đông|Một buổi sáng mùa xuân.", "Nếu là chú bé, em nên chọn điều gì?|Thả chim én bay về phương Nam tránh rét.|Giữ chim én ở lại để có bạn chơi.|Mùa đông ở đây rất lạnh, én cần bay về nơi ấm áp.", "Chim én mang về tặng chú bé cái gì?|một hạt bầu|vàng bạc, châu báu;một chiếc tổ;một chú chim nhỏ|Én thả trước mặt chú bé một hạt bầu.", "Câu chuyện kết thúc thế nào?|Chim én đã không quên ơn và tặng cho chú bé một hạt bầu tiên.|Chim én đã bay đi với đàn và không nhớ gì đến chú bé.;Chim én đã quay trở lại sống vui vẻ với chú bé.;Chim én mang về cho chú bé nhiều vàng bạc, châu báu.|", "Câu chuyện muốn khuyên con điều gì?|Hãy sống tốt bụng, giúp đỡ người khác và biết ơn người đã giúp mình.|Không nên giúp đỡ các con vật.;Nên giữ chim én ở nhà để chơi.|Câu 5 là câu tự luận, đây là một gợi ý trả lời.", "Trong câu “quả bầu to khổng lồ”, từ “khổng lồ” là từ chỉ gì?|đặc điểm|sự vật;hoạt động|khổng lồ tả kích thước rất to.", "Trong câu “Khi bổ ra, trong quả bầu đầy vàng bạc”, từ “bổ ra” là từ chỉ gì?|hoạt động|sự vật;đặc điểm|bổ ra là việc làm."]},
+{id:'tvd2',s:'tv',u:'Đề ôn tập cuối kì 1',t:'Đề 2: Cậu bé đánh cá',tip:'Đọc kỹ bài rồi trả lời. Câu tự luận được đổi thành câu chọn đáp án gợi ý.',passage:"Lô-mô-nô-xốp sinh ra ở một ngôi làng hẻo lánh ở miền bắc nước Nga. Bảy tuổi, cậu đã theo cha đánh cá. Nhờ vậy, cậu học được nhiều kiến thức về biển và khí tượng. Rồi Lô-mô-nô-xốp được đi học. Nhưng cậu chỉ được học biết chữ rồi lại tiếp tục nghề đánh cá. Lúc rảnh cậu chỉ thích đọc sách. Càng lớn, cậu càng khát khao được đi học nhưng cha cậu không đồng ý. Cậu đến gặp thầy giáo cũ. Thầy Xu-bô-rép gom số tiền nhỏ dành dụm được, trao cho cậu và bảo: “Số tiền này có thể giúp con ăn đường từ đây đi Mát-xcơ-va”. Cậu đi bộ tới Mát-xcơ-va để đăng kí học. Ban đầu cậu theo học rất vất vả nhưng tiến bộ rất nhanh. Từ vị trí cuối lớp, một năm sau cậu đã đứng đầu lớp. Trong năm năm, cậu hoàn thành chương trình học tám năm, sau đó được vào học tiếp tại Học viện Pê-téc-bua, rồi từ đó được sang Đức, học Đại học Mác-buốc. Ba năm sau, Lô-mô-nô-xốp trở về Tổ quốc giảng dạy và nghiên cứu khoa học. Ông trở thành một nhà bác học lớn nhất thời đại.\n(Đào Tiến Thi)",q:["Năm lên bảy tuổi, Lô-mô-nô-xốp theo cha làm công việc gì?|Lô-mô-nô-xốp đã theo cha đánh cá.|Lô-mô-nô-xốp đã cùng cha đọc sách.;Lô-mô-nô-xốp đã cùng cha tới trường học.;Lô-mô-nô-xốp cùng cha chăn nuôi gia súc.|Bảy tuổi, cậu đã theo cha đánh cá.", "Lô-mô-nô-xốp đã vượt qua những khó khăn nào trong học tập?|Cha cậu không đồng ý cho cậu đi học, cậu không có tiền để đăng kí học.|Cha cậu đồng ý cho cậu đi học nhưng cậu không có tiền để đăng kí.;Cậu phải đi học xa nhà, không có sách vở và đồ dùng học tập.;Cậu đã đăng kí học nhưng cha cậu không đồng ý.|", "Việc làm của thầy Xu-bô-rép cho thấy thầy là người như thế nào?|Thầy giáo sẵn sàng giúp đỡ học trò khi gặp khó khăn.|Thầy giáo chỉ quan tâm đến những học trò giỏi.;Thầy giáo luôn nghiêm khắc và quan tâm đến học trò.;Thầy giáo thường nhắc nhở học trò khi các em chưa hoàn thành nhiệm vụ.|Thầy gom tiền dành dụm để giúp cậu.", "Vì sao từ một cậu bé đánh cá, Lô-mô-nô-xốp trở thành nhà bác học vĩ đại?|Vì cậu ham học, chăm chỉ và không bỏ cuộc.|Vì cậu được sinh ra ở thành phố lớn.;Vì cha cậu muốn cậu đi học.|Câu 4 là câu tự luận, đây là một gợi ý trả lời.", "Lúc rảnh, cậu bé thích làm gì?|đọc sách|đánh cá;chơi đùa|Lúc rảnh cậu chỉ thích đọc sách.", "Quê hương của Lô-mô-nô-xốp ở đâu?|một ngôi làng hẻo lánh ở miền bắc nước Nga|thành phố Mát-xcơ-va;nước Đức|", "Cậu đến Mát-xcơ-va bằng cách nào?|đi bộ|đi tàu hỏa;đi ô tô|Cậu đi bộ tới Mát-xcơ-va.", "Câu nào đặt dấu phẩy đúng?|Cậu bé thích đọc sách, khám phá và quan sát thiên nhiên.|Cậu bé thích đọc, sách khám phá và quan sát thiên nhiên.;Cậu bé, thích đọc sách khám phá và quan sát thiên nhiên.|Dấu phẩy ngăn cách các hoạt động.", "Câu nào đặt dấu phẩy đúng?|Lô-mô-nô-xốp trở về Tổ quốc giảng dạy, nghiên cứu khoa học.|Lô-mô-nô-xốp, trở về Tổ quốc giảng dạy nghiên cứu khoa học.;Lô-mô-nô-xốp trở về Tổ quốc giảng dạy nghiên cứu, khoa học.|Dấu phẩy ngăn cách hai hoạt động.", "Từ nào không cùng nhóm?\nquyển vở, thước kẻ, cái mũ, hộp bút, cặp sách|cái mũ|quyển vở;thước kẻ;hộp bút|cái mũ không phải đồ dùng học tập.", "Từ nào không cùng nhóm?\nmàu đỏ, bông hoa, mềm mại, tròn, xinh đẹp|bông hoa|màu đỏ;mềm mại;xinh đẹp|bông hoa là từ chỉ sự vật, các từ còn lại chỉ đặc điểm.", "Từ nào không cùng nhóm?\nquả bóng, đá cầu, bơi lội, nhảy dây, đọc sách|quả bóng|đá cầu;bơi lội;nhảy dây|quả bóng là sự vật, các từ còn lại chỉ hoạt động."]},
+{id:'tvd3',s:'tv',u:'Đề ôn tập cuối kì 1',t:'Đề 3: Cô chủ không biết quý tình bạn',tip:'Đọc kỹ bài rồi trả lời. Câu tự luận được đổi thành câu chọn đáp án gợi ý.',passage:"Một cô bé nuôi một con gà trống rất đẹp. Sáng sáng, gà trống gáy vang:\n- Ò... ó... o! Xin chào cô chủ tí hon!\nMột hôm nhìn thấy gà mái của bà hàng xóm có lớp lông tơ dày, ấm áp, cô bé liền đòi đổi gà trống lấy gà mái. Chẳng ngày nào gà mái quên đẻ một quả trứng hồng. Hôm khác, bà hàng xóm mua về một con vịt. Cô bé nài nỉ bà đổi gà lấy vịt và thích thú ngắm vịt bơi lội trên sông. Không lâu sau, người họ hàng đến chơi, dắt theo một chú chó nhỏ. Cô bé lại đòi đổi vịt lấy chó. Cô kể lể với chú chó:\n- Tôi có một con gà trống, ta đổi lấy gà mái. Rồi tôi đổi gà lấy lấy vịt. Còn lần này tôi đổi vịt lấy bạn đấy!\nĐêm đến, chú chó cạy cửa trốn đi:\n- Tôi không muốn kết thân với một cô chủ không biết quý tình bạn.\n(Theo Ô-xê-ê-va, Thuý Toàn dịch)",q:["Lúc đầu cô bé nuôi con vật gì?|Một con gà trống rất đẹp.|Một chú chó nhỏ.;Một con vịt.;Một con gà mái.|", "Vì sao cô bé đổi gà trống lấy gà mái?|Vì cô bé muốn có gà mái để đẻ trứng.|Vì cô bé không thích nuôi gà trống nữa.;Vì bà hàng xóm muốn nuôi gà trống.;Vì gà trống không biết gáy.|", "Cuối cùng, chú chó đã làm gì?|cạy cửa trốn đi vì không muốn kết thân với cô bé|vui vẻ ở lại làm bạn với cô bé;chạy về nhà tìm chủ của mình;rủ cô bé đi chơi cùng|", "Việc nào xảy ra đầu tiên?|Cô bé nuôi một con gà trống rất đẹp.|Cô bé đổi gà trống lấy gà mái.;Cô bé đổi gà mái lấy một con vịt.;Cô bé đổi con vịt lấy một chú chó nhỏ.|Thứ tự: nuôi gà trống → đổi lấy gà mái → đổi lấy vịt → đổi lấy chó.", "Việc nào xảy ra thứ hai?|Cô bé đổi gà trống lấy gà mái.|Cô bé nuôi một con gà trống rất đẹp.;Cô bé đổi gà mái lấy một con vịt.;Cô bé đổi con vịt lấy một chú chó nhỏ.|", "Việc nào xảy ra cuối cùng?|Cô bé đổi con vịt lấy một chú chó nhỏ.|Cô bé đổi gà trống lấy gà mái.;Cô bé đổi gà mái lấy một con vịt.;Cô bé nuôi một con gà trống rất đẹp.|", "Đóng vai chú cún, em khuyên cô bé điều gì?|Bạn hãy biết quý trọng và giữ gìn tình bạn nhé.|Bạn hãy đổi thêm thật nhiều con vật.;Bạn chỉ nên nuôi chó thôi.|Câu 5 là câu tự luận, đây là một gợi ý trả lời.", "“Chú chó cạy cửa trốn đi.” là kiểu câu gì?|Câu nêu hoạt động|Câu giới thiệu;Câu nêu đặc điểm|", "“Gà mái có lớp lông tơ dày, ấm áp.” là kiểu câu gì?|Câu nêu đặc điểm|Câu giới thiệu;Câu nêu hoạt động|", "“Cô bé là một người thích nuôi và ngắm các con vật.” là kiểu câu gì?|Câu giới thiệu|Câu nêu đặc điểm;Câu nêu hoạt động|"]},
+{id:'tvd4',s:'tv',u:'Đề ôn tập cuối kì 1',t:'Đề 4: Sư Tử và Kiến Càng',tip:'Đọc kỹ bài rồi trả lời. Câu tự luận được đổi thành câu chọn đáp án gợi ý.',passage:"Sư Tử chỉ kết bạn với các con vật to khỏe như mình và cho rằng những con vật bé nhỏ chẳng có ích gì. Một lần, Kiến Càng đến xin kết bạn với Sư Tử liền bị Sư Tử xua đuổi. Một hôm, Sư Tử cảm thấy đau nhức trong tai, không thể ra khỏi hang đi kiếm ăn được. Bạn bè của Sư Tử đến thăm. Sư Tử nhờ các bạn chữa chạy giúp. Nhưng Voi, Hổ, Gấu,.... đều kiếm cớ từ chối rồi ra về, mặc cho Sư Tử đau đớn. Nghe tin Sư Tử đau tai, Kiến Càng không để bụng chuyện cũ, vào tận hang thăm Sư Tử. Kiến Càng bò vào tai Sư Tử và lôi ra một con rệp. Sư Tử khỏi đau, hối hận vì đã đối xử không tốt với Kiến. Sư Tử vội vàng xin lỗi Kiến và từ đó coi Kiến là bạn thân nhất.\n(Theo Truyện cổ dân tộc Lào)",q:["Sư Tử chỉ kết bạn với những loài vật như thế nào?|những con vật to khỏe như mình|những con vật có ích;những con vật thông minh, nhanh nhẹn;chỉ kết bạn với loài Sư Tử|", "Khi Sư Tử bị đau tai, bạn bè của Sư Tử đã làm gì?|Các bạn đều đến thăm, nhưng không giúp gì, mặc cho Sư Tử đau đớn.|Các bạn đến thăm hỏi và tìm cách chạy chữa cho Sư Tử.;Các bạn kiếm cớ không đến thăm hỏi Sư Tử vì sợ lây bệnh.;Các bạn lôi con rệp ra khỏi tai cho Sư Tử.|", "Từ “hối hận” có nghĩa là gì?|buồn và tiếc nuối vì hành động của mình|vui vẻ với việc mình đã làm;không quan tâm đến chuyện đã xảy ra;tiếp tục làm như cũ mà không suy nghĩ|", "Trước khi được Kiến Càng giúp, Sư Tử nghĩ gì về Kiến?|Kiến bé nhỏ, chẳng có ích gì.|Kiến là bạn thân nhất.;Kiến rất to khỏe.|", "Sau khi được Kiến Càng giúp, Sư Tử nghĩ gì về Kiến?|Kiến là người bạn tốt, coi Kiến là bạn thân nhất.|Kiến bé nhỏ, chẳng có ích gì.;Kiến thật phiền phức.|", "Việc nào xảy ra đầu tiên?|Kiến Càng đến xin kết bạn nhưng bị Sư Tử xua đuổi.|Sư Tử bị đau tai, nhờ các bạn giúp nhưng bị từ chối.;Kiến Càng bò vào tai Sư Tử lôi con rệp ra.;Sư Tử hối hận, xin lỗi Kiến Càng.|", "Việc nào xảy ra thứ ba?|Kiến Càng bò vào tai Sư Tử lôi con rệp ra.|Kiến Càng đến xin kết bạn nhưng bị Sư Tử xua đuổi.;Sư Tử bị đau tai, nhờ các bạn giúp nhưng bị từ chối.;Sư Tử hối hận, xin lỗi Kiến Càng.|", "Qua câu chuyện, em rút ra bài học gì?|Không nên coi thường người nhỏ bé, ai cũng có thể giúp đỡ mình.|Chỉ nên kết bạn với người to khỏe.;Không nên giúp người đã đối xử không tốt với mình.|Câu 6 là câu tự luận, đây là một gợi ý trả lời.", "Thấy bạn đau, hai bạn ___ và đỡ Bình dậy.|chạy đến|lo lắng;cảm ơn;khen ngợi|", "Lan ___ vì đầu gối Bình bị trầy xước nên đã dẫn Bình vào phòng y tế.|lo lắng|chạy đến;khen ngợi;cảm ơn|", "Bình cảm động và nói lời ___.|cảm ơn|khen ngợi;lo lắng;chạy đến|", "Cô giáo ___ các bạn là những người bạn tốt, biết quan tâm đến nhau.|khen ngợi|cảm ơn;lo lắng;chạy đến|", "Tớ thấy bạn không chia ra các phần như quả cam___ quả bưởi, quả quýt.|,|.;?|Dấu phẩy ngăn cách các sự vật.", "Có phải bạn muốn tặng riêng cho tớ phải không___|?|.;!|Câu hỏi.", "Ừ, đúng thật. Tớ cảm ơn bạn nhé___|!|?;,|Bộc lộ cảm xúc."]},
+{id:'tvd5',s:'tv',u:'Đề ôn tập cuối kì 1',t:'Đề 5: Thời gian biểu',tip:'Đọc kỹ bài rồi trả lời. Câu tự luận được đổi thành câu chọn đáp án gợi ý.',passage:"(1) Mỗi ngày, em đều có những hoạt động khác nhau vào buổi sáng, buổi chiều và buổi tối. Để sắp xếp thời gian học tập, vui chơi và nghỉ ngơi hợp lí, em đã lập thời gian biểu cho mình như sau:\n(2) Họ và tên: Nguyễn Thu Huệ\nLớp 2A, Trường Tiểu học Trần Quốc Toản\nThời gian Hoạt động\nBuổi sáng:\n5 giờ 30 – 6 giờ 30 Ngủ dậy, tập thể dục, vệ sinh cá nhân\n6 giờ 30 – 7 giờ Kiểm tra sách vở, ăn sáng\n7 giờ Đi học (Thứ Bảy: học vẽ, Chủ nhật: thăm ông bà)\nBuổi chiều:\n17 giờ Về nhà\n17 giờ – 17 giờ 30 Quét dọn nhà cửa\n17 giờ 30 – 18 giờ Cùng mẹ nấu cơm\n18 giờ – 18 giờ 30 Tắm gội\nBuổi tối:\n18 giờ 30 – 19 giờ Ăn tối\n19 giờ – 20 giờ Chơi, xem truyền hình\n20 giờ – 20 giờ 30 Chuẩn bị bài ngày mai\n20 giờ 30 – 21 giờ Vệ sinh cá nhân\n21 giờ Đi ngủ\n(3) Nhờ có thời gian biểu, em biết cách sắp xếp công việc hợp lí, chủ động trong các hoạt động hằng ngày và không bỏ quên những việc cần làm. Em sẽ cố gắng thực hiện đúng thời gian biểu để học tập tốt và rèn luyện những thói quen tốt.\n(Phỏng theo Tiếng Việt tập 2, sách Cánh Diều)",q:["Thời gian biểu trong bài viết dành cho ai?|một học sinh tiểu học|một cô giáo;một bác nông dân;một kĩ sư|", "Bạn nhỏ thường làm gì từ 5 giờ 30 đến 6 giờ 30 sáng?|Ngủ dậy, tập thể dục, vệ sinh cá nhân|Ăn sáng và đi học;Quét dọn nhà cửa;Học câu lạc bộ Tiếng Anh|", "Từ nào có nghĩa là làm sẵn những việc cần thiết cho hoạt động sắp tới?|chuẩn bị|xem;kiểm tra;học bài|", "Khi nào bạn nhỏ cùng mẹ nấu cơm?|từ 17 giờ 30 đến 18 giờ|từ 17 giờ đến 17 giờ 30;từ 18 giờ 30 đến 19 giờ|", "Chủ nhật, lúc 7 giờ, bạn nhỏ làm gì?|thăm ông bà|học vẽ;đi học|", "Các hoạt động trong thời gian biểu được sắp xếp theo thứ tự nào?|từ sáng đến tối, theo thời gian trong ngày|theo sở thích của bạn nhỏ;theo thứ tự môn học;từ tối đến sáng, theo thời gian trong ngày|", "Thời gian biểu được lập ra nhằm mục đích gì?|giúp người lập làm việc có kế hoạch|giới thiệu các môn học trong tuần;giúp trang trí góc học tập;giúp người lập ghi lại những việc đã làm trong ngày|", "Bạn Lan có thời gian biểu rõ ràng___|.|?;!|Câu kể.", "Bạn Hiếu tập thể dục lúc mấy giờ___|?|.;!|Câu hỏi.", "Chiếc bút của em có màu xanh___|.|?;!|Câu kể.", "Ôi, chú mèo đáng yêu quá___|!|.;?|Bộc lộ cảm xúc."]},
+{id:'tvw1',s:'tv',u:'Luyện từ và câu (từ các đề)',t:'Sự vật, hoạt động, đặc điểm (Đề 1, 2)',tip:'Sự vật: người, con vật, đồ vật, cây cối. Hoạt động: việc làm. Đặc điểm: màu sắc, hình dáng, tính nết, mùi vị.',sort:{cols:['Sự vật','Hoạt động','Đặc điểm'],items:[['cây bầu',0],['châu báu',0],['khóm hoa',0],['chim',0],['bổ ra',1],['chạy nhảy',1],['hót',1],['khổng lồ',2],['ngon',2],['vui vẻ',2],['rực rỡ',2]]}},
+{id:'tvw2',s:'tv',u:'Luyện từ và câu (từ các đề)',t:'Sự vật, hoạt động, đặc điểm (Đề 3, 5)',tip:'Xếp mỗi từ vào đúng nhóm.',sort:{cols:['Sự vật','Hoạt động','Đặc điểm'],items:[['gà trống',0],['cô bé',0],['chú chó',0],['cuốn sách',0],['thời gian biểu',0],['thư viện',0],['đổi',1],['chạy',1],['bơi lội',1],['đọc',1],['sắp xếp',1],['ghi chép',1],['ấm áp',2],['đẹp',2],['nhỏ',2],['bổ ích',2],['mới',2],['thú vị',2]]}},
+{id:'write',s:'tv',u:'Viết sáng tạo',t:'Viết sáng tạo: 11 đề',tip:'Con viết đoạn văn ra giấy theo gợi ý, ba mẹ đọc rồi xác nhận để con nhận xu.',write:true},
+{id:'tv1',s:'tv',u:'Bài thêm (mình tự soạn)',t:'Chính tả: c / k · g / gh · ng / ngh',tip:'k, gh, ngh đứng trước e, ê, i. c, g, ng đứng trước các vần còn lại.',q:[
+"Điền c hay k:\n___ể chuyện|k|c|k đứng trước e, ê, i.",
+"Điền c hay k:\ncon ___á|c|k|c đứng trước a, o, ô, ơ, u, ư.",
+"Điền c hay k:\ncái ___éo|k|c|k đứng trước e.",
+"Điền c hay k:\nquả ___am|c|k|c đứng trước a.",
+"Điền c hay k:\ncon ___iến|k|c|k đứng trước i.",
+"Điền g hay gh:\ncái ___ế|gh|g|gh đứng trước e, ê, i.",
+"Điền g hay gh:\ncon ___à|g|gh|g đứng trước a.",
+"Điền g hay gh:\n___i nhớ|gh|g|gh đứng trước i.",
+"Điền g hay gh:\nbàn ___ỗ|g|gh|g đứng trước ô.",
+"Điền ng hay ngh:\n___ỉ ngơi|ngh|ng|ngh đứng trước i.",
+"Điền ng hay ngh:\n___ôi nhà|ng|ngh|ng đứng trước ô.",
+"Điền ng hay ngh:\nlắng ___e|ngh|ng|ngh đứng trước e.",
+"Điền ng hay ngh:\ncon ___ựa|ng|ngh|ng đứng trước ư.",
+"Điền ng hay ngh:\ncon ___é|ngh|ng|ngh đứng trước e."]},
+/* ---------------- UNIT TEST tuần sau ---------------- */
+{id:'tt-tally',s:'test',u:'Maths · Unit 2 & 10 · Thứ Hai 14/12',t:'Tally charts and frequency tables',tip:'Mỗi nhóm tally có 4 vạch đứng và 1 vạch chéo = 5. Đếm nhóm 5 trước rồi cộng vạch lẻ.',q:[
+"@tc7 What number does this tally show?|=7|5 + 2 = 7.",
+"@tc12 What number does this tally show?|=12|5 + 5 + 2 = 12.",
+"@tc4 What number does this tally show?|=4|4 vạch đứng, chưa có vạch chéo.",
+"@tc15 What number does this tally show?|=15|3 nhóm 5.",
+"@tc9 What number does this tally show?|=9|5 + 4 = 9.",
+"How do we draw 5 in tally marks?|4 lines and 1 line across them|5 lines next to each other;1 big line|Vạch thứ 5 gạch chéo qua 4 vạch.",
+"@T1 How many children chose mango?|=9|Đếm tally hàng mango.",
+"@T1 Which fruit is the most popular?|mango|apple;banana|Nhiều vạch nhất.",
+"@T1 Which fruit is the least popular?|orange|banana;apple|Ít vạch nhất.",
+"@T1 How many more children chose apple than orange?|=4|7 − 3 = 4.",
+"@T1 How many children were asked altogether?|=24|7 + 5 + 9 + 3 = 24.",
+"@F1 How many children have a cat?|=6|Đọc cột Frequency.",
+"@F1 Which pet do the fewest children have?|rabbit|fish;cat|Số nhỏ nhất: 2.",
+"@F1 How many more children have a dog than a fish?|=4|8 − 4 = 4.",
+"@F1 How many children are in the table altogether?|=20|8 + 6 + 4 + 2.",
+"@F2 The total is 30. How many children walk to school?|=9|30 − 12 − 5 − 4 = 9.",
+"@F2 How many children come by car or by bike?|=9|5 + 4 = 9.",
+"A frequency table shows ___.|how many of each thing there are|the colours of things;only the biggest number|Frequency = số lần, số lượng."]},
+{id:'tt-bar',s:'test',u:'Maths · Unit 2 & 10 · Thứ Hai 14/12',t:'Bar charts',tip:'Đọc thang chia trên trục dọc. Nếu cột nằm giữa hai vạch thì lấy số ở giữa.',q:[
+"@B1 How many books were read on Tuesday?|=6|Cột Tue cao đến 6.",
+"@B1 How many books were read on Wednesday?|=3|Cột nằm giữa 2 và 4 → 3.",
+"@B1 On which day were the most books read?|Thursday|Tuesday;Friday|Cột cao nhất.",
+"@B1 On which day were the fewest books read?|Wednesday|Monday;Friday|Cột thấp nhất.",
+"@B1 How many more books on Thursday than on Monday?|=4|8 − 4 = 4.",
+"@B1 How many books were read on Monday and Friday together?|=9|4 + 5 = 9.",
+"@B1 How many books were read altogether?|=26|4 + 6 + 3 + 8 + 5.",
+"@B1 The scale goes up in ___.|2s|1s;5s|0, 2, 4, 6, 8, 10.",
+"@B2 How many children chose football?|=25|Cột Football cao đến 25.",
+"@B2 Which sport did 10 children choose?|badminton|swimming;basketball|Cột cao 10.",
+"@B2 How many more children chose basketball than swimming?|=5|20 − 15 = 5.",
+"@B2 How many children chose swimming or badminton?|=25|15 + 10 = 25.",
+"@B2 The scale goes up in ___.|5s|2s;10s|0, 5, 10, 15…",
+"@B2 Which two sports together have the same as football?|swimming and badminton|swimming and basketball;badminton and basketball|15 + 10 = 25.",
+"In a bar chart, the tallest bar shows ___.|the biggest number|the smallest number;the first thing|Cột cao nhất là nhiều nhất."]},
+{id:'tt-picto',s:'test',u:'Maths · Unit 2 & 10 · Thứ Hai 14/12',t:'Pictograms',tip:'Luôn đọc KEY trước. Nửa hình = một nửa giá trị của một hình.',q:[
+"@P1 What does one star stand for?|2 children|1 child;5 children|Đọc key.",
+"@P1 How many children chose blue?|=8|4 ngôi sao × 2.",
+"@P1 How many children chose green?|=3|1 sao rưỡi = 2 + 1.",
+"@P1 How many children chose yellow?|=5|2 sao rưỡi = 4 + 1.",
+"@P1 Which colour is the most popular?|blue|red;yellow|Nhiều sao nhất.",
+"@P1 How many more children chose red than green?|=3|6 − 3 = 3.",
+"@P1 How many children were asked altogether?|=22|6 + 8 + 3 + 5.",
+"@P1 10 children chose purple. How many stars should we draw?|=5|10 ÷ 2 = 5.",
+"@P2 What does one circle stand for?|5 ice creams|1 ice cream;10 ice creams|Đọc key.",
+"@P2 How many ice creams were sold on Tuesday?|=20|4 hình × 5.",
+"@P2 On which day were 10 ice creams sold?|Wednesday|Monday;Thursday|2 hình × 5 = 10.",
+"@P2 How many ice creams were sold on Thursday?|=25|5 hình × 5.",
+"@P2 How many more ice creams on Thursday than on Monday?|=10|25 − 15 = 10.",
+"@P2 How many ice creams were sold altogether?|=70|15 + 20 + 10 + 25.",
+"Why do pictograms need a key?|to show what one picture stands for|to make the chart colourful;to show the title|Key cho biết 1 hình bằng bao nhiêu."]},
+{id:'tt-venn1',s:'test',u:'Maths · Unit 2 & 10 · Thứ Hai 14/12',t:'Venn diagram: even numbers and more than 10',tip:'Ô 1: chỉ là số chẵn. Ô 2: vừa chẵn vừa lớn hơn 10 (phần giao). Ô 3: chỉ lớn hơn 10. Ô 4: ngoài cả hai vòng.',fig:'VB1',sort:{cols:['1 · Only even','2 · Both','3 · Only more than 10','4 · Outside'],items:[['4',0],['6',0],['12',1],['18',1],['20',1],['15',2],['13',2],['7',3],['9',3],['3',3]]}},
+{id:'tt-venn2',s:'test',u:'Maths · Unit 2 & 10 · Thứ Hai 14/12',t:'Venn diagram: lives in water and has legs',tip:'Ô 2 là phần giao: con vật vừa sống ở nước vừa có chân.',fig:'VB2',sort:{cols:['1 · Only lives in water','2 · Both','3 · Only has legs','4 · Outside'],items:[['fish',0],['shark',0],['frog',1],['crab',1],['duck',1],['dog',2],['cat',2],['snake',3],['worm',3]]}},
+{id:'tt-car1',s:'test',u:'Maths · Unit 2 & 10 · Thứ Hai 14/12',t:'Carroll diagram: odd and less than 20',tip:'Xếp mỗi số theo cả hàng và cột.',sort:{cols:['Odd','Not odd'],rows:['Less than 20','Not less than 20'],items:[['7',0,0],['19',0,0],['12',1,0],['8',1,0],['25',0,1],['33',0,1],['30',1,1],['44',1,1]]}},
+{id:'tt-car2',s:'test',u:'Maths · Unit 2 & 10 · Thứ Hai 14/12',t:'Carroll diagram: wings and 2 legs',tip:'Xếp mỗi con vật theo cả hàng và cột.',sort:{cols:['Has wings','No wings'],rows:['Has 2 legs','Does not have 2 legs'],items:[['chicken',0,0],['parrot',0,0],['duck',0,0],['bee',0,1],['butterfly',0,1],['child',1,0],['cat',1,1],['spider',1,1],['fish',1,1]]}},
+{id:'tt-vc',s:'test',u:'Maths · Unit 2 & 10 · Thứ Hai 14/12',t:'Reading Venn and Carroll diagrams',tip:'Phần giao giữa hai vòng là những thứ thuộc cả hai nhóm.',q:[
+"@V1 Which number is in both circles?|12|8;15|12 chẵn và lớn hơn 10.",
+"@V1 Where does 14 go?|in both circles|only in 'Even numbers';outside both circles|14 chẵn và lớn hơn 10.",
+"@V1 Where does 7 go?|outside both circles|only in 'More than 10';in both circles|7 lẻ và không lớn hơn 10.",
+"@V1 Where does 17 go?|only in 'More than 10'|in both circles;only in 'Even numbers'|17 lẻ nhưng lớn hơn 10.",
+"@V1 How many numbers are inside the 'Even numbers' circle altogether?|=4|2, 8, 12, 16.",
+"@V1 Which number is not even and not more than 10?|9|11;16|9 nằm ngoài hai vòng.",
+"@C1 Where does 13 go?|Odd and less than 20|Not odd and less than 20;Odd and not less than 20|13 lẻ, nhỏ hơn 20.",
+"@C1 Where does 40 go?|Not odd and not less than 20|Odd and not less than 20;Not odd and less than 20|40 chẵn, không nhỏ hơn 20.",
+"@C1 Which number is odd and not less than 20?|25|17;20|25 lẻ và ≥ 20.",
+"@C1 How many odd numbers are in the diagram?|=4|3, 17, 25, 31.",
+"In a Venn diagram, things that belong to both groups go ___.|where the circles overlap|outside the circles;in the title|Phần giao.",
+"A Carroll diagram sorts things using ___.|rows and columns|circles;a key|Carroll dùng hàng và cột."]},
+{id:'tt-mmock',s:'test',u:'Maths · Unit 2 & 10 · Thứ Hai 14/12',t:'Đề thi thử Maths Unit 2 & 10',tip:'15 câu trộn từ tất cả các phần. Làm như thi thật nhé!',mock:['tt-tally','tt-bar','tt-picto','tt-vc'],n:15},
+{id:'e5-vocab',s:'test',u:'ESL · Unit 5 Inventions · Thứ Ba 15/12',t:'Inventions vocabulary',tip:'invent (phát minh) · inventor (nhà phát minh) · invention (phát minh, sáng chế)',q:[
+"A person who invents new things is an ___.|inventor|invention;invent|inventor = nhà phát minh.",
+"The telephone was a great ___.|invention|inventor;invent|invention = sáng chế.",
+"Edison wanted to ___ a new light bulb.|invent|inventor;invention|invent = phát minh (động từ).",
+"A machine that can move and do jobs by itself is a ___.|robot|kite;spoon|Robot.",
+"We use a ___ to see in the dark.|torch|fridge;wheel|torch = đèn pin.",
+"A ___ keeps food cold.|fridge|torch;kite|fridge = tủ lạnh.",
+"Which one is NOT an invention?|a tree|a wheel;a computer|Cây là tự nhiên, không phải phát minh.",
+"A round thing that helps cars and bikes move is a ___.|wheel|bell;screen|wheel = bánh xe.",
+"Robots need ___ to work.|batteries or electricity|food and water;sleep|Robot chạy bằng điện.",
+"Which invention helps us talk to people far away?|telephone|umbrella;ruler|"]},
+{id:'e5-toinf',s:'test',u:'ESL · Unit 5 Inventions · Thứ Ba 15/12',t:'Grammar: to + infinitive',tip:'Nói mục đích (để làm gì): to + động từ nguyên mẫu. We use a pen to write.',q:[
+"We use a phone ___ to our friends.|to talk|talking;talks|to + động từ nguyên mẫu.",
+"We use a pen ___.|to write|writing;writes|",
+"People invented the wheel ___ heavy things.|to move|moving;moves|",
+"I use a torch ___ in the dark.|to see|seeing;sees|",
+"We use scissors ___ paper.|to cut|cutting;cuts|",
+"She uses a computer ___ emails.|to send|sending;sends|",
+"We use a fridge ___ food fresh.|to keep|keeping;keeps|",
+"Why do you need an umbrella? ___ dry.|To stay|Staying;Stays|Trả lời Why bằng To + động từ.",
+"Why did Ben go to the shop? ___ batteries.|To buy|Buying;Buys|",
+"We use a ruler ___ straight lines.|to draw|drawing;draws|",
+"The inventor made a robot ___ the floor.|to clean|cleaning;cleans|",
+"Which sentence is correct?|I use my tablet to read books.|I use my tablet read books.;I use my tablet to reading books.|"]},
+{id:'e5-prep',s:'test',u:'ESL · Unit 5 Inventions · Thứ Ba 15/12',t:'Grammar: prepositions of place',tip:'in · on · under · next to · between · behind · in front of · above · opposite',q:[
+"@ROOM Where is the lamp?|above the table|on the table;under the table|Đèn treo phía trên, không chạm bàn.",
+"@ROOM Where is the robot?|in the box|on the box;behind the box|",
+"@ROOM Where is the clock?|between the window and the door|behind the door;under the window|",
+"@ROOM Where is the ball?|under the table|on the table;above the table|",
+"@ROOM Where is the computer?|on the table|under the table;in the box|",
+"@ROOM Where is the bin?|next to the box|between the box and the table;above the box|",
+"The cat is hiding ___ the sofa. (phía sau)|behind|in front of;on|behind = phía sau.",
+"The teacher stands ___ the board. (phía trước)|in front of|behind;under|",
+"The shop is ___ the school, on the other side of the road.|opposite|between;in|opposite = đối diện.",
+"The kite is high in the sky, ___ the trees.|above|under;in|above = phía trên.",
+"My shoes are ___ my bed. (dưới gầm)|under|above;on|",
+"The letter B is ___ A and C.|between|opposite;behind|"]},
+{id:'e5-ps',s:'test',u:'ESL · Unit 5 Inventions · Thứ Ba 15/12',t:'Grammar: present simple',tip:'He / she / it thêm s. Câu hỏi và phủ định dùng do / does, don\'t / doesn\'t.',q:[
+"A robot ___ people at home.|helps|help;helping|A robot (một) → thêm s.",
+"Inventors ___ new machines.|make|makes;making|Số nhiều không thêm s.",
+"My brother ___ his tablet every day.|uses|use;using|He → uses.",
+"A light bulb ___ light.|gives|give;giving|It → gives.",
+"We ___ our bikes to school.|ride|rides;riding|We → ride.",
+"___ your dad drive a car?|Does|Do;Is|Your dad (he) → Does.",
+"She ___ like noisy machines.|doesn't|don't;isn't|She → doesn't.",
+"___ robots need food?|Do|Does;Are|Robots số nhiều → Do.",
+"My mum ___ the washing machine on Sundays.|uses|use;using|",
+"The fridge ___ our milk cold.|keeps|keep;keeping|",
+"Tom ___ his teeth with an electric toothbrush.|brushes|brush;brushs|sh → es.",
+"I ___ watch TV in the morning.|don't|doesn't;isn't|I → don't."]},
+{id:'e5-l1',s:'test',u:'ESL · Unit 5 Inventions · Thứ Ba 15/12',t:'Listening 1: Grandpa the inventor',tip:'Bấm nút loa để nghe bài (có thể nghe nhiều lần), rồi trả lời câu hỏi.',listen:"Hello, I'm Tom. My grandpa is an inventor. He works in a small room next to the kitchen. Every morning he drinks a cup of tea, and then he starts work. Last month he made a robot to help Grandma in the garden. The robot is blue and it has four wheels. It waters the flowers every evening. Next year, Grandpa wants to make a flying robot. I want to be an inventor too!",q:[
+"Who is an inventor?|Tom's grandpa|Tom's grandma;Tom's dad|",
+"Where does Grandpa work?|in a small room next to the kitchen|in the garden;in a big factory|",
+"What does Grandpa drink every morning?|tea|coffee;milk|",
+"Why did Grandpa make the robot?|to help Grandma in the garden|to clean the kitchen;to play with Tom|",
+"What colour is the robot?|blue|red;green|",
+"How many wheels does the robot have?|four|two;six|",
+"When does the robot water the flowers?|every evening|every morning;on Sundays|",
+"What does Grandpa want to make next year?|a flying robot|a swimming robot;a robot dog|"]},
+{id:'e5-l2',s:'test',u:'ESL · Unit 5 Inventions · Thứ Ba 15/12',t:'Listening 2: At the museum',tip:'Bấm nút loa để nghe Anna và bố nói chuyện, rồi trả lời câu hỏi.',listen:"Anna: Look, Dad! What is that? Dad: It's the first telephone. People used it to talk to friends far away. Anna: It's very big! Where is the first computer? Dad: It's behind the telephone, in the next room. Anna: Wow! It's bigger than a car! Dad: Yes. Today we use small computers to do our homework. Anna: I use my tablet to read books every day.",q:[
+"Where are Anna and her dad?|at a museum|at school;at a shop|",
+"What is the first thing they look at?|the first telephone|the first computer;the first car|",
+"Why did people use the first telephone?|to talk to friends far away|to take photos;to play games|",
+"Where is the first computer?|behind the telephone, in the next room|in front of the telephone;under the table|",
+"How big is the first computer?|bigger than a car|smaller than a book;as big as a phone|",
+"What does Anna use her tablet for?|to read books|to talk to friends;to watch films|"]},
+{id:'e5-r1',s:'test',u:'ESL · Unit 5 Inventions · Thứ Ba 15/12',t:'Reading 1: The bicycle',tip:'Đọc kỹ bài rồi trả lời câu hỏi.',passage:"A long time ago, people walked everywhere or rode horses. In 1817, a man in Germany invented a wooden machine with two wheels. It had no pedals! People sat on it and pushed the ground with their feet to move.\nLater, inventors added pedals, so riders could go faster. Today, bicycles are made of metal and they have brakes, lights and a bell. Many children ride bikes to school.\nBikes are good for the planet because they do not use petrol. They also help us to stay healthy.",q:[
+"What was the first bicycle made of?|wood|metal;plastic|",
+"How many wheels did it have?|two|three;four|",
+"How did people move on the first bicycle?|They pushed the ground with their feet.|They used pedals.;A horse pulled it.|",
+"Why did inventors add pedals?|so riders could go faster|so it looked nicer;so it was quieter|",
+"In which country was the first bicycle invented?|Germany|England;Vietnam|",
+"Which one is NOT on a modern bicycle in the text?|a motor|a bell;lights|",
+"Why are bikes good for the planet?|They do not use petrol.|They are made of metal.;They have a bell.|"]},
+{id:'e5-r2',s:'test',u:'ESL · Unit 5 Inventions · Thứ Ba 15/12',t:'Reading 2: Robots help us',tip:'Đọc kỹ bài rồi trả lời câu hỏi.',passage:"Robots are machines that can do jobs. Some robots work in factories. They build cars and they never get tired. Other robots work in hospitals to carry medicine.\nAt home, a small robot cleans the floor. It moves under the bed and behind the sofa to find dust. When its battery is low, it goes back to its charger to get more power.\nIn the future, robots may help old people to cook and clean. But robots cannot think like people. People design and make them.",q:[
+"What do robots in factories do?|They build cars.|They carry medicine.;They clean the floor.|",
+"Robots in factories never get ___.|tired|hungry;happy|",
+"Why do some robots work in hospitals?|to carry medicine|to build cars;to cook food|",
+"Where does the cleaning robot move to find dust?|under the bed and behind the sofa|on the table;in the garden|",
+"What does the robot do when its battery is low?|It goes back to its charger.|It stops forever.;It calls a person.|",
+"Who designs and makes robots?|people|other robots;animals|",
+"What may robots do in the future?|help old people to cook and clean|think like people;go to school|"]},
+{id:'e5-mock',s:'test',u:'ESL · Unit 5 Inventions · Thứ Ba 15/12',t:'Đề thi thử ESL Unit 5',tip:'15 câu trộn từ vocabulary, to + infinitive, prepositions và present simple.',mock:['e5-vocab','e5-toinf','e5-prep','e5-ps'],n:15},
+];
+const READ=[{"title": "The Mid-Autumn Festival", "p": "Every year, on the fifteenth day of the eighth lunar month, my family celebrates the Mid-Autumn Festival. It is a special night for children in Vietnam. On this night, the moon is big, round and very bright. A week before the festival, my grandmother and I make paper lanterns. My favourite lantern is shaped like a star. We use red and yellow paper, and we put a small candle inside. My little brother chooses a lantern shaped like a fish. In the evening, the children walk around the neighbourhood with their lanterns. We sing songs and watch the lion dance. The lion dancers jump high and move to the loud sound of the drums. Some small children feel scared, but most of us laugh and clap. After the parade, we sit outside and eat mooncakes. Mooncakes are round cakes filled with beans, seeds or egg. My grandfather tells us the story of Chú Cuội, the boy who sits under a big tree on the moon. At the end of the night, we look at the moon together and feel very happy.", "qs": [{"q": "When does the family celebrate the Mid-Autumn Festival?", "o": ["On the first day of the year", "On the fifteenth day of the eighth lunar month", "On every Sunday in summer", "On the last day of school"], "a": 1}, {"q": "Who helps the writer make paper lanterns?", "o": ["Her teacher", "Her little brother", "Her grandmother", "Her best friend"], "a": 2}, {"q": "What shape is the writer's favourite lantern?", "o": ["A star", "A fish", "A moon", "A flower"], "a": 0}, {"q": "What do the lion dancers move to?", "o": ["Quiet piano music", "The sound of the rain", "Songs on the radio", "The loud sound of the drums"], "a": 3}, {"q": "How do most children feel during the lion dance?", "o": ["They feel sleepy", "They laugh and clap", "They feel angry", "They want to go home"], "a": 1}, {"q": "What can be inside a mooncake?", "o": ["Rice and fish", "Chocolate and cream", "Beans, seeds or egg", "Fruit and ice"], "a": 2}, {"q": "Who tells the story of Chú Cuội?", "o": ["The grandfather", "The lion dancers", "The writer's mother", "The little brother"], "a": 0}]}, {"title": "A Trip to the Floating Market", "p": "During the summer holiday, my family visited the Mekong Delta in the south of Vietnam. Early one morning, we woke up at five o'clock to visit a floating market. It was still dark outside, but the air was warm. We got into a small wooden boat and travelled along the wide, brown river. As the sun came up, we saw hundreds of boats full of fruit and vegetables. Each seller tied a long pole to their boat and hung the things they sold at the top. This helps buyers see what is on the boat from far away. My sister wanted to buy pineapples, so our boat moved next to a big boat with a pineapple on its pole. The seller cut the pineapple into pieces with a sharp knife. It was sweet and juicy. Then we bought a hot bowl of noodle soup from a lady on a tiny boat. She cooked the soup right there on the water! Before we left, my father took many photos of the colourful boats. I think the floating market is one of the most interesting places in Vietnam, and I want to go back again next year.", "qs": [{"q": "Where is the Mekong Delta?", "o": ["In the north of Vietnam", "In the mountains", "In the south of Vietnam", "Near the city of Hà Nội"], "a": 2}, {"q": "What time did the family wake up?", "o": ["At five o'clock", "At seven o'clock", "At nine o'clock", "At twelve o'clock"], "a": 0}, {"q": "What colour was the river?", "o": ["Blue and clear", "Green", "Black", "Brown"], "a": 3}, {"q": "Why do sellers hang things on a long pole?", "o": ["To keep the fruit cool", "So buyers can see what they sell from far away", "To stop birds eating the fruit", "To make the boat go faster"], "a": 1}, {"q": "What did the writer's sister want to buy?", "o": ["Mangoes", "Bananas", "Coconuts", "Pineapples"], "a": 3}, {"q": "Where did the lady cook the noodle soup?", "o": ["In a restaurant", "At home", "On her tiny boat", "In a market hall"], "a": 2}, {"q": "How does the writer feel about the floating market?", "o": ["It is very interesting", "It is too noisy", "It is boring", "It is too far away"], "a": 0}]}, {"title": "Animals of the Rainforest", "p": "A rainforest is a thick forest where it rains almost every day. The weather is hot and wet all year. The trees grow very tall because they need to reach the sunlight. Their leaves make a green roof over the forest, so the ground below is dark and quiet. Many animals live in the rainforest. Monkeys swing from branch to branch using their long arms and tails. Colourful parrots fly between the trees and eat nuts and fruit with their strong, curved beaks. On the forest floor, a tiger walks slowly and quietly. Its orange and black stripes help it hide in the shadows. Some rainforest animals are very small. Tiny frogs live on wet leaves. Some of them are bright red or blue. These bright colours warn other animals not to eat them. Ants march in long lines, carrying pieces of leaves back to their homes. Rainforests are important for the whole planet. The trees give us clean air to breathe. Scientists say we must protect rainforests so that these amazing animals have a safe place to live.", "qs": [{"q": "What is the weather like in a rainforest?", "o": ["Cold and dry", "Hot and wet", "Snowy and windy", "Cool and sunny"], "a": 1}, {"q": "Why do the trees grow very tall?", "o": ["To reach the sunlight", "To hide from animals", "To catch the rain", "To touch the clouds"], "a": 0}, {"q": "How do monkeys move through the trees?", "o": ["They jump on the ground", "They fly with wings", "They swing using their arms and tails", "They climb down the roots"], "a": 2}, {"q": "What do parrots use to eat nuts and fruit?", "o": ["Their sharp claws", "Their long tongues", "Their soft feathers", "Their strong, curved beaks"], "a": 3}, {"q": "What helps the tiger hide?", "o": ["Its loud roar", "Its orange and black stripes", "Its long tail", "Its big teeth"], "a": 1}, {"q": "Why are some tiny frogs bright red or blue?", "o": ["To find their friends", "To look pretty", "To warn other animals not to eat them", "To stay warm"], "a": 2}, {"q": "Why are rainforests important for the planet?", "o": ["The trees give us clean air", "They have big cities", "They are good for driving", "They have many shops"], "a": 0}]}, {"title": "Our Class Garden", "p": "At the start of the school year, our teacher, Ms Lan, had a great idea. She asked our class to make a small garden behind the library. Everyone was excited because we had never grown our own vegetables before. First, we cleaned the ground and took away the rocks and old leaves. Then, we put soft brown soil into four long boxes. Ms Lan gave each group a packet of seeds. My group planted tomato seeds. Other groups planted lettuce, beans and morning glory. Every morning before class, one group watered the plants with a green watering can. We were careful not to give them too much water. On Fridays, we measured the plants with a ruler and wrote the numbers in our garden diary. After two months, the plants were big and strong. Our tomatoes turned from green to red. The lunch lady used our vegetables to make a fresh salad for the whole class. It was the best salad I have ever eaten, because we grew it ourselves!", "qs": [{"q": "Where did the class make their garden?", "o": ["In front of the classroom", "Next to the swimming pool", "On the school roof", "Behind the library"], "a": 3}, {"q": "What did the students do first?", "o": ["Cleaned the ground", "Planted the seeds", "Watered the plants", "Made a salad"], "a": 0}, {"q": "How many long boxes did they fill with soil?", "o": ["Two", "Three", "Four", "Six"], "a": 2}, {"q": "What did the writer's group plant?", "o": ["Lettuce", "Tomatoes", "Beans", "Morning glory"], "a": 1}, {"q": "Why were the students careful when they watered the plants?", "o": ["So the watering can did not break", "So they were not late for class", "So they did not get wet", "So they did not give too much water"], "a": 3}, {"q": "What did the students do on Fridays?", "o": ["Picked the vegetables", "Measured the plants and wrote in a diary", "Planted new seeds", "Painted the boxes"], "a": 1}, {"q": "What did the lunch lady make with the vegetables?", "o": ["A soup", "A sandwich", "A fresh salad", "A cake"], "a": 2}]}];
+const WRITE=[{"n": 1, "p": "Em hãy tưởng tượng mình đang làm quen với một người bạn mới. Hãy viết một đoạn văn giới thiệu về bản thân để bạn hiểu hơn về em.", "h": ["Bạn tên là gì?", "Năm nay bạn bao nhiêu tuổi? Hiện đang học lớp nào, trường nào?", "Bạn sống ở đâu?", "Bạn có những sở thích gì? (màu sắc, món ăn, môn học, hoạt động,…)", "Bạn cảm thấy mình là người như thế nào? (vui vẻ, thân thiện, hòa đồng, tự tin…)", "Bạn có ước mơ gì khi lớn lên?", "Bạn sẽ làm gì để đạt được ước mơ của mình?"]}, {"n": 2, "p": "Hãy viết một đoạn văn kể cho các bạn những việc em thường làm ở nhà.", "h": ["Bạn thường làm những việc gì? Khi nào? (tưới cây vào buổi sáng, giúp mẹ nấu cơm khi đi học về, học bài sau khi ăn cơm xong, dọn dẹp nhà cửa vào cuối tuần, chăm em nhỏ, chơi với anh chị, đọc sách vào buổi tối, ...)", "Bạn thích việc nào nhất? Vì sao? (có ích, thấy vui, giúp thư giãn, ...)", "Bạn cảm thấy như thế nào khi làm những việc đó? (vui vẻ, thích thú, hạnh phúc,…)", "Sau khi làm những việc đó, bạn học được điều gì? (rèn sự khéo léo, biết chia sẻ, ...)"]}, {"n": 3, "p": "Hãy viết một đoạn văn kể cho cô giáo những việc em thường làm trong một ngày.", "h": ["Mỗi ngày của em như thế nào? (tràn ngập niềm vui, thú vị, nhiều năng lượng,…)", "Buổi sáng, em thường bắt đầu ngày mới như thế nào? (thức dậy khi được mẹ gọi, khi chuông báo thức reo lên,…)", "Sau khi thức dậy, em làm những việc gì? (vệ sinh cá nhân, ăn sáng, đi đến trường,…)", "Khi đến trường, em làm những việc gì? (học tập, vui chơi, giúp đỡ bạn/thầy cô,…)", "Sau khi tan học, em thường làm gì? Ở đâu? (ăn cơm, nghỉ ngơi, học bài, đi ngủ,…)", "Trong ngày, em thích việc nào nhất? Vì sao? (có ý nghĩa, giúp em thư giãn,…)", "Em mong mỗi ngày của em sẽ như thế nào? (làm được nhiều việc tốt, vui vẻ,…)"]}, {"n": 4, "p": "Hãy viết một đoạn văn kể với mẹ về một hoạt động thể thao hoặc trò chơi con từng tham gia.", "h": ["Con chơi trò chơi/thể thao gì? Ở đâu? Vào thời gian nào? (đuổi bắt, đá bóng, …)", "Con chơi cùng ai? (bạn, anh chị, bố mẹ, cô giáo…)", "Cách chơi như thế nào? (oẳn tù tì, chia đội, một người trốn, người còn lại đi tìm, ...)", "Không khí khi chơi diễn ra như thế nào? (gay cấn, náo nhiệt, ồn ào, …)", "Con cảm thấy thế nào khi chơi? (vui vẻ, thích thú, hồi hộp,…)", "Trong lúc chơi, con có kỉ niệm nào đáng nhớ? (ví dụ: nhảy liên tục được nhiều vòng, được cổ vũ, ghi bàn…)", "Sau khi chơi xong, con cảm thấy thế nào? (mệt nhưng vui, muốn chơi nữa…)", "Trò chơi có lợi ích gì với con? (thư giãn, giải trí, rèn luyện sức khỏe, gắn kết, …)"]}, {"n": 5, "p": "Trong học tập, mỗi đồ dùng đều có ích và gắn bó với em. Hãy viết đoạn văn miêu tả một đồ dùng học tập quen thuộc mà em yêu thích.", "h": ["Em muốn tả đồ dùng học tập nào? Em được mua hay ai tặng? Nhân dịp gì?", "Đặc điểm:", "Tả bao quát/bên ngoài: màu sắc, hình dáng, kích thước,…", "Tả chi tiết/bên trong: điểm nổi bật (họa tiết/dòng chữ), các bộ phận/chi tiết", "Em thường dùng đồ vật đó để làm gì?", "Em có tình cảm gì với đồ vật đó? Vì sao?", "Em làm gì để giữ gìn món đồ này?"]}, {"n": 6, "p": "Ở nhà, em có thể làm nhiều việc nhỏ để giúp đỡ ông bà, bố mẹ, … Những việc làm đó tuy giản dị nhưng thể hiện tình yêu thương và sự quan tâm của em dành cho những người thân yêu trong gia đình. Em hãy viết đoạn văn kể lại một việc em đã làm ở nhà để giúp đỡ người thân.", "h": ["Ở nhà, em thường giúp ai? Làm việc gì?(1 việc) Khi nào? (Ví dụ: Ở nhà, em thường giúp mẹ rửa bát vào thứ Bảy hàng tuần.)", "Vì sao em làm việc đó? (thích làm, tự giác, thấy người thân đang mệt/bận việc nên muốn giúp...)", "Em làm như thế nào? (cẩn thận, nhanh nhẹn, khéo léo, …)", "Trong lúc làm việc, em cảm thấy ra sao? (vui vẻ, hồi hộp, thích thú, ...)", "Sau khi hoàn thành, người thân phản ứng như thế nào? (khen ngợi, cảm ơn, mỉm cười, ôm em...)", "Em cảm thấy thế nào? Vì sao? (tự hào, vui sướng, vì bản thân có ích, đã giúp được gia đình, thấy yêu thương người thân/gia đình mình hơn, …)", "Em học được điều gì từ việc làm đó? (biết chia sẻ, có trách nhiệm, ...)"]}, {"n": 7, "p": "Khi đến trường, em được tham gia rất nhiều hoạt động học tập, trải nghiệm bổ ích và thú vị. Hãy viết một đoạn văn kể cho ông bà về một hoạt động học tập hoặc trải nghiệm mà em thích.", "h": ["Con và bạn đã tham gia hoạt động gì? Khi nào? Ở đâu?", "Con đã làm những gì trong hoạt động đó? (kể theo trình tự thời gian: đầu tiên, sau đó, tiếp theo, cuối cùng; thảo luận, báo cáo, tìm hiều, tham quan, thực hành, ...)", "Con cùng các bạn đã thực hiện như thế nào? (chăm chú, tập trung, sôi nổi, …)", "Cảm xúc của con trong lúc tham gia? (vui, hồi hộp, phấn khởi, hào hứng, ...)", "Con học được điều gì từ hoạt động đó? (biết lắng nghe, phối hợp, kiến thức mới, có ý thức bảo vệ môi trường,...)", "Con muốn cùng bạn tham gia những hoạt động gì nữa? Hoặc con có mong muốn gì ở những hoạt động tiếp theo?"]}, {"n": 8, "p": "Đồ chơi không chỉ để giải trí mà còn có nhiều lợi ích khác nhau. Hãy viết đoạn văn giới thiệu về một đồ chơi hữu ích mà em thích.", "h": ["Đồ chơi em thích là gì? (búp bê, xe điều khiển, bộ xếp hình…)", "Em có món đồ chơi đó từ khi nào? Ai tặng em? (bố mẹ mua, ông bà tặng, em tự chọn…)", "Nó có những đặc điểm gì? (nhỏ, to, màu hồng, bằng nhựa, bằng vải…)", "Em thường chơi món đồ chơi đó khi nào? Với ai? Ở đâu?", "Khi chơi, em cảm thấy như thế nào? (thích thú, vui vẻ, thư giãn, không thấy chán…)", "Món đồ chơi ấy có ý nghĩa/ích lợi gì với em? (là món quà kỷ niệm, giúp em chơi vui hơn, giúp em sáng tạo hơn…)", "Em giữ gìn đồ dùng đó bằng cách nào? (dùng nhẹ tay, không vứt bừa bãi, sau khi dung xong lau chùi sạch sẽ, cất gọn gàng ...)"]}, {"n": 9, "p": "Trong những giờ ra chơi ở trường, em đã có nhiều hoạt động vui vẻ và những kỉ niệm đáng nhớ bên bạn bè. Hãy viết đoạn văn kể lại một giờ ra chơi mà em nhớ nhất để chia sẻ với các bạn trong lớp.", "h": ["Giờ ra chơi đó diễn ra vào buổi/ngày nào? (buổi sáng/chiều, thứ mấy?, …)", "Không khí giờ ra chơi như thế nào? (vui vẻ, ồn ào, náo nhiệt, rộn ràng,…)", "Khi đó, bạn thấy mọi người làm gì? (các bạn lấy nước, chơi trò chơi, các cô trực hành lang, …)", "Còn bạn chơi trò gì? Cùng ai? Ở đâu?", "Bạn có kỉ niệm gì hoặc chứng kiến sự việc gì đặc biệt trong giờ ra chơi ấy? (thắng cuộc trò chơi, giúp đỡ bạn,…)", "Bạn cảm thấy như thế nào sau giờ ra chơi đó? (vui vẻ, thoải mái, sẫn sàng cho tiết học tiếp theo…)", "Bạn mong giờ ra chơi tiếp theo sẽ như thế nào?"]}, {"n": 10, "p": "Ở nhà, em có thể làm nhiều việc nhỏ để giúp đỡ ông bà, bố mẹ, … Những việc làm đó tuy giản dị nhưng thể hiện tình yêu thương và sự quan tâm của em dành cho những người thân yêu trong gia đình. Em hãy viết đoạn văn kể lại một việc em đã làm ở nhà để giúp đỡ người thân.", "h": ["Ở nhà, em thường giúp ai? Làm việc gì?(1 việc) Khi nào? (Ví dụ: Ở nhà, em thường giúp mẹ rửa bát vào thứ Bảy hàng tuần.)", "Vì sao em làm việc đó? (thích làm, tự giác, thấy người thân đang mệt/bận việc nên muốn giúp...)", "Em làm như thế nào? (cẩn thận, nhanh nhẹn, khéo léo, …)", "Trong lúc làm việc, em cảm thấy ra sao? (vui vẻ, hồi hộp, thích thú, ...)", "Sau khi hoàn thành, người thân phản ứng như thế nào? (khen ngợi, cảm ơn, mỉm cười, ôm em...)", "Em cảm thấy thế nào? Vì sao? (tự hào, vui sướng, vì bản thân có ích, đã giúp được gia đình, thấy yêu thương người thân/gia đình mình hơn, …)", "Em học được điều gì từ việc làm đó? (biết chia sẻ, có trách nhiệm, ...)"]}, {"n": 11, "p": "Gia đình là nơi có những người luôn yêu thương, quan tâm và chăm sóc em. Mỗi người thân đều mang đến cho em những tình cảm và kỉ niệm đáng quý. Hãy viết đoạn văn thể hiện tình cảm của em với một người thân mà em yêu quý.", "h": ["Người thân em yêu quý/có tình cảm đặc biệt là ai?", "Người đó thường làm gì cho em hoặc cùng em làm gì?", "Em yêu quý người đó vì điều gì?", "Kỷ niệm đáng nhớ của em với người đó là gì?", "Khi nghĩ đến người đó, em cảm thấy như thế nào?", "Em muốn làm gì cho người đó hoặc mong người đó sẽ như thế nào?"]}];
+const ADJ=[['big','bigger','biggest','biger','bigest'],['small','smaller','smallest','more small','most small'],['tall','taller','tallest','more tall','most tall'],['short','shorter','shortest','more short','most short'],['fast','faster','fastest','more fast','most fast'],['slow','slower','slowest','more slow','most slow'],['hot','hotter','hottest','hoter','hotest'],['cold','colder','coldest','more cold','most cold'],['happy','happier','happiest','happyer','happyest'],['sad','sadder','saddest','sader','sadest'],['funny','funnier','funniest','funnyer','funnyest'],['serious','more serious','most serious','seriouser','seriousest'],['long','longer','longest','more long','most long'],['good','better','best','gooder','goodest'],['bad','worse','worst','badder','baddest']];
+SETS.find(s=>s.id==='adj').q=ADJ.flatMap(a=>[`${a[0]} → comparative|${a[1]}|${a[3]};${a[2]}|So sánh hơn của ${a[0]}: ${a[1]}.`,`${a[0]} → superlative|${a[2]}|${a[4]};${a[1]}|So sánh nhất của ${a[0]}: ${a[2]}.`]);
+const parseQ=s=>{let [q,a,w,why]=s.split('|');let fig=null;if(q[0]==='@'){fig=q.slice(1,q.indexOf(' '));q=q.slice(q.indexOf(' ')+1)}const o=parseQ0(q,a,w,why);if(fig)o.fig=fig;return o};
+const parseQ0=(q,a,w,why)=>{return /^=\d+$/.test(a||'')?{q,num:a.slice(1),why:why||''}:{q,a,w:(w||'').split(';').filter(Boolean),why:why||''}};
+SETS.forEach(st=>{if(st.q)st.items=st.q.map(parseQ)});
+SETS.forEach(st=>{if(st.mock)st.items=st.mock.flatMap(id=>SETS.find(x=>x.id===id).items)});
+READ.forEach((r,k)=>SETS.push({id:'rd'+k,s:'esl',u:'Đọc hiểu · Global English Stage 3',t:r.title,tip:'Đọc kỹ bài rồi trả lời câu hỏi.',passage:r.p,items:r.qs.map(x=>({q:x.q,a:x.o[x.a],w:x.o.filter((_,j)=>j!==x.a),why:''}))}));
+const LISTSETS=SETS.filter(s=>!s.read),ALLSETS=LISTSETS.filter(s=>!s.write);
+const SID={};LISTSETS.forEach(s=>SID[s.id]=s);
+
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nice=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+
+/* ================= figures for Unit Test (charts drawn in SVG) ================= */
+const tallySVG=n=>{const g=Math.floor(n/5),r=n%5,W=g*40+r*9+6;let s=`<svg width="${W}" height="34" viewBox="0 0 ${W} 34" role="img" aria-label="tally ${n}" style="vertical-align:middle">`;let x=4;
+  for(let i=0;i<g;i++){for(let j=0;j<4;j++)s+=`<line x1="${x+j*8}" y1="4" x2="${x+j*8}" y2="30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`;s+=`<line x1="${x-3}" y1="27" x2="${x+27}" y2="7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`;x+=40}
+  for(let j=0;j<r;j++)s+=`<line x1="${x+j*9}" y1="4" x2="${x+j*9}" y2="30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`;return s+'</svg>'};
+const tallyTable=(cap,rows,h)=>`<div class="fig"><p class="cap">${cap}</p><table class="ft"><tr><th>${h}</th><th>Tally</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${tallySVG(r[1])}</td></tr>`).join('')}</table></div>`;
+const freqTable=(cap,rows,h,note)=>`<div class="fig"><p class="cap">${cap}</p><table class="ft"><tr><th>${h}</th><th>Frequency</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table>${note?`<p class="tip">${note}</p>`:''}</div>`;
+function barChart(cap,labels,vals,step,max,yl){const W=380,H=240,L=46,B=200,T=16,pw=W-L-10,ph=B-T,bw=pw/labels.length;let s=`<div class="fig"><p class="cap">${cap}</p><svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${cap}">`;
+  for(let v=0;v<=max;v+=step){const y=B-v/max*ph;s+=`<line x1="${L}" y1="${y}" x2="${W-10}" y2="${y}" stroke="var(--line)" stroke-width="1.5"/><text x="${L-8}" y="${y+5}" text-anchor="end" font-size="14" font-weight="800" fill="currentColor">${v}</text>`}
+  labels.forEach((l,i)=>{const h=vals[i]/max*ph,x=L+i*bw+bw*.2;s+=`<rect x="${x}" y="${B-h}" width="${bw*.6}" height="${h}" rx="3" fill="var(--acc)"/><text x="${x+bw*.3}" y="${B+20}" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">${l}</text>`});
+  s+=`<line x1="${L}" y1="${B}" x2="${W-10}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${T-6}" x2="${L}" y2="${B}" stroke="currentColor" stroke-width="2"/><text x="14" y="${(T+B)/2}" transform="rotate(-90 14 ${(T+B)/2})" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${yl}</text></svg></div>`;return s}
+const icon=(kind,half,k)=>{const id='h'+k+Math.random().toString(36).slice(2,7);const shape=kind==='star'?`<use href="#star" width="26" height="26" fill="#F5B800" stroke="#8A6200" stroke-width="1"/>`:`<circle cx="13" cy="13" r="11" fill="var(--acc)"/>`;
+  return `<svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true" style="vertical-align:middle">${half?`<clipPath id="${id}"><rect x="0" y="0" width="13" height="26"/></clipPath><g clip-path="url(#${id})">${shape}</g>`:shape}</svg>`};
+function picto(cap,rows,kind,per,unit){let s=`<div class="fig"><p class="cap">${cap}</p><table class="ft">`;rows.forEach(r=>{const f=Math.floor(r[1]/per),h=r[1]%per?1:0;let ic='';for(let i=0;i<f;i++)ic+=icon(kind,0,i);if(h)ic+=icon(kind,1,99);s+=`<tr><td>${r[0]}</td><td style="min-width:170px">${ic}</td></tr>`});
+  return s+`</table><p class="tip" style="color:var(--ink)"><b>Key:</b> ${icon(kind,0,0)} = ${per} ${unit}</p></div>`}
+function vennFig(a,b,oa,both,ob,out){const col=(arr,x,y0)=>arr.map((t,i)=>`<text x="${x}" y="${y0+i*24}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${t}</text>`).join('');
+  return `<div class="fig"><svg class="ch" viewBox="0 0 380 240" role="img" aria-label="Venn diagram ${a} and ${b}"><rect x="4" y="4" width="372" height="232" rx="12" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="145" cy="132" r="88" fill="var(--acc)" fill-opacity=".12" stroke="var(--acc)" stroke-width="2.5"/><circle cx="235" cy="132" r="88" fill="var(--acc)" fill-opacity=".12" stroke="var(--acc)" stroke-width="2.5"/><text x="110" y="30" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor">${a}</text><text x="272" y="30" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor">${b}</text>${col(oa,105,118)}${col(both,190,118)}${col(ob,275,118)}${out.map((t,i)=>`<text x="${[24,356,24,356][i]}" y="${[64,64,222,222][i]}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${t}</text>`).join('')}</svg></div>`}
+const carrollFig=(cols,rows,cells)=>`<div class="fig"><table class="ft"><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr><th>${r}</th>${cells[i].map(c=>`<td style="text-align:center;font-size:19px">${c.join(', ')}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const roomFig=()=>`<div class="fig"><svg class="ch" viewBox="0 0 380 250" role="img" aria-label="A room"><rect x="2" y="2" width="376" height="246" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/><line x1="2" y1="200" x2="378" y2="200" stroke="currentColor" stroke-width="2"/>
+<rect x="24" y="30" width="70" height="60" fill="#BFE3F7" stroke="currentColor" stroke-width="2.5"/><line x1="59" y1="30" x2="59" y2="90" stroke="currentColor" stroke-width="2"/><text x="59" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">window</text>
+<circle cx="150" cy="55" r="20" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M150 55V42M150 55l9 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><text x="150" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">clock</text>
+<rect x="205" y="28" width="56" height="172" fill="#C98A4B" stroke="currentColor" stroke-width="2.5"/><circle cx="250" cy="118" r="4" fill="currentColor"/><text x="233" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">door</text>
+<line x1="320" y1="2" x2="320" y2="44" stroke="currentColor" stroke-width="2"/><path d="M302 62l18-18 18 18z" fill="#F5B800" stroke="currentColor" stroke-width="2"/><text x="352" y="80" font-size="12" font-weight="800" fill="currentColor" text-anchor="middle">lamp</text>
+<rect x="282" y="140" width="76" height="8" fill="#8A5A2B"/><line x1="290" y1="148" x2="290" y2="200" stroke="#8A5A2B" stroke-width="5"/><line x1="350" y1="148" x2="350" y2="200" stroke="#8A5A2B" stroke-width="5"/><text x="320" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">table</text>
+<rect x="300" y="108" width="40" height="28" rx="3" fill="#4B3FB8"/><rect x="316" y="136" width="8" height="4" fill="currentColor"/><text x="320" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">computer</text>
+<circle cx="320" cy="186" r="13" fill="#E0552B" stroke="currentColor" stroke-width="2"/><text x="320" y="190" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">ball</text>
+<rect x="56" y="122" width="28" height="26" rx="5" fill="#9AA5B8" stroke="currentColor" stroke-width="2"/><circle cx="64" cy="133" r="3" fill="#fff"/><circle cx="76" cy="133" r="3" fill="#fff"/><text x="70" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">robot</text>
+<rect x="30" y="140" width="80" height="60" fill="#E9C38B" stroke="currentColor" stroke-width="2.5"/><text x="70" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">box</text>
+<path d="M124 168h30l-4 32h-22z" fill="#7A8699" stroke="currentColor" stroke-width="2"/><text x="139" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">bin</text></svg></div>`;
+const FIGS={
+ T1:()=>tallyTable('Favourite fruit (Class 2A)',[['apple',7],['banana',5],['mango',9],['orange',3]],'Fruit'),
+ F1:()=>freqTable('Pets in our class',[['dog',8],['cat',6],['fish',4],['rabbit',2]],'Pet'),
+ F2:()=>freqTable('How we come to school',[['bus',12],['car',5],['bike',4],['walk','?']],'Way','Total: 30 children'),
+ B1:()=>barChart('Books read this week',['Mon','Tue','Wed','Thu','Fri'],[4,6,3,8,5],2,10,'Number of books'),
+ B2:()=>barChart('Favourite sport',['Football','Swim','Badmin.','Basket.'],[25,15,10,20],5,30,'Number of children'),
+ P1:()=>picto('Favourite colour',[['red',6],['blue',8],['green',3],['yellow',5]],'star',2,'children'),
+ P2:()=>picto('Ice creams sold',[['Monday',15],['Tuesday',20],['Wednesday',10],['Thursday',25]],'circle',5,'ice creams'),
+ V1:()=>vennFig('Even numbers','More than 10',['2','8'],['12','16'],['11','15'],['5','9']),
+ C1:()=>carrollFig(['Odd','Not odd'],['Less than 20','Not less than 20'],[[['3','17'],['8','14']],[['25','31'],['20','46']]]),
+ VB1:()=>vennFig('Even numbers','More than 10',['1'],['2'],['3'],['4']),
+ VB2:()=>vennFig('Lives in water','Has legs',['1'],['2'],['3'],['4']),
+ ROOM:roomFig};
+const FIGH=id=>{if(/^tc\d+$/.test(id)){const n=+id.slice(2);return `<div class="fig">${tallySVG(n)}</div>`}return FIGS[id]?FIGS[id]():''};
+
+/* ===== Lưu kết quả vào tài khoản (db) + bản sao trên máy ===== */
+let cloud=null,cloudBusy=false,cloudDirty=false,cloudT=0,booting=true;
+const LTS='hv-ts';
+const lts=()=>{try{return +localStorage.getItem(LTS)||0}catch(e){return 0}};
+const SYNC={wait:'Đang kết nối kho lưu trữ…',ok:'Đã lưu vào tài khoản Claude · mở lại trên máy khác vẫn còn kết quả',local:'Chỉ lưu trên máy này: chưa kết nối được kho lưu trữ của tài khoản',ro:'Tài khoản này chỉ có quyền xem, kết quả chỉ lưu trên máy này',err:'Chưa lưu lên tài khoản được, game sẽ tự thử lại'};
+function setSync(s){const el=document.getElementById('sync');if(el){el.textContent=SYNC[s]||'';el.dataset.s=s}}
+function touch(){if(booting)return;try{localStorage.setItem(LTS,String(Date.now()))}catch(e){}cloudDirty=true;clearTimeout(cloudT);cloudT=setTimeout(push,800)}
+async function push(){if(!cloud||cloudBusy||!cloudDirty)return;cloudBusy=true;cloudDirty=false;
+  try{await cloud.set(JSON.parse(JSON.stringify({v:1,ts:lts(),R})));setSync('ok')}
+  catch(e){const c=e&&e.code;if(c==='invalid_argument'){cloud=null;setSync('ro')}else{cloudDirty=true;setSync('err')}}
+  cloudBusy=false;if(cloudDirty&&cloud)cloudT=setTimeout(push,4000)}
+window.addEventListener('pagehide',()=>{clearTimeout(cloudT);push()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(cloudT);push()}});
+(async()=>{
+  setSync('wait');const to=setTimeout(()=>{if(!cloud){booting=false;setSync('local')}},10000);
+  try{
+    if(!window.claude||!window.claude.use){clearTimeout(to);booting=false;setSync('local');return}
+    const [u,db]=await Promise.all([window.claude.use('user'),window.claude.use('db')]);
+    const id=u?await u.id():null;
+    if(!db||!id){clearTimeout(to);booting=false;setSync('local');return}
+    const ref=db.doc('data/users/'+id+'/hoc-vien');const snap=await ref.get();clearTimeout(to);cloud=ref;booting=false;
+    const d=snap.exists?JSON.parse(JSON.stringify(snap.data()||{})):null,rts=d?(+d.ts||0):-1;
+    if(d&&(rts>lts()||!lts())){R=normR(d.R);try{localStorage.setItem('hv-rw',JSON.stringify(R))}catch(e){}dayCheck();try{localStorage.setItem(LTS,String(rts))}catch(e){}setSync('ok');refresh()}
+    else if(!d||lts()>rts){if(!lts())try{localStorage.setItem(LTS,String(Date.now()))}catch(e){}cloudDirty=true;push()}
+    else setSync('ok');
+  }catch(e){clearTimeout(to);cloud=null;booting=false;setSync('local')}
+})();
+
+
+const DEF_GIFTS=[["15 phút chơi game",30],["Được chọn phim tối nay",50],["Ba mẹ chơi cùng con 1 trò",60],["Một cuốn truyện mới",120],["Đi chơi công viên cuối tuần",150],["Một món đồ chơi con thích",250]];
+let R={};try{R=JSON.parse(localStorage.getItem('hv-rw')||'{}')||{}}catch(e){}
+const normR=x=>Object.assign({pts:0,day:'',d:{plays:0,ok:0,subj:{}},cl:{},streak:0,bestStreak:0,perfect:0,readPerfect:0,written:{},best:{},gifts:DEF_GIFTS.map((g,k)=>({id:'g'+k,n:g[0],c:g[1]})),wait:[],done:[]},x||{});
+R=normR(R);
+const save=()=>{try{localStorage.setItem('hv-rw',JSON.stringify(R))}catch(e){}touch()};
+function dayCheck(){const t=today();if(R.day!==t){R.day=t;R.d={plays:0,ok:0,subj:{}};Object.keys(R.cl).forEach(k=>{if(k[0]==='d')delete R.cl[k]});save()}}
+dayCheck();
+const starsOf=id=>{const b=R.best[id];return b==null?0:b>=90?3:b>=70?2:b>=40?1:0};
+const starRow=n=>[0,1,2].map(k=>`<svg class="${k<n?'on':''}"><use href="#star"/></svg>`).join('');
+
+/* speech + sound */
+const hasTTS='speechSynthesis' in window;let vEn=null,vVi=null;
+const pick=()=>{try{const v=speechSynthesis.getVoices();vEn=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;vVi=v.find(x=>/^vi/i.test(x.lang))||null}catch(e){}};
+if(hasTTS){pick();try{speechSynthesis.onvoiceschanged=pick}catch(e){}}
+function say(t,lang,rate){if(!hasTTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/___/g,'blank').replace(/\n/g,'. ').replace(/[·✗]/g,' '));const v=lang==='vi'?vVi:vEn;if(v)u.voice=v;u.lang=v?v.lang:(lang==='vi'?'vi-VN':'en-GB');u.rate=rate||.85;speechSynthesis.speak(u)}catch(e){}}
+let ac=null;
+function tone(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.currentTime;(ok?[523,659,784]:[330,262]).forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,n+k*.12);g.gain.exponentialRampToValueAtTime(.001,n+k*.12+.25);o.connect(g).connect(ac.destination);o.start(n+k*.12);o.stop(n+k*.12+.3)})}catch(e){}}
+let tT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),1600)}
+function earn(n,why){dayCheck();R.pts+=n;save();updPts();toast('+'+n+' xu'+(why?' · '+why:''))}
+
+/* challenges */
+const bySubj=s=>ALLSETS.filter(x=>x.s===s);
+const starred=(s,min)=>bySubj(s).filter(x=>starsOf(x.id)>=(min||1)).length;
+const CH=[
+ {id:'d1',t:'Làm xong 3 bài hôm nay',g:3,v:()=>R.d.plays,p:15},
+ {id:'d2',t:'Trả lời đúng 25 câu hôm nay',g:25,v:()=>R.d.ok,p:20},
+ {id:'d3',t:'Ôn ít nhất 3 môn khác nhau hôm nay',g:3,v:()=>Object.keys(R.d.subj||{}).length,p:20},
+ {id:'m1',t:'Có sao ở 5 bài Tiếng Anh',g:5,v:()=>starred('esl'),p:30},
+ {id:'m2',t:'Có sao ở 5 bài Toán',g:5,v:()=>starred('math'),p:30},
+ {id:'m3',t:'Có sao ở 5 bài Khoa học',g:5,v:()=>starred('sci'),p:30},
+ {id:'m4',t:'Đúng hết một bài đọc hiểu',g:1,v:()=>R.readPerfect,p:20},
+ {id:'m5',t:'Đúng 10 câu liên tiếp',g:10,v:()=>R.bestStreak,p:20},
+ {id:'m6',t:'Một bài làm đúng tất cả',g:1,v:()=>R.perfect,p:20},
+ {id:'m9',t:'Viết xong 3 đề Viết sáng tạo',g:3,v:()=>Object.keys(R.written||{}).length,p:30},
+ {id:'m7',t:'Đạt 3 sao ở 15 bài',g:15,v:()=>ALLSETS.filter(x=>starsOf(x.id)===3).length,p:60},
+ {id:'m8',t:'Siêu học sinh: 3 sao ở tất cả các bài',g:ALLSETS.length,v:()=>ALLSETS.filter(x=>starsOf(x.id)===3).length,p:150}];
+const ready=()=>CH.filter(c=>!R.cl[c.id]&&c.v()>=c.g).length;
+function updPts(){['hdrN','banN','jarN'].forEach(i=>$(i).textContent=R.pts);const r=ready();$('claimN').textContent=r?r+' thưởng chờ nhận':''}
+
+/* ================= navigation ================= */
+let curS=null,curSet=null,P=null;
+function show(id){['home','subject','play','result','shop'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function renderHome(){updPts();{const d=new Date(),t=new Date(2026,11,14),n=Math.ceil((t-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);$('testDays').innerHTML=n>0?`<strong>${n}</strong>ngày nữa`:n===0?'<strong>Hôm nay</strong>thi Maths':'<strong>✓</strong>đã thi'}
+  $('subjs').innerHTML=SUBJ.filter(s=>!s.hidden).map(s=>{const L=bySubj(s.id),n=L.reduce((a,x)=>a+starsOf(x.id),0);return `<button class="subj" data-s="${s.id}" style="background:${s.c}"><span class="big" aria-hidden="true">${s.big}</span><h2>${s.vi}</h2><span class="en">${s.en} · ${L.length} bài</span><span class="pr">${n}/${L.length*3} sao</span></button>`}).join('')}
+$('testBan').addEventListener('click',()=>openSubj('test'));
+$('subjs').addEventListener('click',e=>{const b=e.target.closest('.subj');if(b)openSubj(b.dataset.s)});
+function openSubj(id){
+  curS=SUBJ.find(s=>s.id===id);document.documentElement.style.setProperty('--acc',curS.c);
+  $('shead').style.background=curS.c;$('shead').innerHTML=`<h2>${curS.vi}</h2><p>${curS.en}</p>`;
+  const L=LISTSETS.filter(x=>x.s===id),units=[...new Set(L.map(x=>x.u))];
+  $('setList').innerHTML=units.map(u=>`<p class="unit">${esc(u)}</p><div class="sets">${L.filter(x=>x.u===u).map(x=>`<button class="set" data-id="${x.id}"><h3>${esc(x.t)}</h3><span>${x.write?'11 đề · đã viết '+Object.keys(R.written||{}).length+' đề':x.sort?'Phân loại · '+x.sort.items.length+' thẻ':x.listen?'Bài nghe · '+x.items.length+' câu':x.passage?'Bài đọc · '+x.items.length+' câu':x.mock?x.n+' câu trộn / lượt':Math.min(10,x.items.length)+' câu / lượt · '+x.items.length+' câu'}</span>${x.write?'':`<span class="st">${starRow(starsOf(x.id))}</span>`}</button>`).join('')}</div>`).join('');
+  show('subject');
+}
+$('setList').addEventListener('click',e=>{const b=e.target.closest('.set');if(b)start(b.dataset.id)});
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}renderHome();show('home')}));
+const backToSubj=()=>{try{speechSynthesis.cancel()}catch(e){}if(curS)openSubj(curS.id);else{renderHome();show('home')}};
+$('quit').addEventListener('click',backToSubj);$('toSubj').addEventListener('click',backToSubj);
+$('again').addEventListener('click',()=>curSet&&start(curSet.id));
+
+/* ================= play ================= */
+const lang=()=>curS?curS.lang:'en';
+function start(id){
+  curSet=SID[id];if(curSet.write){openWrite();return}if(!curS||curS.id!==curSet.s){curS=SUBJ.find(s=>s.id===curSet.s);document.documentElement.style.setProperty('--acc',curS.c)}
+  if(curSet.sort){P={kind:'sort',sel:null,place:{},first:null,ok:0,n:curSet.sort.items.length};show('play');drawSort();return}
+  const items=(curSet.passage||curSet.listen)?curSet.items.slice():shuffle(curSet.items).slice(0,curSet.n||10);
+  P={kind:'q',items,i:0,ok:0,n:items.length};show('play');load();
+}
+function head(){$('cnt').textContent=(P.i+1)+'/'+P.n;$('trk').style.width=(P.i/P.n*100)+'%'}
+function load(){
+  const it=P.items[P.i];$('fb').hidden=true;P.done=false;P.typed='';head();$('pb').onclick=null;$('pb').onkeydown=null;
+  const q=esc(it.q).replace('___','<span class="blank" id="bl">&nbsp;</span>');
+  const pass=curSet.passage?`<details class="pass"${P.i===0?' open':''}><summary>${esc(curSet.t)} · bài đọc <button class="spk" id="sayP" aria-label="Nghe bài đọc" style="margin-left:6px"><svg><use href="#spk"/></svg></button></summary><p>${esc(curSet.passage)}</p></details>`:'';
+  const lis=curSet.listen?`<div class="listen"><button class="spk big" id="sayL" aria-label="Nghe bài"><svg><use href="#spk"/></svg></button><div><b>Bài nghe</b><br><button class="chip" id="sayLs">Nghe chậm</button></div></div><details class="pass"><summary>Xem lời bài nghe (sau khi làm xong)</summary><p>${esc(curSet.listen).replace(/ (Anna|Dad):/g,'\n$1:')}</p></details>`:'';
+  const top=`<p class="task">${esc(curSet.t)}</p>${P.i===0&&curSet.tip?`<p class="tip">${esc(curSet.tip)}</p>`:''}${pass}${lis}${it.fig?FIGH(it.fig):''}<p class="qq">${q} <button class="spk" id="sayQ" aria-label="Nghe câu hỏi"><svg><use href="#spk"/></svg></button></p>`;
+  if(it.num!=null){
+    $('pb').innerHTML=top+`<div class="numbox" id="nb" aria-live="polite">&nbsp;</div><div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button data-d="del" aria-label="Xóa">⌫</button><button data-d="0">0</button><button data-d="ok" style="background:var(--acc);color:#fff">OK</button></div>`;
+    $('pad').onclick=e=>{const b=e.target.closest('button');if(!b||P.done)return;const d=b.dataset.d;if(d==='del')P.typed=P.typed.slice(0,-1);else if(d==='ok'){if(P.typed)answerNum();return}else if(P.typed.length<6)P.typed+=d;$('nb').innerHTML=P.typed?esc(P.typed):'&nbsp;'};
+  }else{
+    P.opts=shuffle([it.a].concat(it.w));
+    $('pb').innerHTML=top+`<div class="opts">${P.opts.map((o,k)=>`<button class="opt" data-o="${k}">${esc(o)}</button>`).join('')}</div>`;
+    $('pb').querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!P.done)answerMC(+b.dataset.o)};
+  }
+  $('sayQ').onclick=()=>say(it.q,lang());
+  if($('sayP'))$('sayP').onclick=e=>{e.preventDefault();say(curSet.passage,lang(),.85)};
+  if($('sayL')){$('sayL').onclick=()=>say(curSet.listen,'en',.85);$('sayLs').onclick=()=>say(curSet.listen,'en',.6);if(P.i===0)setTimeout(()=>{},0)}
+}
+function answerMC(k){const it=P.items[P.i],ok=P.opts[k]===it.a;P.done=true;
+  $('pb').querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(P.opts[j]===it.a)b.classList.add('ok');else if(j===k)b.classList.add('bad')});
+  const bl=$('bl');if(bl){bl.textContent=it.a;bl.classList.add('ok')}
+  done(ok,ok?(curSet.passage?3:2):0,it.a)}
+function answerNum(){const it=P.items[P.i],ok=P.typed===it.num;P.done=true;
+  $('nb').classList.add(ok?'ok':'bad');const bl=$('bl');if(bl){bl.textContent=it.num;bl.classList.add('ok')}
+  done(ok,ok?2:0,it.num)}
+function done(ok,pts,ans){
+  const it=P.items[P.i];
+  if(ok){P.ok++;R.d.ok++;R.streak++;R.bestStreak=Math.max(R.bestStreak,R.streak);earn(pts)}else{R.streak=0;save()}
+  tone(ok);
+  const full=it.q.indexOf('___')>=0?it.q.replace('___',ans):ans;
+  if(lang()==='en')setTimeout(()=>say(full,'en'),350);
+  const praise=['Giỏi quá!','Chính xác!','Tuyệt vời!','Đúng rồi!'][Math.floor(Math.random()*4)];
+  $('fb').className='fb '+(ok?'ok':'bad');
+  $('fb').innerHTML=`<h3>${ok?praise:'Chưa đúng rồi'}</h3><p>Đáp án: ${esc(ans)}</p>${it.why?`<p class="why">${esc(it.why)}</p>`:''}<button class="go" id="nx">${P.i+1<P.n?'Câu tiếp theo':'Xem kết quả'}</button>`;
+  $('fb').hidden=false;$('nx').onclick=next;try{$('nx').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+}
+function next(){try{speechSynthesis.cancel()}catch(e){}P.i++;if(P.i<P.n)load();else finish()}
+
+/* sorting board (Carroll / columns) */
+function drawSort(){
+  const S=curSet.sort,rows=S.rows||[null],cols=S.cols;$('fb').hidden=true;
+  $('cnt').textContent=Object.keys(P.place).length+'/'+P.n;$('trk').style.width=(Object.keys(P.place).length/P.n*100)+'%';
+  const itemHTML=(x,k,cls)=>`<button class="it${cls||''}${P.sel===k?' sel':''}" data-k="${k}">${x[3]?`<svg aria-hidden="true"><use href="#${x[3]}"/></svg>`:''}${esc(x[0])}</button>`;
+  const mark=k=>P.checked?(P.place[k]===key(S.items[k])?' ok':' bad'):'';
+  let g=`<div class="grid" style="grid-template-columns:${S.rows?'minmax(70px,.6fr) ':''}repeat(${cols.length},minmax(0,1fr))">`;
+  if(S.rows)g+='<span></span>';g+=cols.map(c=>`<span class="hd">${esc(c)}</span>`).join('');
+  rows.forEach((r,ri)=>{if(S.rows)g+=`<span class="hd">${esc(r)}</span>`;cols.forEach((c,ci)=>{const ck=ci+'-'+ri;g+=`<div class="cell${P.sel!=null&&!P.checked?' target':''}" data-c="${ck}" role="button" tabindex="0" aria-label="${esc(c+(r?' · '+r:''))}">${S.items.map((x,k)=>P.place[k]===ck?itemHTML(x,k,mark(k)):'').join('')}</div>`})});
+  g+='</div>';
+  const tray=S.items.map((x,k)=>P.place[k]==null?itemHTML(x,k):'').join('');
+  const all=Object.keys(P.place).length===P.n;
+  $('pb').innerHTML=`<p class="task">${esc(curSet.t)}</p><p class="tip">${esc(curSet.tip)}</p>${curSet.fig?FIGH(curSet.fig):''}<p class="tip" style="color:var(--ink)">Chạm vào một thẻ, rồi chạm vào ô đúng.</p>${g}<div class="tray" id="tray">${tray||'<span class="tip">Đã xếp hết thẻ</span>'}</div><button class="go" id="chk" ${all&&!P.checked?'':'disabled'}>Kiểm tra</button>`;
+  $('pb').onclick=onSort;$('pb').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cell')){e.preventDefault();onSort(e)}};
+  $('chk').onclick=e=>{e.stopPropagation();checkSort()};
+}
+const key=x=>x[1]+'-'+(x[2]||0);
+function onSort(e){if(P.checked)return;const it=e.target.closest('.it'),cell=e.target.closest('.cell');
+  if(it){const k=+it.dataset.k;if(P.place[k]!=null&&P.sel!==k){delete P.place[k];P.sel=k}else P.sel=P.sel===k?null:k;drawSort();return}
+  if(cell&&P.sel!=null){P.place[P.sel]=cell.dataset.c;P.sel=null;drawSort()}}
+function checkSort(){
+  const S=curSet.sort;let ok=0;const wrong=[];S.items.forEach((x,k)=>{if(P.place[k]===key(x))ok++;else wrong.push(k)});
+  if(P.first==null){P.first=ok;P.ok=ok;if(ok){R.d.ok+=ok;earn(ok)}}
+  P.checked=true;drawSort();tone(!wrong.length);
+  $('fb').className='fb '+(wrong.length?'bad':'ok');
+  $('fb').innerHTML=wrong.length?`<h3>Đúng ${ok}/${P.n} thẻ</h3><p class="why">Thẻ màu đỏ đang ở sai ô. Con sửa lại nhé!</p><button class="go" id="fix">Sửa các thẻ sai</button>`:`<h3>Xếp đúng hết!</h3><button class="go" id="nx">Xem kết quả</button>`;
+  $('fb').hidden=false;
+  if(wrong.length)$('fix').onclick=()=>{wrong.forEach(k=>delete P.place[k]);P.checked=false;drawSort()};else $('nx').onclick=finish;
+  try{$('fb').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+}
+
+function finish(){
+  const n=P.n,r=Math.round(P.ok/n*100),s=r>=90?3:r>=70?2:r>=40?1:0,had=starsOf(curSet.id);
+  if(R.best[curSet.id]==null||r>R.best[curSet.id])R.best[curSet.id]=r;
+  R.d.plays++;R.d.subj=R.d.subj||{};R.d.subj[curSet.s]=1;if(P.ok===n){R.perfect=1;if(curSet.passage)R.readPerfect=1}
+  save();updPts();
+  let msg=starsOf(curSet.id)>had?'Con vừa đạt '+starsOf(curSet.id)+' sao cho bài này!':'';if(ready())msg+=(msg?' ':'')+'Có thử thách chờ nhận xu!';
+  $('trk').style.width='100%';$('rT').textContent=['Cố lên nhé!','Khá lắm!','Giỏi lắm!','Xuất sắc!'][s];
+  $('rS').innerHTML=starRow(s);$('rC').textContent=P.kind==='sort'?'Lần đầu con xếp đúng '+P.ok+'/'+n+' thẻ':'Con đúng '+P.ok+'/'+n+' câu';$('rM').textContent=msg;
+  show('result');if(s>=2)tone(true);
+}
+
+/* ================= writing ================= */
+function openWrite(sel){
+  curS=SUBJ.find(s=>s.id==='tv');document.documentElement.style.setProperty('--acc',curS.c);P={kind:'write'};
+  $('fb').hidden=true;$('cnt').textContent=Object.keys(R.written||{}).length+'/'+WRITE.length;$('trk').style.width=(Object.keys(R.written||{}).length/WRITE.length*100)+'%';
+  if(sel==null){
+    $('pb').innerHTML=`<p class="task">Viết sáng tạo</p><p class="tip">Con chọn một đề, đọc gợi ý rồi viết đoạn văn ra giấy. Viết xong, ba mẹ đọc bài và xác nhận để con nhận 10 xu.</p><div class="sets" style="margin-top:14px;text-align:left">${WRITE.map((w,k)=>`<button class="set" data-w="${k}"><h3>Đề ${w.n}${R.written&&R.written[w.n]?' · ✓ đã viết':''}</h3><span>${esc(w.p.length>90?w.p.slice(0,88)+'…':w.p)}</span></button>`).join('')}</div>`;
+    $('pb').onclick=e=>{const b=e.target.closest('[data-w]');if(b)openWrite(+b.dataset.w)};show('play');return}
+  const w=WRITE[sel],did=R.written&&R.written[w.n];
+  $('pb').onclick=null;
+  $('pb').innerHTML=`<p class="task">Viết sáng tạo · Đề ${w.n}</p><p class="qq" style="font-size:clamp(20px,5vw,26px);text-align:left">${esc(w.p)} <button class="spk" id="sayW" aria-label="Nghe đề"><svg><use href="#spk"/></svg></button></p><div class="note" style="text-align:left"><b>Gợi ý:</b><ul style="margin:6px 0 0;padding-left:20px">${w.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${did?'<p class="tip" style="color:var(--ok)">✓ Con đã viết đề này. Có thể viết lại để luyện thêm.</p>':''}<button class="go" id="wDone" ${did?'disabled':''}>Ba mẹ xác nhận con đã viết xong (+10 xu)</button><button class="ghost" id="wBack">Chọn đề khác</button>`;
+  $('sayW').onclick=()=>say(w.p,'vi',.95);$('wBack').onclick=()=>openWrite();
+  $('wDone').onclick=()=>gate(()=>{R.written=R.written||{};R.written[w.n]=1;R.d.subj=R.d.subj||{};R.d.subj.tv=1;earn(10,'Viết sáng tạo');tone(true);openWrite(sel)});
+  show('play');
+}
+function gate(cb){const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);
+  modal(`<h3>Dành cho ba mẹ</h3><p class="tip">Ba mẹ trả lời để xác nhận: ${a} × ${b} = ?</p><form id="gateF"><input id="gateI" type="number" inputmode="numeric" aria-label="Kết quả" style="margin-top:12px;text-align:center;font-size:24px"><p class="tip" id="gateE" hidden style="color:var(--bad)">Chưa đúng, thử lại nhé.</p><div class="row2"><button type="button" class="ghost" data-close>Hủy</button><button class="go">Xác nhận</button></div></form>`);
+  $('gateI').focus();$('gateF').onsubmit=ev=>{ev.preventDefault();if(+$('gateI').value===a*b){closeM();cb()}else $('gateE').hidden=false}}
+
+/* ================= shop ================= */
+function chHTML(c){const v=Math.min(c.v(),c.g),got=R.cl[c.id],ok=v>=c.g;
+  return `<div class="ch${got?' done':''}"><div><h3>${c.t}</h3><span class="meta">${got?'Đã nhận':v+'/'+c.g}</span></div>${got?'<span class="rew">Xong</span>':ok?`<button class="claim" data-cl="${c.id}">Nhận ${c.p} xu</button>`:`<span class="rew">+${c.p}</span>`}<div class="pb"><i style="width:${v/c.g*100}%"></i></div></div>`}
+function renderShop(){
+  dayCheck();updPts();
+  $('chD').innerHTML=CH.filter(c=>c.id[0]==='d').map(chHTML).join('');
+  $('chM').innerHTML=CH.filter(c=>c.id[0]==='m').map(chHTML).join('');
+  $('gifts').innerHTML=R.gifts.length?R.gifts.map(g=>{const need=g.c-R.pts;return `<div class="gift"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="18" width="34" height="24" rx="4" fill="#F5B800"/><rect x="4" y="12" width="40" height="9" rx="3" fill="#FFD34D"/><path d="M24 12v30" stroke="#D63A4A" stroke-width="5"/></svg><h3>${esc(g.n)}</h3><span class="cost">${g.c} xu</span><button data-buy="${g.id}" ${need>0?'disabled':''}>${need>0?'Cần thêm '+need:'Đổi quà'}</button></div>`}).join(''):'<p class="tip">Chưa có quà. Ba mẹ thêm quà ở Góc ba mẹ nhé.</p>';
+  $('waitBox').innerHTML=R.wait.length?`<h2 class="sub3">Quà chờ ba mẹ trao</h2>`+R.wait.map((w,k)=>`<div class="wait"><span>${esc(w.n)}<br><small>Đổi lúc ${nice(w.t)}</small></span>${$('parentBox').hidden?'':`<button data-give="${k}">Đã trao</button>`}</div>`).join(''):'';
+  $('editList').innerHTML=R.gifts.map(g=>`<div class="wait"><span>${esc(g.n)} · <b>${g.c} xu</b></span><button class="x" data-del="${g.id}" aria-label="Xóa ${esc(g.n)}">×</button></div>`).join('');
+  $('histBox').innerHTML=R.done.length?`<p class="lbl" style="margin-top:16px">Quà đã trao</p>`+R.done.slice(-10).reverse().map(w=>`<div class="wait"><span>${esc(w.n)}<br><small>Trao lúc ${nice(w.g)}</small></span></div>`).join(''):'';
+}
+function openShop(){$('parentBox').hidden=true;$('parentBtn').hidden=false;renderShop();show('shop')}
+$('shopBan').addEventListener('click',openShop);$('hdrC').addEventListener('click',openShop);
+const tab=g=>{$('tabC').setAttribute('aria-pressed',!g);$('tabG').setAttribute('aria-pressed',g);$('paneC').hidden=g;$('paneG').hidden=!g};
+$('tabC').onclick=()=>tab(false);$('tabG').onclick=()=>tab(true);
+function modal(h){$('mdlBox').innerHTML=h;$('mdl').hidden=false}
+const closeM=()=>{$('mdl').hidden=true};
+$('mdl').addEventListener('click',e=>{if(e.target.id==='mdl'||e.target.closest('[data-close]'))closeM()});
+$('paneC').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;const c=CH.find(x=>x.id===b.dataset.cl);if(!c||R.cl[c.id]||c.v()<c.g)return;R.cl[c.id]=1;save();earn(c.p,'Thử thách');tone(true);renderShop()});
+$('gifts').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const g=R.gifts.find(x=>x.id===b.dataset.buy);if(!g||R.pts<g.c)return;
+  modal(`<h3>Đổi quà này nhé?</h3><p style="font-weight:900;font-size:20px;margin:6px 0">${esc(g.n)}</p><p class="tip">Dùng ${g.c} xu · còn lại ${R.pts-g.c}</p><div class="row2"><button class="ghost" data-close>Để sau</button><button class="go" id="okBuy">Đổi luôn</button></div>`);
+  $('okBuy').onclick=()=>{if(R.pts<g.c)return closeM();R.pts-=g.c;R.wait.push({n:g.n,c:g.c,t:Date.now()});save();closeM();tone(true);toast('Đã đổi quà! Ba mẹ sẽ trao cho con');renderShop()}});
+$('parentBtn').addEventListener('click',()=>{const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);
+  modal(`<h3>Dành cho ba mẹ</h3><p class="tip">Ba mẹ trả lời để mở: ${a} × ${b} = ?</p><form id="gateF"><input id="gateI" type="number" inputmode="numeric" aria-label="Kết quả" style="margin-top:12px;text-align:center;font-size:24px"><p class="tip" id="gateE" hidden style="color:var(--bad)">Chưa đúng, thử lại nhé.</p><div class="row2"><button type="button" class="ghost" data-close>Hủy</button><button class="go">Mở</button></div></form>`);
+  $('gateI').focus();$('gateF').onsubmit=ev=>{ev.preventDefault();if(+$('gateI').value===a*b){closeM();$('parentBox').hidden=false;$('parentBtn').hidden=true;renderShop()}else $('gateE').hidden=false}});
+$('addF').addEventListener('submit',e=>{e.preventDefault();const n=$('aName').value.trim(),c=Math.round(+$('aCost').value);if(!n||!(c>0))return;R.gifts.push({id:'g'+Date.now(),n:n.slice(0,40),c:Math.min(c,9999)});save();$('aName').value='';$('aCost').value='';renderShop()});
+$('paneG').addEventListener('click',e=>{const d=e.target.closest('[data-del]'),gv=e.target.closest('[data-give]'),bn=e.target.closest('[data-bonus]');
+  if(d){R.gifts=R.gifts.filter(g=>g.id!==d.dataset.del);save();renderShop()}
+  if(gv){const w=R.wait.splice(+gv.dataset.give,1)[0];if(w){w.g=Date.now();R.done.push(w);if(R.done.length>50)R.done.shift();save();renderShop()}}
+  if(bn){earn(+bn.dataset.bonus,'Ba mẹ thưởng');renderShop()}});
+
+function refresh(){renderHome();if(!$('shop').hidden)renderShop();if(!$('subject').hidden&&curS)openSubj(curS.id)}
+renderHome();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phonics cùng Robot Bíp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, big and calm — a parent and a 5-year-old side by side on one phone
+   IDEA: the "Robot Talk" from the school pack — a friendly robot who speaks in sounds
+   PICTURE: Robot Bíp drawn in SVG, whose face changes with each answer; the game board is the picture
+   COLOUR and TYPE: sunny yellow ground, robot teal, tomato accent; Baloo 2 headings, Andika (school-style a) for letters
+   LAYOUT: one column, menu of four games, then a play screen: robot, task, big touch tiles */
+:root{color-scheme:light;--bg:#ffe27a;--card:#fffaf0;--ink:#2b2111;--soft:#7a6438;--teal:#139a8e;--tom:#ff5a3c;--ok:#2fa84f;--line:#e9cf6c;--tile:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a2410;--card:#3a321a;--ink:#fff4d6;--soft:#d9c48e;--teal:#3cc7b9;--line:#55481f;--tile:#4a4024}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a2410;--card:#3a321a;--ink:#fff4d6;--soft:#d9c48e;--teal:#3cc7b9;--line:#55481f;--tile:#4a4024}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.btn,.tab{font-family:"Baloo 2",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px}
+.top h1{font-size:clamp(26px,7vw,38px);line-height:1.05;margin:0;flex:1;text-wrap:balance}
+.stars{border:0;min-height:44px;font-family:"Baloo 2";font-weight:800;font-size:20px;background:var(--card);border-radius:99px;padding:4px 14px;white-space:nowrap;box-shadow:0 3px 0 var(--line)}
+.stage{display:flex;align-items:center;gap:14px;margin:14px 0 6px}
+#bot{width:clamp(110px,32vw,160px);flex:none}
+.bubble{position:relative;background:var(--card);border-radius:22px;padding:14px 18px;font-size:19px;box-shadow:0 4px 0 var(--line);flex:1}
+.bubble::before{content:"";position:absolute;left:-12px;top:42%;border:12px solid transparent;border-right-color:var(--card);border-left:0}
+#bot .mouth{transition:d .3s}
+#bot.happy{animation:hop .5s}#bot.sad{animation:shake .4s}
+@keyframes hop{40%{transform:translateY(-14px) rotate(-4deg)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+</style>
+<div class="wrap">
+<header class="top"><h1>Phonics cùng Robot Bíp</h1><button class="stars" id="stars" data-shop aria-label="Mở cửa hàng quà">⭐ 0</button></header>
+
+<div class="stage">
+<svg id="bot" viewBox="0 0 160 170" aria-hidden="true">
+ <line x1="80" y1="8" x2="80" y2="30" stroke="#5a4a2a" stroke-width="4"/>
+ <circle cx="80" cy="9" r="8" fill="var(--tom)"/>
+ <rect x="22" y="28" width="116" height="86" rx="26" fill="var(--teal)"/>
+ <rect x="22" y="28" width="116" height="30" rx="26" fill="#fff" opacity=".18"/>
+ <rect x="10" y="60" width="16" height="30" rx="7" fill="#0d7a70"/><rect x="134" y="60" width="16" height="30" rx="7" fill="#0d7a70"/>
+ <rect x="38" y="44" width="84" height="54" rx="18" fill="#eafffb"/>
+ <circle cx="62" cy="66" r="8" fill="#2b2111" id="eyeL"/><circle cx="98" cy="66" r="8" fill="#2b2111" id="eyeR"/>
+ <circle cx="65" cy="63" r="2.6" fill="#fff"/><circle cx="101" cy="63" r="2.6" fill="#fff"/>
+ <path class="mouth" id="mouth" d="M66 84 Q80 92 94 84" stroke="#2b2111" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <rect x="44" y="118" width="72" height="40" rx="14" fill="#0d7a70"/>
+ <circle cx="64" cy="138" r="6" fill="var(--tom)"/><circle cx="80" cy="138" r="6" fill="#ffd23f"/><circle cx="96" cy="138" r="6" fill="#7be0d4"/>
+ <ellipse cx="80" cy="164" rx="46" ry="5" fill="#000" opacity=".12"/>
+</svg>
+<div class="bubble" id="say">Xin chào! Mình là Robot Bíp. Chọn một trò chơi nhé!</div>
+</div>
+
+<style>
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.tab{border:0;background:var(--card);border-radius:22px;padding:16px 12px;text-align:center;box-shadow:0 5px 0 var(--line);min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .1s}
+.tab:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.tab b{font-size:34px;line-height:1}.tab strong{font-size:20px;line-height:1.1}.tab small{font-family:Andika;font-size:14px;color:var(--soft)}
+.tab.shopt{grid-column:1/-1;background:var(--tom);color:#fff;box-shadow:0 5px 0 #c23a20;min-height:96px;flex-direction:row;gap:14px}.tab.shopt small{color:#fff;opacity:.9}.tab.shopt span{display:flex;flex-direction:column;align-items:flex-start}
+.tab .done{font-size:14px;color:var(--teal);font-weight:700}
+.parent{margin-top:18px;background:var(--card);border-radius:18px;padding:4px 16px;box-shadow:0 3px 0 var(--line);font-size:15px}
+.parent summary{padding:10px 0;font-weight:700;cursor:pointer}
+.parent li{margin-bottom:6px}
+.tab.shopTab{grid-column:1/-1;flex-direction:row;gap:14px;min-height:96px;background:var(--tom);color:#fff;box-shadow:0 5px 0 #c23a20}
+.tab.shopTab small{color:#fff;opacity:.9}.tab.shopTab span{text-align:start;display:flex;flex-direction:column}
+</style>
+<section id="menu">
+ <div class="menu" id="tabs"></div>
+ <details class="parent">
+  <summary>Dành cho bố mẹ: cách chơi cùng con</summary>
+  <ul>
+   <li><b>Robot nói</b> (ghép âm, blending): con chạm từng chữ để chữ sáng lên, đọc từng âm như robot /c/ – /a/ – /t/, rồi ghép lại và chọn đúng hình.</li>
+   <li><b>Âm đầu</b>: con nghe từ, tìm chữ cái của âm đầu tiên.</li>
+   <li><b>Xếp chữ</b> (tách âm, segmenting): con nghe từ, đếm âm trên ngón tay, rồi chạm các chữ theo đúng thứ tự.</li>
+   <li><b>Thứ trong tuần / Tháng trong năm</b>: đầu tiên là màn học, con chạm từng thẻ để nghe tiếng Anh, chạm thẻ “Hôm nay” để nghe “Today is…”. Sau đó bấm Bắt đầu chơi: con nghe rồi chọn, hoặc đoán thứ/tháng tiếp theo. Mỗi ngày bố mẹ có thể hỏi con “What day is it today?”.</li>
+   <li><b>Từ khó</b> (tricky words): con nghe và tìm từ. Những từ này đọc nguyên từ, không “nói kiểu robot”.</li>
+  </ul>
+  <p>Bố mẹ nên đọc âm giúp con khi chạm chữ (điện thoại chỉ đọc được cả từ, đọc từng âm sẽ không chuẩn). Mỗi lượt 6 câu, khoảng 5–10 phút như tài liệu của lớp gợi ý. Bật âm lượng để nghe đọc từ. Các từ và âm lấy từ “Home Phonics Pack” của lớp.</p>
+ </details>
+</section>
+
+<style>
+#play{display:none}
+.bar{display:flex;align-items:center;gap:10px;margin:10px 0 14px}
+.back{border:0;background:var(--card);border-radius:99px;width:48px;height:48px;font-size:22px;box-shadow:0 3px 0 var(--line);flex:none}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+.dots i.on{background:var(--ok);box-shadow:none}.dots i.now{background:#ffd23f;box-shadow:inset 0 0 0 2px var(--tom)}
+.ear{border:0;background:var(--teal);color:#fff;border-radius:99px;width:48px;height:48px;font-size:22px;box-shadow:0 3px 0 #0d7a70;flex:none}
+.task{background:var(--card);border-radius:26px;padding:20px 14px 22px;box-shadow:0 6px 0 var(--line);text-align:center}
+.pic{font-size:clamp(72px,24vw,110px);line-height:1.1;margin:0 0 8px}
+.word{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.lt{width:clamp(58px,19vw,78px);height:clamp(70px,22vw,92px);border-radius:18px;border:0;background:var(--tile);font-size:clamp(40px,12vw,56px);font-weight:700;box-shadow:0 5px 0 var(--line);position:relative;padding-bottom:14px}
+.lt::after{content:"";position:absolute;bottom:9px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink)}
+.lt.lit{background:#ffd23f;color:#2b2111;transform:translateY(-4px)}
+.lt.slot{color:var(--soft);background:transparent;box-shadow:inset 0 0 0 3px var(--line);cursor:default}
+.lt.slot.fill{color:var(--ink);background:var(--tile);box-shadow:0 5px 0 var(--line)}
+.big{font-family:"Baloo 2";font-size:clamp(46px,14vw,64px);font-weight:800;line-height:1;margin:6px 0 4px}
+.hint{color:var(--soft);font-size:15px;margin:6px 0 0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.opts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{border:0;background:var(--card);border-radius:22px;min-height:96px;box-shadow:0 5px 0 var(--line);font-size:clamp(46px,14vw,64px);line-height:1.1;padding:8px}
+.opt.txt{font-family:Andika;font-weight:700;font-size:clamp(34px,10vw,46px)}
+.opt.ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #1d7a36}
+.opt.no{opacity:.35;animation:shake .4s}
+.tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tiles .lt::after{display:none}.tiles .lt{padding-bottom:0}
+.tiles .lt.used{visibility:hidden}
+.end{text-align:center;padding:10px 0}
+.end .big{color:var(--tom)}
+.btn{border:0;background:var(--tom);color:#fff;font-size:22px;font-weight:800;border-radius:99px;padding:12px 28px;min-height:56px;box-shadow:0 5px 0 #c23a20;margin:8px 6px}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.cal{border:0;border-radius:20px;background:var(--c);color:#fff;padding:10px 8px;min-height:78px;box-shadow:0 5px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.22);transition:transform .15s}
+.cal .cn{font-family:Andika,sans-serif;font-weight:700;font-size:clamp(19px,5.6vw,25px);line-height:1.15}.cal small{font-size:14px;opacity:.95}.cal .ce{font-size:28px;line-height:1.1;text-shadow:none}
+.cal.lit{transform:scale(1.07)}.cal.big{min-height:120px;padding:14px 30px;margin:0 auto}.cal.big .cn{font-size:clamp(30px,9vw,42px)}.cal.big .ce{font-size:44px}
+.today{display:flex;justify-content:center}
+.calg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.seq{display:flex;gap:8px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+.cal.sm{min-height:70px;padding:8px 10px;flex:1 1 0;max-width:150px;cursor:default}.cal.sm .cn{font-size:clamp(15px,4.4vw,20px)}
+.cal.q{background:var(--tile);color:var(--ink);text-shadow:none;box-shadow:inset 0 0 0 3px var(--tom)}.cal.q .cn{font-size:34px}
+.copts{display:grid;gap:12px;margin-top:16px}.copts .cal{flex-direction:row;gap:12px;min-height:74px}.copts .cal small{margin-left:auto;padding-right:8px}.copts .cal .cn{padding-left:8px}
+.cal.ok{box-shadow:0 0 0 5px var(--ok),0 5px 0 rgba(0,0,0,.2);transform:scale(1.03)}.cal.no{opacity:.3;animation:shake .4s}
+.confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 1.6s ease-in forwards;z-index:9}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+</style>
+<section id="play">
+ <div class="bar"><button class="back" id="back" aria-label="Về menu">←</button><div class="dots" id="dots"></div><button class="ear" id="ear" aria-label="Nghe lại">🔊</button></div>
+ <div id="board"></div>
+</section>
+<style>
+#shop{display:none}
+.purse{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:22px;padding:12px 18px;box-shadow:0 5px 0 var(--line);margin-bottom:16px}
+.purse b{font-family:"Baloo 2";font-size:clamp(40px,12vw,54px);line-height:1;color:var(--tom)}
+.purse span{font-size:16px;color:var(--soft);line-height:1.3}
+#gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gift{border:0;background:var(--card);border-radius:22px;padding:14px 12px 12px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.gift .ge{font-size:46px;line-height:1.1}.gift .gn{font-weight:700;font-size:16px;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
+.gift .gp{font-family:"Baloo 2";font-weight:800;font-size:20px}
+.meter{width:100%;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:#ffd23f;border-radius:99px}
+.gift .gs{font-size:13px;color:var(--soft)}
+.gift.can{box-shadow:0 5px 0 #1d7a36,inset 0 0 0 3px var(--ok)}.gift.can .meter i{background:var(--ok)}.gift.can .gs{color:var(--ok);font-weight:700}
+.gift.can .ge{animation:wig 2s infinite}
+@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-10deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-5deg)}}
+.gift.ed{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;gap:6px;align-items:center;grid-column:1/-1;padding:10px}
+.gift.ed input{font:inherit;font-size:16px;color:var(--ink);background:var(--tile);border:2px solid var(--line);border-radius:12px;padding:8px;min-height:44px;width:100%}
+.gift.ed .ge{font-size:24px;text-align:center;padding:4px}
+.gift.ed .gc{grid-column:2;display:flex;align-items:center;gap:6px;font-weight:700}.gift.ed .gc input{width:90px}
+.del{grid-column:3;grid-row:1/3;border:0;background:transparent;font-size:20px;min-height:44px;color:var(--tom)}
+.sh{font-family:"Baloo 2";font-size:24px;margin:24px 0 8px}
+#got{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#got li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--line)}
+#got .ge{font-size:30px}#got .gn{flex:1;font-weight:700;line-height:1.25}#got small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+#got li.given{opacity:.6}#got li.empty{color:var(--soft);justify-content:center;text-align:center}
+.tag{font-size:13px;font-weight:700;color:var(--ok);white-space:nowrap}.tag.wait{color:var(--tom)}
+.btn.mini{font-size:15px;min-height:44px;padding:6px 14px;margin:0;box-shadow:0 3px 0 #c23a20}
+.pbar{text-align:center;margin-top:20px}
+#add{grid-column:1/-1;margin:4px 0 0}
+.ov{position:fixed;inset:0;background:rgba(30,20,0,.55);display:grid;place-items:center;padding:16px;z-index:8}
+.ov[hidden]{display:none}
+.ovc{background:var(--card);border-radius:28px;padding:22px 18px;max-width:400px;width:100%;text-align:center;box-shadow:0 8px 0 var(--line)}
+.ovc h2{font-size:26px;line-height:1.1;margin:4px 0 6px;text-wrap:balance}
+.ovc input{font:inherit;font-size:24px;text-align:center;width:140px;min-height:52px;border-radius:14px;border:3px solid var(--line);background:var(--tile);color:var(--ink)}
+.box{font-size:110px;line-height:1.1;display:inline-block;animation:rattle .25s infinite}
+@keyframes rattle{25%{transform:rotate(-8deg) scale(1.05)}75%{transform:rotate(8deg) scale(1.05)}}
+.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.ticket{border:3px dashed var(--tom);border-radius:20px;padding:12px;margin:10px 0}
+</style>
+<section id="shop">
+ <div class="bar"><button class="back" id="sback" aria-label="Về menu">←</button><h2 style="flex:1;margin:0;font-size:26px">Cửa hàng quà</h2></div>
+ <div class="purse"><b id="sbig">0</b><span>ngôi sao của con.<br>Mỗi câu đúng ngay lần đầu được 1 ⭐, chơi xong một lượt được thưởng thêm 2 ⭐.</span></div>
+ <div id="gifts"></div>
+ <h3 class="sh">Phiếu quà của con</h3>
+ <ul id="got"></ul>
+ <div class="pbar"><button class="btn alt" id="pbtn">Bố mẹ: sửa quà</button></div>
+</section>
+</div>
+<div class="ov" id="ov" hidden><div class="ovc" id="ovc" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const W=[["cat","🐱"],["hat","🎩"],["hen","🐔"],["man","👨"],["ant","🐜"],["pan","🍳"],["map","🗺️"],["red","🔴"],["ten","🔟"],["sad","😢"],["tin","🥫"],["pen","🖊️"],["pin","📌"],["net","🥅"],["hot","🔥"],["rat","🐀"],["lip","👄"],["nap","😴"],["dad","👨‍👧"]];
+const LET="satpinmdehcorfl".split("");
+const TRICKY=["is","I","I'm","are","his","her","he","she","has","to","go","the","no","we"];
+const GAMES=[
+ {id:"blend",icon:"🤖",name:"Robot nói",sub:"Ghép âm thành từ",intro:"Chạm từng chữ và đọc như robot nhé! Rồi chọn hình đúng."},
+ {id:"first",icon:"🔤",name:"Âm đầu",sub:"Từ bắt đầu bằng chữ nào?",intro:"Nghe từ, rồi tìm chữ cái đầu tiên!"},
+ {id:"spell",icon:"✏️",name:"Xếp chữ",sub:"Nghe và xếp từ",intro:"Nghe từ, đếm âm trên ngón tay, rồi xếp chữ nhé!"},
+ {id:"tricky",icon:"⭐",name:"Từ khó",sub:"Tricky words",intro:"Nghe thật kỹ và tìm từ đúng!"},
+ {id:"days",icon:"📅",name:"Thứ trong tuần",sub:"Days of the week",intro:"Chạm vào từng thứ để nghe nhé! Rồi bấm Bắt đầu chơi."},
+ {id:"months",icon:"🗓️",name:"Tháng trong năm",sub:"Months of the year",intro:"Chạm vào từng tháng để nghe nhé! Rồi bấm Bắt đầu chơi."}];
+const DAYS=[["Monday","Thứ Hai","#ef4b4b"],["Tuesday","Thứ Ba","#f08422"],["Wednesday","Thứ Tư","#e0a800"],["Thursday","Thứ Năm","#2fa35f"],["Friday","Thứ Sáu","#2f80d1"],["Saturday","Thứ Bảy","#8a55d0"],["Sunday","Chủ nhật","#e8508f"]];
+const MONTHS=[["January","Tháng 1","🎆"],["February","Tháng 2","🧧"],["March","Tháng 3","🌱"],["April","Tháng 4","🌧️"],["May","Tháng 5","🌸"],["June","Tháng 6","🧒"],["July","Tháng 7","🏖️"],["August","Tháng 8","🍉"],["September","Tháng 9","🎒"],["October","Tháng 10","🎃"],["November","Tháng 11","🍂"],["December","Tháng 12","🎄"]];
+const MCOL=["#ef4b4b","#e8508f","#2fa35f","#2f80d1","#d0489a","#e0a800","#f08422","#19a39a","#8a55d0","#e06a1f","#a8662e","#1f8f4e"];
+const CAL={days:DAYS,months:MONTHS};
+const N=6,$=id=>document.getElementById(id);
+let st={stars:0,done:{},gifts:null,got:[]};try{st=Object.assign(st,JSON.parse(localStorage.getItem("bip")||"{}"))}catch(e){}
+const DEF=[["🍬","Một viên kẹo",5],["📖","Bố mẹ đọc thêm 1 truyện",6],["🧸","Chơi đồ chơi thêm 15 phút",8],["📺","Xem hoạt hình 15 phút",10],["🌈","Bộ hình dán",12],["🛝","Đi chơi công viên",20],["🎁","Món quà bất ngờ",30]];
+if(!Array.isArray(st.gifts))st.gifts=DEF.map(([e,n,c])=>({e,n,c}));if(!Array.isArray(st.got))st.got=[];
+let parent=false,gate=0;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show=id=>["menu","play","shop"].forEach(x=>$(x).style.display=x===id?"block":"none");
+const save=()=>{try{localStorage.setItem("bip",JSON.stringify(st))}catch(e){}};
+let game,round,qs,cur,lock,firstTry;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n,not)=>shuf(a.filter(x=>!not.includes(x))).slice(0,n);
+let voice=null;
+const loadV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";if(voice)u.voice=voice;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+const say=t=>$("say").textContent=t;
+function face(m){const b=$("bot"),mo=$("mouth");b.classList.remove("happy","sad");void b.offsetWidth;
+ mo.setAttribute("d",m==="happy"?"M62 80 Q80 98 98 80":m==="sad"?"M68 90 Q80 82 92 90":"M66 84 Q80 92 94 84");if(m)b.classList.add(m)}
+function stars(){$("stars").textContent="⭐ "+st.stars}
+function menu(){show("menu");face();say("Xin chào! Mình là Robot Bíp. Chọn một trò chơi nhé!");
+ $("tabs").innerHTML=GAMES.map(g=>`<button class="tab" data-g="${g.id}"><b>${g.icon}</b><strong>${g.name}</strong><small>${g.sub}</small>${st.done[g.id]?`<span class="done">Đã chơi ${st.done[g.id]} lượt</span>`:""}</button>`).join("")+`<button class="tab shopt" data-shop><b>🎁</b><span><strong>Đổi quà</strong><small>Con đang có ${st.stars} ⭐</small></span></button>`;stars()}
+const isCal=()=>!!CAL[game.id],L=()=>CAL[game.id],nm=i=>L()[i][0];
+function calCard(i,attr,cls){const d=L()[i],day=game.id==="days";return `<button class="cal ${cls||""}" style="--c:${day?d[2]:MCOL[i]}" ${attr}>${day?"":`<span class="ce">${d[2]}</span>`}<span class="cn">${d[0]}</span><small>${d[1]}</small></button>`}
+function prompt(){if(!isCal())return game.id==="tricky"?cur:cur[0];const n=L().length;
+ return cur.t==="listen"?nm(cur.a):nm((cur.a-2+n)%n)+", "+nm((cur.a-1+n)%n)+", and next?"}
+function todayI(){const d=new Date();return game.id==="days"?(d.getDay()+6)%7:d.getMonth()}
+function todayText(){return (game.id==="days"?"Today is ":"This month is ")+nm(todayI())}
+function learn(){dots();$("ear").style.visibility="hidden";const t=todayI(),day=game.id==="days";
+ $("board").innerHTML=`<div class="task"><p class="hint" style="margin:0 0 8px">${day?"Hôm nay là":"Tháng này là"}</p>
+  <div class="today">${calCard(t,"data-today","big")}</div><p class="hint">Chạm để nghe: “${todayText()}”</p></div>
+  <h3 class="sh">${day?"7 ngày trong tuần":"12 tháng trong năm"}</h3>
+  <div class="calg">${L().map((_,i)=>calCard(i,`data-hear="${i}"`)).join("")}</div>
+  <div class="pbar"><button class="btn alt" data-all>▶ Nghe ${day?"cả tuần":"cả năm"}</button><button class="btn" data-go>Bắt đầu chơi</button></div>`}
+function start(id){game=GAMES.find(g=>g.id===id);round=0;
+ if(isCal()){const ty=shuf(["listen","listen","listen","next","next","next"]);qs=shuf(L().map((_,i)=>i)).slice(0,N).map((a,k)=>({t:ty[k],a}))}
+ else qs=id==="tricky"?shuf(TRICKY).slice(0,N):shuf(W).slice(0,N);
+ show("play");face();say(game.intro);isCal()?learn():next()}
+function dots(){$("dots").innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<round?"on":i===round?"now":""}"></i>`).join("")}
+function next(){lock=false;firstTry=true;dots();if(round>=N)return finish();cur=qs[round];const b=$("board");
+ if(isCal()){const n=L().length,day=game.id==="days",opts=shuf([cur.a,...pick(L().map((_,i)=>i),2,[cur.a])]);
+  b.innerHTML=`<div class="task">${cur.t==="listen"?`<div class="pic">👂</div><p class="hint">Nghe và chọn đúng ${day?"thứ":"tháng"} nhé! Bấm 🔊 để nghe lại.</p>`
+   :`<div class="seq">${calCard((cur.a-2+n)%n,"disabled","sm")}${calCard((cur.a-1+n)%n,"disabled","sm")}<span class="cal sm q"><span class="cn">?</span></span></div><p class="hint">Tiếp theo là ${day?"thứ":"tháng"} nào?</p>`}</div>
+  <div class="copts">${opts.map(i=>calCard(i,`data-a="${i}"`)).join("")}</div>`;
+  $("ear").style.visibility="";speak(prompt())}
+ else if(game.id==="blend"){const opts=shuf([cur,...pick(W,2,[cur])]);
+  b.innerHTML=`<div class="task"><div class="word">${[...cur[0]].map(c=>`<button class="lt" data-lt>${c}</button>`).join("")}</div><p class="hint">Chạm từng chữ, đọc từng âm, rồi ghép lại!</p></div>
+  <div class="opts">${opts.map(o=>`<button class="opt" data-a="${o[0]}" aria-label="${o[0]}">${o[1]}</button>`).join("")}</div>`;
+  $("ear").style.visibility="hidden"}
+ else if(game.id==="first"){const f=cur[0][0],opts=shuf([f,...pick(LET,2,[f])]);
+  b.innerHTML=`<div class="task"><div class="pic">${cur[1]}</div><div class="word">${[...cur[0]].map((c,i)=>`<span class="lt ${i?"":"slot"}" style="${i?"opacity:.35":""}">${i?c:"?"}</span>`).join("")}</div></div>
+  <div class="opts">${opts.map(o=>`<button class="opt txt" data-a="${o}">${o}</button>`).join("")}</div>`;
+  $("ear").style.visibility="";speak(cur[0])}
+ else if(game.id==="spell"){const w=cur[0],tiles=shuf([...w,...pick(LET,2,[...w])]);cur.pos=0;
+  b.innerHTML=`<div class="task"><div class="pic">${cur[1]}</div><div class="word" id="slots">${[...w].map(()=>`<span class="lt slot"></span>`).join("")}</div><p class="hint">Từ này có ${w.length} âm. Đếm trên ngón tay nhé!</p></div>
+  <div class="tiles">${tiles.map(t=>`<button class="lt" data-t="${t}">${t}</button>`).join("")}</div>`;
+  $("ear").style.visibility="";speak(w)}
+ else{const opts=shuf([cur,...pick(TRICKY,3,[cur])]);
+  b.innerHTML=`<div class="task"><div class="pic">👂</div><p class="hint">Bấm 🔊 để nghe lại</p></div>
+  <div class="opts four">${opts.map(o=>`<button class="opt txt" data-a="${o}">${o}</button>`).join("")}</div>`;
+  $("ear").style.visibility="";speak(cur)}}
+const PRAISE=["Giỏi quá!","Tuyệt vời!","Đúng rồi!","Siêu thế!","Hoan hô!"];
+function win(){lock=true;if(firstTry){st.stars++;save();stars()}face("happy");say(PRAISE[Math.random()*PRAISE.length|0]+(firstTry?" +1 ⭐":""));
+ speak(isCal()?nm(cur.a):game.id==="tricky"?cur:cur[0]);round++;setTimeout(next,1500)}
+function miss(el){firstTry=false;face("sad");say("Thử lại nhé, con làm được mà!");if(el){el.classList.add("no");el.disabled=true}}
+function boom(){const em=["⭐","🎉","🌟","🎈","✨"];for(let i=0;i<24;i++){const c=document.createElement("span");c.className="confetti";c.textContent=em[i%5];c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2400)}}
+function finish(){st.done[game.id]=(st.done[game.id]||0)+1;st.stars+=2;save();stars();face("happy");say("Con chơi xong rồi! Thưởng thêm 2 ⭐!");
+ $("board").innerHTML=`<div class="task end"><div class="pic">🏆</div><div class="big">Hoàn thành!</div><p>Thưởng hoàn thành: +2 ⭐. Con có tất cả ${st.stars} ngôi sao.</p>
+ <button class="btn" data-shop>Đổi quà 🎁</button><button class="btn alt" id="again">Chơi lại</button><button class="btn alt" id="home">Trò khác</button></div>`;boom()}
+function shop(){show("shop");face();stars();$("sbig").textContent=st.stars;
+ say(parent?"Chế độ bố mẹ: sửa tên quà, số sao, và đánh dấu quà đã trao.":"Con có "+st.stars+" ngôi sao. Chọn món quà con thích nhé!");
+ $("gifts").innerHTML=st.gifts.map((g,i)=>{if(parent)return `<div class="gift ed"><input class="ge" data-i="${i}" data-k="e" value="${esc(g.e)}" aria-label="Biểu tượng quà"><input data-i="${i}" data-k="n" value="${esc(g.n)}" aria-label="Tên quà"><label class="gc"><input data-i="${i}" data-k="c" type="number" min="1" inputmode="numeric" value="${g.c}" aria-label="Số sao cần">⭐</label><button class="del" data-del="${i}" aria-label="Xoá quà">✕</button></div>`;
+  const ok=st.stars>=g.c,p=Math.min(100,st.stars/g.c*100);
+  return `<button class="gift ${ok?"can":""}" data-buy="${i}"><span class="ge">${esc(g.e)}</span><span class="gn">${esc(g.n)}</span><span class="gp">${g.c} ⭐</span><span class="meter"><i style="width:${p}%"></i></span><span class="gs">${ok?"Đổi được rồi!":"Còn thiếu "+(g.c-st.stars)+" ⭐"}</span></button>`}).join("")+(parent?`<button class="btn alt" id="add">+ Thêm quà</button>`:"");
+ $("got").innerHTML=st.got.length?st.got.map((g,i)=>[g,i]).reverse().map(([g,i])=>`<li class="${g.ok?"given":""}"><span class="ge">${esc(g.e)}</span><span class="gn">${esc(g.n)}<small>${esc(g.d)}</small></span>${g.ok?`<span class="tag">Đã nhận ✓</span>`:parent?`<button class="btn mini" data-give="${i}">Đã trao</button>`:`<span class="tag wait">Chờ bố mẹ</span>`}</li>`).join(""):`<li class="empty">Chưa có phiếu quà nào. Chơi thêm để nhận sao nhé!</li>`;
+ $("pbtn").textContent=parent?"Xong, thoát chế độ bố mẹ":"Bố mẹ: sửa quà"}
+const ov=h=>{$("ovc").innerHTML=h;$("ov").hidden=false};
+const shut=()=>{$("ov").hidden=true};
+function buy(i){const g=st.gifts[i];if(st.stars<g.c){face();say("Con cần thêm "+(g.c-st.stars)+" ⭐ nữa để đổi "+g.n+". Chơi tiếp nhé!");return}
+ ov(`<div class="pic">${esc(g.e)}</div><h2>${esc(g.n)}</h2><p>Đổi <b>${g.c} ⭐</b> lấy món quà này nhé?</p><button class="btn" data-ok="${i}">Đổi quà!</button><button class="btn alt" data-x>Để sau</button>`)}
+function redeem(i){const g=st.gifts[i];if(!g||st.stars<g.c)return shut();st.stars-=g.c;st.got.push({e:g.e,n:g.n,d:new Date().toLocaleDateString("vi-VN"),ok:false});save();stars();
+ ov(`<div class="box">🎁</div><p class="hint">Đang mở quà…</p>`);
+ setTimeout(()=>{ov(`<div class="pic pop">${esc(g.e)}</div><div class="ticket"><h2>${esc(g.n)}</h2><p>Phiếu quà của con! Con đưa cho bố mẹ xem nhé.</p></div><button class="btn" data-x>Tuyệt quá!</button>`);face("happy");say("Hoan hô! Con đổi được "+g.n+"!");boom()},1400)}
+function askGate(){const a=11+(Math.random()*19|0),b=6+(Math.random()*14|0);gate=a+b;
+ ov(`<h2>Dành cho bố mẹ</h2><p>Trả lời phép tính để tiếp tục:</p><p class="big">${a} + ${b} = ?</p><input id="gi" type="number" inputmode="numeric" aria-label="Kết quả"><p class="hint" id="gm"></p><button class="btn" id="gok">Vào</button><button class="btn alt" data-x>Huỷ</button>`);setTimeout(()=>{try{$("gi").focus()}catch(e){}},50)}
+$("gifts").addEventListener("change",e=>{const t=e.target,g=st.gifts[t.dataset.i];if(!g)return;const k=t.dataset.k,v=t.value.trim();
+ if(k==="c"){g.c=Math.max(1,parseInt(v,10)||1);t.value=g.c}else if(k==="e")g.e=v?[...v].slice(0,4).join(""):"🎁";else g.n=v||"Quà";save()});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.hasAttribute("data-shop")){shut();return shop()}
+ if(t.hasAttribute("data-x")){shut();if($("shop").style.display==="block")shop();return}
+ if(t.dataset.buy)return buy(+t.dataset.buy);
+ if(t.dataset.ok)return redeem(+t.dataset.ok);
+ if(t.dataset.give){st.got[+t.dataset.give].ok=true;save();return shop()}
+ if(t.dataset.del){st.gifts.splice(+t.dataset.del,1);save();return shop()}
+ if(t.id==="add"){st.gifts.push({e:"🎁",n:"Quà mới",c:10});save();return shop()}
+ if(t.id==="pbtn"){if(parent){parent=false;return shop()}return askGate()}
+ if(t.id==="gok"){if(+$("gi").value===gate){parent=true;shut();return shop()}$("gm").textContent="Chưa đúng, bố mẹ thử lại nhé.";return}
+ if(t.id==="sback"){parent=false;return menu()}
+ if(t.dataset.g)return start(t.dataset.g);
+ if(t.id==="back"||t.id==="home"){try{speechSynthesis.cancel()}catch(x){}return menu()}
+ if(t.id==="again")return start(game.id);
+ if(t.id==="ear")return speak(prompt());
+ if(t.dataset.hear){const d=L()[+t.dataset.hear];t.classList.add("lit");setTimeout(()=>t.classList.remove("lit"),600);say(d[0]+" — "+d[1]);return speak(d[0])}
+ if(t.hasAttribute("data-all")){say(L().map(d=>d[0]).join(", "));return speak(L().map(d=>d[0]).join(", "))}
+ if(t.hasAttribute("data-today")){say(todayText()+" — "+(game.id==="days"?"Hôm nay là ":"Tháng này là ")+L()[todayI()][1]);return speak(todayText())}
+ if(t.hasAttribute("data-go")){say(game.id==="days"?"Nghe kỹ nhé! Thứ nào đây?":"Nghe kỹ nhé! Tháng nào đây?");return next()}
+ if(lock)return;
+ if(t.hasAttribute("data-lt")){t.classList.add("lit");return}
+ if(t.dataset.a){const right=isCal()?String(cur.a):game.id==="tricky"?cur:game.id==="first"?cur[0][0]:cur[0];
+  if(t.dataset.a===right){t.classList.add("ok");if(game.id==="first"){const s=document.querySelector(".word .slot");s.textContent=right;s.classList.add("fill")}
+   if(game.id==="blend")document.querySelectorAll("[data-lt]").forEach(x=>x.classList.add("lit"));win()}else miss(t);return}
+ if(t.dataset.t){const w=cur[0];if(t.dataset.t===w[cur.pos]){const s=$("slots").children[cur.pos];s.textContent=t.dataset.t;s.classList.add("fill");t.classList.add("used");cur.pos++;face();if(cur.pos===w.length)win()}else{firstTry=false;face("sad");say("Nghe lại nào: “"+w+"”. Âm tiếp theo là gì?");speak(w)}}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gi")$("gok").click();if(e.key==="Escape"&&!$("ov").hidden)shut()});
+menu();
+}
+</script>
+</body>
+</html>
