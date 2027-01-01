@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đảo Kho Báu Ngữ Pháp</title>
+<meta name="claude:search" content="Game ôn ngữ pháp tiếng Anh cho bé: bản đồ 36 hòn đảo ở 3 level (cơ bản, Stage 3, A2 Flyers), chơi chọn từ, xếp câu, bắt lỗi sai, gõ đáp án và đọc truyện điền từ. An English grammar treasure-island quiz game for kids with stars, coins and rewards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +57,7 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0;text-wrap:ba
 .banner{width:100%;background:#0A4D53;color:#FFF3CF;border-radius:24px;padding:14px 18px;display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:22px;box-shadow:0 5px 0 #06363B;min-height:84px}
 .banner b{font-family:'Baloo 2',sans-serif;font-size:24px;display:block;line-height:1.1}
 .banner small{font-size:15px;font-weight:700}.banner strong{color:var(--gold);font-size:19px}
-.badge{font-style:normal;font-size:14px;font-weight:900;background:var(--coral);color:#fff;border-radius:999px;padding:2px 10px;margin-left:auto;white-space:nowrap}
+.badge{font-style:normal;font-size:14px;font-weight:900;background:var(--coral);color:#fff;border-radius:999px;padding:2px 10px;margin-left:auto;text-align:center;line-height:1.3}
 .badge:empty{display:none}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .isle{background:var(--card);border-radius:22px;padding:10px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:0 4px 0 var(--line);min-height:150px}
@@ -76,7 +77,7 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0;text-wrap:ba
     <span><b>Thử thách và đổi quà</b><small>Con đang có <strong id="banN">0</strong> xu vàng</small></span>
     <em class="badge" id="claimN"></em>
   </button>
-  <div class="lvtabs" id="lvTabs"><button data-l="1" aria-pressed="true"><b>Level 1</b><small>12 đảo cơ bản</small></button><button data-l="2" aria-pressed="false"><b>Level 2 · Nâng cao</b><small>12 đảo Stage 3</small></button></div>
+  <div class="lvtabs" id="lvTabs"><button data-l="1" aria-pressed="true"><b>Level 1</b><small>12 đảo cơ bản</small></button><button data-l="2" aria-pressed="false"><b>Level 2 · Nâng cao</b><small>12 đảo Stage 3</small></button><button data-l="3" aria-pressed="false"><b>Level 3 · Flyers</b><small>12 đảo mới, khó hơn</small></button></div>
   <p class="lbl" id="lvNote">Chọn một hòn đảo để khám phá</p>
   <div class="map" id="map"></div>
   <button class="mixb" id="mixBtn">Thử thách tổng hợp: trộn tất cả đảo</button>
@@ -107,17 +108,18 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0;text-wrap:ba
 <section id="topic" class="sec" hidden>
   <div class="bar"><button class="back" data-home aria-label="Về bản đồ"><svg><use href="#back"/></svg></button><span class="lbl" style="margin:0">Bản đồ đảo</span></div>
   <div class="thead" id="thead"></div>
-  <p class="lbl">Chọn trò chơi (mỗi trò đúng từ 7 câu trở lên được 1 sao, tối đa 3 sao)</p>
+  <p class="lbl" id="starNote"></p>
   <div class="games">
     <button class="game" data-g="mc"><span class="ic">A?</span><span><h3>Chọn từ đúng</h3><p>Điền từ còn thiếu vào câu.</p></span><span class="best" id="b-mc"></span></button>
     <button class="game" data-g="build"><span class="ic">1·2</span><span><h3>Xếp câu</h3><p>Nghe rồi xếp các từ thành câu đúng.</p></span><span class="best" id="b-build"></span></button>
     <button class="game" data-g="err"><span class="ic">!</span><span><h3>Bắt lỗi sai</h3><p>Tìm từ sai trong câu rồi sửa lại.</p></span><span class="best" id="b-err"></span></button>
     <button class="game" data-g="type"><span class="ic">Aa</span><span><h3>Gõ đáp án</h3><p>Khó nhất: tự gõ từ còn thiếu, không có lựa chọn.</p></span><span class="best" id="b-type"></span></button>
+    <button class="game" data-g="story" id="g-story"><span class="ic"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-4-3-9-2v14q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span><h3>Truyện kho báu</h3><p>Đọc truyện ngắn và điền từ vào chỗ trống.</p></span><span class="best" id="b-story"></span></button>
   </div>
 </section>
 
 <style>
-.lvtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.lvtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .lvtabs button{background:var(--card);border:3px solid var(--line);border-radius:18px;min-height:64px;padding:6px 10px;text-align:left}
 .lvtabs b{display:block;font-family:'Baloo 2',sans-serif;font-size:20px;line-height:1.1}.lvtabs small{font-weight:700;font-size:13px;color:var(--soft)}
 .lvtabs button[aria-pressed=true]{border-color:var(--sea);background:var(--sea);color:#fff}.lvtabs button[aria-pressed=true] small{color:#CDEFF1}
@@ -126,6 +128,9 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0;text-wrap:ba
 .tkb{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:14px}
 .tkb button{background:var(--sand);border-radius:10px;min-height:48px;font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:700;box-shadow:0 2px 0 var(--line)}
 .tkb .wide{grid-column:span 3}.tkb .space{grid-column:span 6;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800}.tkb .okb{grid-column:span 4;background:var(--sea);color:#fff;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900}
+.story{text-align:left;font-size:20px;font-weight:700;line-height:1.75;margin:10px 0 0}.stname{font-size:26px;margin-top:6px}
+.story .got{color:var(--ok)}.story .later{color:var(--soft)}.story .blank{min-width:4em;text-align:center;font-weight:900}
+@media(max-width:480px){.lvtabs{gap:6px}.lvtabs button{padding:6px 8px}.lvtabs b{font-size:17px}.lvtabs small{font-size:12px;display:block;line-height:1.25}}
 .track{flex:1;height:14px;background:var(--sand);border-radius:9px;overflow:hidden}
 .track i{display:block;height:100%;background:var(--sea);border-radius:9px;transition:width .3s}
 .count{font-weight:900;white-space:nowrap}
@@ -239,7 +244,7 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0;text-wrap:ba
   <div id="paneC">
     <p class="lbl">Hôm nay · làm mới mỗi ngày</p><div id="chD"></div>
     <p class="lbl" style="margin-top:18px">Thử thách lớn</p><div id="chM"></div>
-    <p class="cue">Mỗi câu đúng cũng được xu: Chọn từ đúng +2, Xếp câu +3, Bắt lỗi sai +3 (chạm nhầm trước đó +1).</p>
+    <p class="cue">Mỗi câu đúng cũng được xu: Chọn từ đúng +2, Xếp câu +3, Bắt lỗi sai +3 (chạm nhầm trước đó +1), Gõ đáp án +3, Truyện kho báu +2.</p>
   </div>
   <div id="paneG" hidden>
     <div class="gifts" id="gifts"></div>
@@ -505,13 +510,167 @@ const T=[
 "The cat is sitting ___ the two dogs.|between|opposite|above|between = ở giữa.",
 "The basement is ___ the ground floor.|below|above|opposite|below = phía dưới.",
 "Thomas Edison ___ the light bulb in 1879. (invent)|invented|invents|inventing|Năm 1879 là quá khứ: invented.",
-"A robot ___ people with difficult jobs. (help)|helps|help|helping|A robot → helps."]}
-
+"A robot ___ people with difficult jobs. (help)|helps|help|helping|A robot → helps."]},
+/* ===== LEVEL 3 · Cambridge A2 Flyers =====
+   st = [tên truyện, truyện]; chỗ trống trong truyện: [đáp án|sai 1|sai 2|giải thích] */
+{id:'perf1',lv:3,vi:'Đảo Đã Từng',en:'Present perfect: ever, never',rule:['Nói về trải nghiệm: <b>have / has</b> + động từ cột 3 (V3): I <b>have seen</b> a whale.','He, she, it đi với <b>has</b>. Hỏi: <b>Have you ever</b>…? · chưa bao giờ: <b>never</b>','Nhớ V3: see → <b>seen</b>, eat → <b>eaten</b>, ride → <b>ridden</b>, write → <b>written</b>, swim → <b>swum</b>, be → <b>been</b>'],q:[
+"Have you ever ___ a whale? (see)|seen|saw|see|Sau have dùng V3: see → saw → seen.",
+"I ___ never been to London.|have|has|am|I đi với have.",
+"She ___ visited three museums.|has|have|is|She đi với has + V3.",
+"We have ___ sushi before. (eat)|eaten|ate|eat|eat → ate → eaten.",
+"___ your brother ever ridden a horse?|Has|Have|Did|Your brother (he) và có ridden (V3) nên hỏi bằng Has.",
+"He has never ___ in the sea. (swim)|swum|swam|swim|swim → swam → swum.",
+"I have ___ this story twice. (read)|read|readed|reads|read có V3 vẫn viết là read (đọc là /red/).",
+"They have never ___ a camel. (ride)|ridden|rode|ride|ride → rode → ridden.",
+"My dad has ___ a book about dinosaurs. (write)|written|wrote|write|write → wrote → written.",
+"Have you ever ___ to the circus? (be)|been|was|be|be → was/were → been. Have been to = đã từng đến."],
+st:['Thuyền trưởng Max',"Captain Max [has|have|is|Max (he) đi với has + V3] sailed to many islands. He has [seen|saw|see|see → saw → seen] whales and sharks. He has [eaten|ate|eat|eat → ate → eaten] fish on the beach with a monkey. But he has [never|ever|yet|Chưa bao giờ tìm thấy kho báu: never] found any treasure. One day a parrot asks, “[Have|Has|Did|You đi với Have, phía sau có been] you ever been to Banana Island?” Max laughs because nobody has ever [told|tell|telling|Sau has dùng V3: tell → told] him about it!"]},
+{id:'perf2',lv:3,vi:'Đảo Vừa Mới',en:'Present perfect: just, already, yet',rule:['<b>just</b>: vừa mới · <b>already</b>: đã … rồi. Đứng giữa have/has và V3: I have <b>just</b> eaten.','<b>yet</b>: chưa. Đứng <b>cuối</b> câu phủ định và câu hỏi: I haven\'t finished <b>yet</b>.','Sau have / has / haven\'t / hasn\'t luôn là V3: make → <b>made</b>, catch → <b>caught</b>, do → <b>done</b>'],q:[
+"I haven't finished my homework ___.|yet|already|just|Câu phủ định, đứng cuối câu: yet.",
+"She has ___ left. You can still see her car!|just|yet|ever|Vừa mới: just, đứng trước V3.|Cô ấy vừa mới đi|already",
+"Have you cleaned your room ___?|yet|just|never|Câu hỏi, đứng cuối câu: yet.||already",
+"He has ___ eaten his lunch, so he isn't hungry.|already|yet|ever|Đã … rồi: already, đứng trước V3.|Cậu ấy đã ăn rồi|just",
+"The film hasn't ___ yet. (start)|started|start|starts|Sau hasn't dùng V3: started.",
+"We ___ just arrived at the airport.|have|has|are|We đi với have + V3.",
+"Mum has just ___ a cake. (make)|made|make|makes|make → made → made.",
+"They haven't ___ the bus yet. (catch)|caught|catched|catch|catch → caught → caught.",
+"___ Tom done his homework yet?|Has|Have|Did|Tom (he) và có done (V3): Has.",
+"I have already ___ my bike. (fix)|fixed|fix|fixes|Sau have dùng V3: fixed."],
+st:['Tàu sắp nhổ neo',"The pirates are getting ready to sail. Anna has [already|yet|ever|Đã làm rồi, đứng trước V3: already] packed her bag. Ben hasn't packed his bag [yet|already|just|Câu phủ định, cuối câu: yet]! The cook has just [made|make|makes|Sau has dùng V3: made] some sandwiches. The captain [has|have|is|The captain (he) đi với has] found the map. “Have you [cleaned|clean|cleaning|Sau have dùng V3: cleaned] the ship yet?” he asks. “Yes, we [have|did|are|Hỏi Have you…? thì trả lời Yes, we have],” say the pirates."]},
+{id:'pcont',lv:3,vi:'Đảo Lúc Đó Đang',en:'Past continuous: when, while',rule:['Việc <b>đang</b> xảy ra trong quá khứ: <b>was / were + V-ing</b>: I <b>was sleeping</b>.','Việc ngắn xen vào dùng quá khứ đơn: I was walking <b>when I saw</b> her.','<b>while</b> (trong khi) thường đi với việc kéo dài: while we <b>were eating</b>'],q:[
+"I was ___ home when it started to rain. (walk)|walking|walk|walked|Đang đi thì mưa: was + walking.",
+"They ___ playing chess when I arrived.|were|was|are|They đi với were.",
+"While Mum was cooking, Dad ___ the table. (clean)|was cleaning|is cleaning|were cleaning|Dad (he) ở quá khứ: was cleaning.||cleaned",
+"What ___ you doing at 8 o'clock last night?|were|was|did|You đi với were, phía sau có doing.",
+"It ___ snowing when we woke up.|was|were|is|It ở quá khứ: was.",
+"I wasn't ___ when the phone rang. (sleep)|sleeping|sleep|slept|wasn't + V-ing.",
+"The boys were ___ when the teacher came in. (run)|running|runing|ran|run gấp đôi n: running.",
+"She was reading when the lights ___ out. (go)|went|go|going|Việc ngắn xen vào: quá khứ đơn went.",
+"He fell off his bike while he ___ to school. (ride)|was riding|is riding|were riding|He ở quá khứ: was riding.||rode",
+"We saw a snake while we ___ in the forest. (walk)|were walking|was walking|are walking|We ở quá khứ: were walking.||walked"],
+st:['Đêm bão trên đảo',"Last night there was a storm on the island. Tom was [sleeping|sleep|slept|Đang ngủ: was + sleeping] in his tent. The wind [was|were|is|The wind (it) ở quá khứ: was] blowing and the trees [were|was|are|Nhiều cái cây: were] moving. Suddenly, he [heard|hear|hearing|Việc ngắn xen vào dùng quá khứ đơn: heard] a strange noise. While he was [looking|look|looked|was + V-ing: looking] for his torch, something jumped on his bed. It was only his cat! It [was|were|is|It ở quá khứ: was] shaking because it was afraid."]},
+{id:'maybe',lv:3,vi:'Đảo Có Lẽ',en:'might, may, shall, could',rule:['<b>might / may</b>: có lẽ, có thể: It <b>might rain</b>.','<b>Shall we</b>…?: rủ cùng làm · <b>Shall I</b>…?: đề nghị giúp · <b>could</b>: gợi ý','Sau might, may, shall, could là động từ <b>nguyên mẫu</b>, không thêm -s, không có to.'],q:[
+"Take an umbrella. It ___ rain later.|might|mights|might to|might không thêm -s, không có to.|Có lẽ trời sẽ mưa|may/could/will",
+"She might ___ to the party. (come)|come|comes|coming|Sau might là nguyên mẫu: come.",
+"___ we have a picnic in the park?|Shall|Let's|Are|Rủ cùng làm: Shall we…?|Rủ bạn cùng làm|can/could/should",
+"We ___ go to the beach tomorrow. I'm not sure.|might|might be|are|Chưa chắc chắn: might + go.|Có lẽ|may/could",
+"You could ___ Robert to the football game. (invite)|invite|invites|inviting|Sau could là nguyên mẫu: invite.",
+"I'm not sure. He may ___ ill today. (be)|be|is|been|Sau may là nguyên mẫu: be.",
+"Shall I ___ the window for you? (open)|open|opens|opening|Sau Shall I là nguyên mẫu: open.",
+"They might not ___ on time. (arrive)|arrive|arrives|arriving|Sau might not là nguyên mẫu: arrive.",
+"What shall we ___ this weekend? (do)|do|does|doing|Sau shall we là nguyên mẫu: do.",
+"It ___ snow tonight because it's very cold.|may|mays|is|may không bao giờ thêm -s.|Có lẽ tuyết sẽ rơi|might/could/will"],
+st:['Kế hoạch tìm kho báu',"“What [shall|are|did|Hỏi ý kiến cùng làm: What shall we…?] we do today?” asks Lily. “We could [look|looks|looking|Sau could là nguyên mẫu: look] for treasure,” says Sam. “Look at this map! The gold might [be|is|being|Sau might là nguyên mẫu: be] under the big tree.” “Take your coat because it [may|mays|is|Có lẽ trời sẽ mưa: may + rain] rain,” says Lily. “[Shall|Am|Let's|Đề nghị giúp: Shall I…?] I bring some sandwiches?” “Good idea! We might [get|gets|getting|Sau might là nguyên mẫu: get] hungry!”"]},
+{id:'tag',lv:3,vi:'Đảo Phải Không',en:'Tag questions: isn\'t it?',rule:['Câu khẳng định thì đuôi <b>phủ định</b>: It\'s hot, <b>isn\'t it</b>?','Câu phủ định thì đuôi <b>khẳng định</b>: They aren\'t tired, <b>are they</b>?','Dùng lại am/is/are, can, will, have… Với động từ thường dùng <b>don\'t / doesn\'t / didn\'t</b>.'],q:[
+"It's hot today, ___ it?|isn't|doesn't|is|It's = It is nên đuôi là isn't it.",
+"You like pizza, ___ you?|don't|aren't|doesn't|like là động từ thường, You: don't you.",
+"She can swim, ___ she?|can't|doesn't|isn't|can thì đuôi là can't she.",
+"They aren't tired, ___ they?|are|do|aren't|Câu phủ định thì đuôi khẳng định: are they.",
+"He lives near here, ___ he?|doesn't|don't|isn't|lives, He: doesn't he.",
+"You went to the zoo, ___ you?|didn't|don't|weren't|went là quá khứ: didn't you.",
+"We haven't got any milk, ___ we?|have|do|haven't|haven't got thì đuôi là have we.",
+"That's John's book, ___ it?|isn't|doesn't|wasn't|That's = That is: isn't it.",
+"Anna was late, ___ she?|wasn't|isn't|didn't|was thì đuôi là wasn't she.",
+"You won't forget, ___ you?|will|do|won't|won't thì đuôi là will you."],
+st:['Chú vẹt tò mò',"Polly the parrot asks a lot of questions. “You are a pirate, [aren't|don't|isn't|You are thì đuôi là aren't you] you?” she says to Jack. “And that's your ship, [isn't|doesn't|aren't|That's = That is: isn't it] it?” “Yes, it is,” says Jack. “You can sail it, [can't|don't|aren't|can thì đuôi là can't you] you?” “Of course!” “Your friends like gold, [don't|doesn't|aren't|like, they: don't they] they?” “They love it!” “You didn't eat my biscuits, [did|do|were|didn't thì đuôi là did you] you?” Jack's face goes red. “You won't be angry, [will|do|are|won't thì đuôi là will you] you?”"]},
+{id:'ifs',lv:3,vi:'Đảo Nếu Thì',en:'If clauses',rule:['Điều luôn đúng: If + hiện tại đơn, hiện tại đơn: If you heat ice, it <b>melts</b>.','Điều có thể xảy ra: If + hiện tại đơn, <b>will</b> + động từ: If it rains, we <b>will stay</b> home.','Ngay sau <b>if</b> không dùng will: if it <b>rains</b> (không phải if it will rain).'],q:[
+"If it's sunny, we ___ swimming. (go)|go|goes|going|Việc luôn làm khi trời nắng, We: go.||will go/can go",
+"If you heat ice, it ___. (melt)|melts|melt|melting|Sự thật, it: melts.||will melt",
+"If it ___ tomorrow, we will stay at home. (rain)|rains|will rain|rain|Sau if dùng hiện tại đơn, it: rains.",
+"If you study hard, you ___ pass the test.|will|are|have|Kết quả ở tương lai: will + pass.|Kết quả ở tương lai|can/may/might/could",
+"If I feel tired, I ___ to bed early. (go)|go|goes|going|Thói quen, I: go.||will go",
+"We will miss the bus if we ___ hurry.|don't|won't|doesn't|Sau if không dùng won't: if we don't hurry.",
+"If she ___ the race, she will be happy. (win)|wins|will win|win|Sau if dùng hiện tại đơn, she: wins.",
+"Plants die if they ___ get water.|don't|doesn't|aren't|They đi với don't.||can't",
+"What will you do if you ___ your keys? (lose)|lose|will lose|loses|Sau if dùng hiện tại đơn, you: lose.",
+"If you mix red and yellow, you ___ orange. (get)|get|gets|getting|Sự thật, you: get.||will get"],
+st:['Lời khuyên của cụ rùa',"Old Turtle knows the island very well. “If you [go|will go|goes|Sau if không dùng will, you: go] into the cave, take a torch,” he says. “If the bats [wake|will wake|wakes|Sau if dùng hiện tại đơn, nhiều con dơi: wake] up, they will fly around your head. If you are quiet, they [will|are|did|Kết quả ở tương lai: will] stay asleep. If it [rains|will rain|rain|Sau if dùng hiện tại đơn, it: rains], the river will be too deep. You won't get home if you [don't|won't|doesn't|Sau if dùng hiện tại đơn, you: don't] leave before dark. And if you find gold, I will [be|am|being|Sau will là nguyên mẫu: be] very happy for you!”"]},
+{id:'rel',lv:3,vi:'Đảo Người Mà, Nơi Mà',en:'who, which, where',rule:['<b>who</b>: người mà · A doctor is a person <b>who</b> helps sick people.','<b>which</b>: vật, con vật mà · an animal <b>which</b> can jump','<b>where</b>: nơi mà (có người làm gì ở đó) · the park <b>where</b> we play'],q:[
+"A doctor is a person ___ helps sick people.|who|which|where|person là người: who.||that",
+"A library is a place ___ you can borrow books.|where|which|who|Nơi mà bạn mượn sách: where.",
+"This is the machine ___ makes ice cream.|which|who|where|machine là vật: which.||that",
+"The girl ___ lives next door is my friend.|who|which|where|girl là người: who.||that",
+"This is the park ___ we play football.|where|which|who|Nơi mà chúng tôi chơi: where.",
+"A kangaroo is an animal ___ can jump very far.|which|who|where|animal là con vật: which.||that",
+"I know a boy ___ can speak four languages.|who|which|where|boy là người: who.||that",
+"That's the shop ___ I bought my shoes.|where|which|who|Nơi mà tôi mua giày: where.",
+"The book ___ is on the table is mine.|which|who|where|book là vật: which.||that",
+"The man ___ drives our bus is very kind.|who|which|where|man là người: who.||that"],
+st:['Những người bạn trên đảo',"I live on an island [where|who|which|Nơi mà mặt trời luôn chiếu sáng: where] the sun always shines. My best friend is a girl [who|which|where|girl là người: who] can talk to dolphins. She has a boat [which|who|where|boat là vật: which] is faster than a shark! We often visit an old man [who|which|where|man là người: who] tells funny stories. He lives in a house [which|who|where|house là vật, làm chủ ngữ của is made: which] is made of shells. Behind it there is a garden [where|who|which|Nơi mà ông trồng dứa: where] he grows pineapples."]},
+{id:'like',lv:3,vi:'Đảo Giác Quan',en:'look / sound / smell / taste / feel (like), make me…',rule:['look, sound, smell, taste, feel + <b>tính từ</b>: It smells <b>good</b>.','look, sound… + <b>like</b> + danh từ: It looks <b>like a dragon</b>.','<b>make</b> + ai + tính từ: It makes me <b>happy</b> · <b>made of</b>: làm bằng'],q:[
+"That cloud looks ___ a dragon.|like|as|likes|looks like + danh từ: trông giống.",
+"This soup ___ delicious. (taste)|tastes|taste|tasting|This soup (it): tastes.||tasted",
+"Your idea sounds ___. (good)|good|well|like good|sounds + tính từ: good.",
+"The flowers smell ___. (beautiful)|beautiful|beautifully|like beautiful|smell + tính từ: beautiful.",
+"That smell ___ me hungry! (make)|makes|make|making|That smell (it): makes.||made",
+"The chair is made ___ wood.|of|by|at|Làm bằng chất liệu gì: made of.||from",
+"What's your new teacher ___? – She's very kind.|like|likes|look|What's … like? = … là người thế nào?",
+"The baby's skin feels ___. (soft)|soft|softly|like soft|feels + tính từ: soft.",
+"That ___ like thunder. Let's go inside! (sound)|sounds|sound|sounding|That (it): sounds like.||sounded",
+"Rainy days make me ___. (sad)|sad|sadly|to sad|make me + tính từ: sad."],
+st:['Món súp bí ẩn',"The cook is making soup in the kitchen. “It [smells|smell|smelling|It nên thêm -s: smells] wonderful!” says Ella. “It looks [like|as|likes|looks like + danh từ] green mud,” says Finn. He tries it with a spoon which is made [of|by|at|Làm bằng chất liệu: made of] gold. “Mmm! It tastes [great|greatly|like great|tastes + tính từ: great]!” he says. “What is in it?” “Seaweed and bananas,” says the cook. That [makes|make|making|That (it): makes] Finn laugh. Good food always makes the pirates [happy|happily|to happy|make + ai + tính từ: happy]."]},
+{id:'embq',lv:3,vi:'Đảo Câu Hỏi Ẩn',en:'I don\'t know where he is',rule:['Câu hỏi nằm trong câu khác thì <b>không đảo</b>: Where is he? → I don\'t know where <b>he is</b>.','Trật tự: từ hỏi + <b>chủ ngữ + động từ</b>','Bỏ <b>do / does / did</b>: Where does she live? → I know where <b>she lives</b>.'],q:[
+"I don't know where ___. (he / is)|he is|is he|is|Câu hỏi ẩn: he is, không đảo.",
+"Do you know what time ___? (it / is)|it is|is it|is|Câu hỏi ẩn: it is, không đảo.",
+"Can you tell me where ___? (the bank / is)|the bank is|is the bank|the bank|Chủ ngữ trước, is sau.",
+"I can't remember where ___ my glasses. (I / put)|I put|did I put|put I|Bỏ did: where I put.",
+"Tell me what ___. (you / want)|you want|do you want|want you|Bỏ do: what you want.",
+"I know where ___. (she / live)|she lives|does she live|lives she|Bỏ does, động từ thêm -s: she lives.||she lived",
+"We don't know who ___. (they / are)|they are|are they|are|Câu hỏi ẩn: they are, không đảo.",
+"Ask him why ___ sad. (he / is)|he is|is he|is|Câu hỏi ẩn: he is, không đảo.||he's",
+"I wonder how old ___. (that tree / is)|that tree is|is that tree|that tree|Chủ ngữ trước, is sau.",
+"Do you know when the film ___? (start)|starts|start|does start|The film (it): starts.||started"],
+st:['Chiếc chìa khóa bị mất',"Captain Max can't open the treasure box. “I don't know where [the key is|is the key|the key|Chủ ngữ trước, is sau: the key is],” he says. “Can you remember where [you put|did you put|put you|Bỏ did: where you put] it?” asks Anna. “No! And I don't know what [it looks|does it look|looks it|Bỏ does: what it looks like] like now!” “Let's ask the parrot where [she was|was she|she|Chủ ngữ trước: she was] yesterday,” says Anna. “I know who [has|have|having|who ở đây là một người: has] got it,” says the parrot. “But first, tell me how many biscuits [you have|have you|do you have|Không đảo: you have]!”"]},
+{id:'ving',lv:3,vi:'Đảo To hay -ing',en:'Verb + to do / doing',rule:['Theo sau là <b>-ing</b>: enjoy, finish, stop, và sau giới từ (good <b>at</b>, thank you <b>for</b>)','Theo sau là <b>to</b> + động từ: want, would like, decide, learn, hope','I enjoy <b>reading</b>. · I want <b>to read</b>.'],q:[
+"I enjoy ___ comics. (read)|reading|to read|read|enjoy + V-ing.",
+"She wants ___ a pilot. (be)|to be|being|be|want + to + động từ.",
+"My brother is good at ___. (draw)|drawing|draw|to draw|Sau giới từ at dùng V-ing.",
+"We decided ___ a sandcastle. (build)|to build|building|build|decide + to + động từ.",
+"Stop ___! The baby is asleep. (shout)|shouting|to shout|shout|Đừng làm nữa: stop + V-ing.",
+"I'm learning ___ the guitar. (play)|to play|playing|play|learn + to + động từ.",
+"Would you like ___ a game? (play)|to play|playing|play|would like + to + động từ.",
+"He finished ___ his room. (clean)|cleaning|to clean|clean|finish + V-ing.",
+"Thank you for ___ me. (help)|helping|help|to help|Sau giới từ for dùng V-ing.",
+"They hope ___ the match. (win)|to win|winning|win|hope + to + động từ."],
+st:['Trường học hải tặc',"Mia wants [to be|being|be|want + to + động từ] a pirate. At Pirate School, she is learning [to sail|sailing|sail|learn + to + động từ] a ship. She enjoys [climbing|to climb|climb|enjoy + V-ing] up to the top and looking at the sea. She is very good at [swimming|swim|to swim|Sau giới từ at dùng V-ing] too. Yesterday she finished [drawing|to draw|draw|finish + V-ing] her first treasure map. Tomorrow she hopes [to find|finding|find|hope + to + động từ] some real gold!"]},
+{id:'some',lv:3,vi:'Đảo Ai Đó',en:'someone, anything, nobody, everywhere',rule:['<b>-one / -body</b>: người · <b>-thing</b>: vật · <b>-where</b>: nơi chốn','<b>some-</b> câu khẳng định · <b>any-</b> câu hỏi, phủ định · <b>no-</b> không ai, không gì · <b>every-</b> tất cả','Everyone, someone, nobody… đi với động từ <b>số ít</b>: Everyone <b>loves</b> ice cream.'],q:[
+"There is ___ in my shoe! Is it a spider?|something|anything|someone|Câu khẳng định, vật: something.|Có cái gì đó",
+"I didn't see ___ at the door.|anyone|no one|everywhere|Câu phủ định, người: anyone.|Không thấy ai cả|anybody",
+"___ is in the kitchen. I can hear them.|Someone|Anyone|Anywhere|Câu khẳng định, người: Someone.|Có ai đó|somebody",
+"Do you know ___ about sharks?|anything|anyone|anywhere|Câu hỏi, điều gì: anything.|Điều gì đó|something",
+"The box is empty. There is ___ in it.|nothing|anything|nobody|Hộp rỗng, không có gì: nothing.|Không có gì",
+"Everyone ___ ice cream. (love)|loves|love|loving|Everyone đi với động từ số ít: loves.||loved",
+"I can't find my cat ___.|anywhere|nowhere|anyone|Câu phủ định, nơi chốn: anywhere.|Ở bất cứ đâu",
+"Let's go ___ warm this summer.|somewhere|something|someone|Một nơi nào đó: somewhere.|Nơi nào đó",
+"___ knows the answer. It's a secret!|Nobody|Anybody|Nothing|Không ai biết: Nobody.|Không ai|no one",
+"I looked ___, but I couldn't find my book.|everywhere|everyone|everything|Khắp mọi nơi: everywhere.|Khắp nơi"],
+st:['Hòn đảo không người',"The pirates arrived on a quiet island. “Is there [anyone|everywhere|anything|Câu hỏi, về người: anyone] here?” shouted Jack. [Nobody|Anybody|Nothing|Không ai trả lời: Nobody] answered him. They looked [everywhere|everyone|everything|Khắp mọi nơi: everywhere], but they didn't see [anything|nothing|nobody|Câu phủ định nên dùng any-: anything]. Then Ella found [something|anything|someone|Câu khẳng định, vật: something] under a rock. It was a letter from another pirate. Everyone [was|were|are|Everyone đi với động từ số ít: was] very excited!"]},
+{id:'asas',lv:3,vi:'Đảo Vừa Đủ',en:'as … as, too, enough',rule:['<b>as</b> + tính từ + <b>as</b>: bằng nhau: as tall <b>as</b> · Tính từ giữ nguyên, không thêm -er.','<b>too</b> + tính từ: quá (nên không được): <b>too</b> cold to swim','tính từ + <b>enough</b>: đủ: old <b>enough</b> · nhưng <b>enough</b> + danh từ: <b>enough</b> money'],q:[
+"Tom is as ___ as his dad. (tall)|tall|taller|tallest|as … as giữ nguyên tính từ: tall.",
+"This bag is ___ heavy. I can't lift it.|too|enough|as|Quá nặng: too đứng trước tính từ.|Quá nặng|so/very",
+"I'm not old ___ to drive a car.|enough|too|as|Đủ tuổi: enough đứng sau tính từ.",
+"My bike isn't as fast ___ yours.|as|than|like|as fast as; than chỉ đi với faster.",
+"The soup is too hot ___. (eat)|to eat|eating|for eat|too + tính từ + to + động từ.",
+"She is ___ to reach the shelf. (tall / enough)|tall enough|enough tall|tall too|enough đứng sau tính từ.",
+"We haven't got ___ money for the tickets.|enough|too|as|enough đứng trước danh từ money.|Đủ tiền|any/much",
+"A mouse isn't as ___ as a cat. (big)|big|bigger|biggest|as … as giữ nguyên tính từ: big.",
+"It's ___ cold to swim today.|too|enough|as|Quá lạnh để bơi: too cold to swim.|Quá lạnh",
+"Is the water ___ for you? (warm / enough)|warm enough|enough warm|warm too|enough đứng sau tính từ."],
+st:['Chiếc rương khổng lồ',"The pirates found a box which was as [big|bigger|biggest|as … as giữ nguyên tính từ: big] as a car. It was [too|enough|as|Quá nặng để mang: too heavy to carry] heavy to carry. Ben isn't as strong [as|than|like|as strong as] Jack, but he is clever. “We haven't got [enough|too|as|enough đứng trước danh từ: enough people] people,” he said. “Let's ask the elephant! He is [strong enough|enough strong|strong too|enough đứng sau tính từ: strong enough] to pull it.” The elephant pulled the box to the ship. But the ship was too small [to hold|holding|for hold|too + tính từ + to + động từ: to hold] it!"]}
 ];
-T.forEach(t=>{t.lv=t.lv||1;t.items=t.q.map(s=>{const [x,a,w1,w2,why,cue,alt]=s.split('|');return {t:x,a,w:[w1,w2].filter(Boolean),why,cue:cue||'',alt:alt?alt.split('/'):[],tp:t.id}})});
+T.forEach(t=>{t.lv=t.lv||1;t.items=t.q.map(s=>{const [x,a,w1,w2,why,cue,alt]=s.split('|');return {t:x,a,w:[w1,w2].filter(Boolean),why,cue:cue||'',alt:alt?alt.split('/'):[],tp:t.id,lv:t.lv}});if(t.st)t.story=parseStory(t)});
+/* truyện: mỗi chỗ trống thành một câu hỏi; P.items theo đúng thứ tự trong truyện */
+function parseStory(t){
+  const gaps=[],raw=t.st[1].replace(/\[([^\]]+)\]/g,(m,g)=>{gaps.push(g.split('|'));return '{'+(gaps.length-1)+'}'});
+  const out=[];
+  (raw.match(/[^.!?]+[.!?]+”?\s*/g)||[raw]).forEach(sen=>{(sen.match(/\{\d+\}/g)||[]).forEach(tok=>{const k=+tok.slice(1,-1),[a,w1,w2,why]=gaps[k];
+    out.push({t:sen.replace(/\{(\d+)\}/g,(m,j)=>+j===k?'___':gaps[+j][0]).replace(/[“”]/g,'').trim(),a,w:[w1,w2],why,cue:'',alt:[],tp:t.id,lv:t.lv,k})})});
+  return {name:t.st[0],raw,gaps,items:out};
+}
 let HL=1;
 const ALLQ=T.flatMap(t=>t.items);const LQ=()=>T.filter(t=>t.lv===HL).flatMap(t=>t.items);
-const GN={mc:'Chọn từ đúng',build:'Xếp câu',err:'Bắt lỗi sai',type:'Gõ đáp án'};const MODES=['mc','build','err','type'];
+const GN={mc:'Chọn từ đúng',build:'Xếp câu',err:'Bắt lỗi sai',type:'Gõ đáp án',story:'Truyện kho báu'};const MODES=['mc','build','err','type'];const MODES3=MODES.concat('story');
+const noHint=s=>s.replace(/ \([^)]*\)$/,'');
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -552,11 +711,15 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 let R={};try{R=JSON.parse(localStorage.getItem('gm-rw')||'{}')||{}}catch(e){}
 const normR=x=>Object.assign({pts:0,day:'',d:{plays:0,ok:0,err:0},cl:{},streak:0,bestStreak:0,perfect:0,built:0,lessons:{},best:{},typed:0,hl:1,gifts:DEF_GIFTS.map((g,k)=>({id:'g'+k,n:g[0],c:g[1]})),wait:[],done:[]},x||{});
-R=normR(R);HL=R.hl===2?2:1;
+R=normR(R);const lvl=()=>[2,3].includes(R.hl)?R.hl:1;HL=lvl();
 const save=()=>{try{localStorage.setItem('gm-rw',JSON.stringify(R))}catch(e){}touch()};
 function dayCheck(){const t=today();if(R.day!==t){R.day=t;R.d={plays:0,ok:0,err:0};Object.keys(R.cl).forEach(k=>{if(k[0]==='d')delete R.cl[k]});save()}}
 dayCheck();
-const stars=id=>Math.min(3,MODES.filter(g=>(R.best[id]||{})[g]>=7).length);
+const lvOf=id=>(T.find(t=>t.id===id)||{}).lv;
+/* Level 1-2: mỗi trò đạt = 1 sao. Level 3: 2 trò = 1 sao, 4 trò = 2 sao, cả 5 trò = 3 sao */
+const stars=id=>{const l3=lvOf(id)===3,n=(l3?MODES3:MODES).filter(g=>(R.best[id]||{})[g]>=7).length;return l3?(n>=5?3:n>=4?2:n>=2?1:0):Math.min(3,n)};
+/* lần đầu mở bản có Level 3: bé đã đủ sao Level 2 thì vào thẳng Level 3 */
+function welcome3(){if(R.v3||!T.filter(t=>t.lv===2).every(t=>stars(t.id)===3))return;R.v3=1;R.hl=3;HL=3;save()}
 
 /* ---------- speech + sound ---------- */
 const hasTTS='speechSynthesis' in window;let vo=null;
@@ -583,7 +746,12 @@ const CH=[
  {id:'mL1',t:'Level 2: có sao ở 6 đảo nâng cao',g:6,v:()=>T.filter(t=>t.lv===2&&stars(t.id)>0).length,p:50},
  {id:'mL2',t:'Level 2: đạt 3 sao ở một đảo nâng cao',g:1,v:()=>T.filter(t=>t.lv===2&&stars(t.id)===3).length,p:40},
  {id:'mT',t:'Gõ đúng 20 câu ở trò Gõ đáp án',g:20,v:()=>R.typed||0,p:40},
- {id:'mL3',t:'Huyền thoại Ngữ Pháp: 3 sao ở cả 12 đảo Level 2',g:12,v:()=>T.filter(t=>t.lv===2&&stars(t.id)===3).length,p:150}];
+ {id:'mL3',t:'Huyền thoại Ngữ Pháp: 3 sao ở cả 12 đảo Level 2',g:12,v:()=>T.filter(t=>t.lv===2&&stars(t.id)===3).length,p:150},
+ {id:'mN1',t:'Level 3: có sao ở 6 đảo Flyers',g:6,v:()=>T.filter(t=>t.lv===3&&stars(t.id)>0).length,p:80},
+ {id:'mN2',t:'Level 3: đạt 3 sao ở một đảo Flyers',g:1,v:()=>T.filter(t=>t.lv===3&&stars(t.id)===3).length,p:60},
+ {id:'mN3',t:'Đọc 5 truyện kho báu đúng hết cả bài',g:5,v:()=>T.filter(t=>(R.best[t.id]||{}).story>=8).length,p:60},
+ {id:'mT2',t:'Gõ đúng 100 câu ở trò Gõ đáp án',g:100,v:()=>R.typed||0,p:80},
+ {id:'mN4',t:'Thuyền trưởng Flyers: 3 sao ở cả 12 đảo Level 3',g:12,v:()=>T.filter(t=>t.lv===3&&stars(t.id)===3).length,p:200}];
 const ready=()=>CH.filter(c=>!R.cl[c.id]&&c.v()>=c.g).length;
 function updPts(){['hdrN','banN','jarN'].forEach(i=>$(i).textContent=R.pts);const r=ready();$('claimN').textContent=r?r+' thưởng chờ nhận':''}
 
@@ -593,30 +761,32 @@ function show(id){['home','topic','play','result','shop'].forEach(s=>$(s).hidden
 const starRow=(n,cls)=>[0,1,2].map(k=>`<svg class="${k<n?'on':''}"><use href="#star"/></svg>`).join('');
 function renderHome(){updPts();
   $('lvTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===HL));
-  const L1=T.filter(t=>t.lv===1).reduce((a,t)=>a+stars(t.id),0);
-  $('lvNote').textContent=HL===2?'Level 2 · Cambridge Global English Stage 3. Có thêm trò Gõ đáp án: tự gõ, không có gợi ý.':'Chọn một hòn đảo để khám phá ('+L1+'/36 sao)';
+  const LS=T.filter(t=>t.lv===HL).reduce((a,t)=>a+stars(t.id),0);
+  $('lvNote').textContent=(HL===3?'Level 3 · Cambridge A2 Flyers. Chơi đạt đủ 5 trò mới được 3 sao!':HL===2?'Level 2 · Cambridge Global English Stage 3. Có thêm trò Gõ đáp án: tự gõ, không có gợi ý.':'Chọn một hòn đảo để khám phá')+' ('+LS+'/36 sao)';
   $('mixBtn').textContent='Thử thách tổng hợp: trộn tất cả đảo Level '+HL;
   $('map').innerHTML=T.filter(t=>t.lv===HL).map((t,k)=>`<button class="isle" data-t="${t.id}"><svg class="i" aria-hidden="true"><use href="#isl"/></svg><h3>${t.vi}</h3><span>${k+1} · ${t.en}</span><span class="st" aria-label="${stars(t.id)} trên 3 sao">${starRow(stars(t.id))}</span></button>`).join('')}
 $('lvTabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;HL=+b.dataset.l;R.hl=HL;save();renderHome()});
 $('map').addEventListener('click',e=>{const b=e.target.closest('.isle');if(b)openTopic(b.dataset.t)});
 function openTopic(id){
   cur=T.find(t=>t.id===id);R.lessons[id]=1;save();
-  const ex=cur.items.slice(0,3).map(it=>fill(it,it.a));
+  const ex=cur.items.slice(0,3).map(it=>noHint(fill(it,it.a)));const l3=cur.lv===3;
+  $('g-story').hidden=!cur.story;$('starNote').textContent=l3?'Sai tối đa 1 câu là đạt một trò. Đạt 2 trò được 1 sao, 4 trò được 2 sao, cả 5 trò được 3 sao.':'Chọn trò chơi (mỗi trò đúng từ 7 câu trở lên được 1 sao, tối đa 3 sao)';
   $('thead').innerHTML=`<h2>${cur.vi}</h2><p class="en">${cur.en}</p><ul class="rule">${cur.rule.map(r=>`<li>${r}</li>`).join('')}</ul>${ex.map((s,k)=>`<div class="ex"><span>${esc(s)}</span><button class="spk" data-ex="${k}" aria-label="Nghe câu"><svg><use href="#spk"/></svg></button></div>`).join('')}`;
   $('thead').querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>say(qPart(ex[+b.dataset.ex])));
-  MODES.forEach(g=>{const v=(R.best[id]||{})[g];$('b-'+g).textContent=v!=null?'Kỷ lục '+v+' câu đúng':''});
+  MODES3.forEach(g=>{const v=(R.best[id]||{})[g];$('b-'+g).textContent=v!=null&&l3?(v>=7?'✓ Đạt':'Chưa đạt'):v!=null?'Kỷ lục '+v+' câu đúng':''});
   show('topic');
 }
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}renderHome();show('home')}));
 document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}if(cur)openTopic(cur.id);else{renderHome();show('home')}}));
 document.querySelectorAll('.game').forEach(b=>b.addEventListener('click',()=>start(b.dataset.g)));
-$('mixBtn').addEventListener('click',()=>{cur=null;start(MODES[Math.floor(Math.random()*(HL===2?4:3))],true)});
+$('mixBtn').addEventListener('click',()=>{cur=null;start(MODES[Math.floor(Math.random()*(HL>=2?4:3))],true)});
 $('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){R.best={};R.lessons={};save();renderHome();b.textContent='Xóa tiến độ các đảo (giữ nguyên xu)';delete b.dataset.c}else{b.dataset.c=1;b.textContent='Bấm lần nữa để xóa sao ở các đảo'}});
 
 /* ---------- play ---------- */
-const buildable=it=>qPart(fill(it,it.a)).split(' ').length<=8;
+const buildText=it=>noHint(qPart(fill(it,it.a)));
+const buildable=it=>buildText(it).split(' ').length<=(it.lv===3?10:8);
 function start(g,mix){
-  let pool=mix?shuffle(LQ()):shuffle(cur.items);
+  let pool=g==='story'?cur.story.items:mix?shuffle(LQ()):shuffle(cur.items);
   if(g==='build')pool=pool.filter(buildable);
   if(g!=='mc')pool=pool.filter(it=>it.t.includes('___'));
   if(mix)pool=pool.slice(0,10);
@@ -630,6 +800,11 @@ function load(){
     const [a,b]=it.t.split('___');P.opts=shuffle([it.a].concat(it.w));
     $('pb').innerHTML=`<p class="task">${GN.mc}${P.mix?' · '+T.find(t=>t.id===it.tp).vi:''}</p>${cue}<p class="sent">${esc(a)}<span class="blank" id="bl">&nbsp;</span>${esc(b)}</p><div class="opts">${P.opts.map((o,k)=>`<button class="opt" data-o="${k}">${esc(o)}</button>`).join('')}</div>`;
     $('pb').querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!P.done)answerMC(+b.dataset.o)};
+  }else if(P.g==='story'){
+    const S=cur.story;P.opts=shuffle([it.a].concat(it.w));
+    const html=S.raw.split(/\{(\d+)\}/).map((x,j)=>j%2===0?esc(x):+x<it.k?`<b class="got">${esc(S.gaps[+x][0])}</b>`:+x===it.k?'<span class="blank" id="bl">?</span>':'<span class="later">……</span>').join('');
+    $('pb').innerHTML=`<p class="task">${GN.story}</p><h3 class="stname">${esc(S.name)}</h3><p class="story">${html}</p><div class="opts">${P.opts.map((o,k)=>`<button class="opt" data-o="${k}">${esc(o)}</button>`).join('')}</div>`;
+    $('pb').querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!P.done)answerMC(+b.dataset.o)};
   }else if(P.g==='type'){
     const [a,b]=it.t.split('___');P.typed='';
     $('pb').innerHTML=`<p class="task">${GN.type}${P.mix?' · '+T.find(t=>t.id===it.tp).vi:''}</p>${cue}<p class="sent">${esc(a)}<span class="blank" id="bl">&nbsp;</span>${esc(b)}</p><div class="typebox" id="tb">&nbsp;</div><div class="tkb" id="tkb">${'qwertyuiop'.split('').map(c=>`<button data-c="${c}">${c}</button>`).join('')}${'asdfghjkl'.split('').map(c=>`<button data-c="${c}">${c}</button>`).join('')}<button data-c="'">'</button>${'zxcvbnm'.split('').map(c=>`<button data-c="${c}">${c}</button>`).join('')}<button data-c="del" class="wide" aria-label="Xóa">⌫</button><button data-c=" " class="space">dấu cách</button><button data-c="ok" class="okb">Kiểm tra</button></div>`;
@@ -637,7 +812,7 @@ function load(){
     P.tkey=c=>{if(P.done)return;if(c==='del')P.typed=P.typed.slice(0,-1);else if(c==='ok'){if(P.typed.trim())answerType();return}else if(P.typed.length<30)P.typed+=c;draw()};
     $('tkb').onclick=e=>{const b=e.target.closest('[data-c]');if(b)P.tkey(b.dataset.c)};
   }else if(P.g==='build'){
-    P.target=qPart(fill(it,it.a)).split(' ');P.tiles=shuffle(P.target.map((w,k)=>({w,k,used:false})));
+    P.target=buildText(it).split(' ');P.tiles=shuffle(P.target.map((w,k)=>({w,k,used:false})));
     if(P.tiles.map(t=>t.w).join(' ')===P.target.join(' ')&&P.target.length>1)P.tiles.push(P.tiles.shift());
     P.seq=[];
     $('pb').innerHTML=`<p class="task">${GN.build} · nghe rồi xếp thành câu</p>${cue}<div class="sayrow"><button class="spk" id="sayS" aria-label="Nghe câu" style="min-width:64px;min-height:64px;border-radius:50%"><svg style="width:32px;height:32px"><use href="#spk"/></svg></button></div><div class="built" id="built" aria-live="polite"></div><div class="tiles" id="tiles"></div>`;
@@ -646,7 +821,7 @@ function load(){
     $('built').onclick=e=>{const b=e.target.closest('.w');if(!b||P.done)return;const t=P.seq.splice(+b.dataset.s,1)[0];t.used=false;drawBuild()};
   }else{
     const wrong=it.w[0];P.fix=false;P.tries=0;
-    const pre=it.t.split('___')[0].trim(),preN=pre?pre.split(' ').length:0,toks=fill(it,wrong).split(' ');
+    const pre=it.t.split('___')[0].trim(),preN=pre?pre.split(' ').length:0,raw=fill(it,wrong),toks=(it.lv===3?noHint(raw):raw).split(' ');
     P.span=[preN,preN+wrong.split(' ').length-1];P.toks=toks;
     $('pb').innerHTML=`<p class="task">${GN.err} · chạm vào từ bị sai</p>${cue}<div class="toks" id="toks">${toks.map((w,k)=>`<button class="tok" data-k="${k}">${esc(w)}</button>`).join('')}</div><div id="fixBox"></div>`;
     $('toks').onclick=e=>{const b=e.target.closest('.tok');if(b&&!P.done&&!P.fix)tapTok(+b.dataset.k,b)};
@@ -684,7 +859,7 @@ function tapTok(k,b){
 function done(ok,pts,said){
   const it=P.items[P.i];R.d.ok+=ok?1:0;
   if(ok){P.ok++;R.streak++;R.bestStreak=Math.max(R.bestStreak,R.streak);earn(pts)}else{R.streak=0;save()}
-  tone(ok);const full=said||qPart(fill(it,it.a));setTimeout(()=>say(full),400);
+  tone(ok);const full=said||buildText(it);setTimeout(()=>say(full),400);
   const praise=['Giỏi quá!','Chính xác!','Tuyệt vời!','Thuyền trưởng giỏi!'][Math.floor(Math.random()*4)];
   $('fb').className='fb '+(ok?'ok':'bad');
   $('fb').innerHTML=`<h3>${ok?praise:'Chưa đúng rồi'}</h3><p>${esc(fill(it,it.a))}</p><p class="why">${esc(it.why)}</p><button class="go" id="nx">${P.i+1<P.items.length?'Câu tiếp theo':'Xem kết quả'}</button>`;
@@ -702,7 +877,7 @@ function finish(){
   $('again').textContent=P.mix?'Chơi lượt tổng hợp mới':'Chơi lại '+GN[P.g];
   show('result');if(s>=2)tone(true);
 }
-$('again').addEventListener('click',()=>start(P.mix?MODES[Math.floor(Math.random()*(HL===2?4:3))]:P.g,P.mix));
+$('again').addEventListener('click',()=>start(P.mix?MODES[Math.floor(Math.random()*(HL>=2?4:3))]:P.g,P.mix));
 
 /* ---------- shop ---------- */
 function chHTML(c){const v=Math.min(c.v(),c.g),got=R.cl[c.id],ok=v>=c.g;
@@ -736,8 +911,8 @@ $('paneG').addEventListener('click',e=>{const d=e.target.closest('[data-del]'),g
   if(gv){const w=R.wait.splice(+gv.dataset.give,1)[0];if(w){w.g=Date.now();R.done.push(w);if(R.done.length>50)R.done.shift();save();renderShop()}}
   if(bn){earn(+bn.dataset.bonus,'Ba mẹ thưởng');renderShop()}});
 
-function refresh(){HL=R.hl===2?2:1;renderHome();if(!$('shop').hidden)renderShop();if(!$('topic').hidden&&cur)openTopic(cur.id)}
-renderHome();
+function refresh(){HL=lvl();welcome3();renderHome();if(!$('shop').hidden)renderShop();if(!$('topic').hidden&&cur)openTopic(cur.id)}
+welcome3();renderHome();
 }
 </script>
 </body>

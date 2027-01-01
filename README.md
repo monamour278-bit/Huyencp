@@ -2,7 +2,7 @@
 
 | Trang | Nội dung |
 |---|---|
-| [Đảo Kho Báu Ngữ Pháp](dao-kho-bau-ngu-phap/index.html) | Ôn ngữ pháp tiếng Anh, mỗi chủ điểm là một hòn đảo |
+| [Đảo Kho Báu Ngữ Pháp](dao-kho-bau-ngu-phap/index.html) | Ôn ngữ pháp tiếng Anh, mỗi chủ điểm là một hòn đảo: 3 level, 36 đảo (Level 3 theo Cambridge A2 Flyers) |
 | [Học Viện Nhí – Ôn tập lớp 2](hoc-vien-nhi-lop-2/index.html) | Tiếng Anh, Toán, Khoa học và Tiếng Việt |
 | [Tổ Ong Đánh Vần](to-ong-danh-van/index.html) | Luyện đánh vần tiếng Anh và thi thử Spelling Bee |
 | [Phonics cùng Robot Bíp](phonics-robot-bip/index.html) | Ghép âm, tách âm và từ khó tiếng Anh |
